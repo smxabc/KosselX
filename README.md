@@ -4,7 +4,7 @@ Build. List. Sell.
 
 The open software exchange for the AI-powered development economy.
 
-**v0.1.0-alpha · local review candidate.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
+**v0.1.0-alpha · open-source software exchange.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
 
 ![KosselX marketplace running locally](docs/screenshots/marketplace.png)
 
@@ -68,7 +68,7 @@ Inspect `my-demo/kosselx-report.json`. Checks record PASS, WARN, FAIL, NOT_TESTE
 
 ## Marketplace screenshots
 
-[Desktop homepage](docs/screenshots/marketplace.png) · [Mobile homepage](docs/screenshots/mobile.png) · [Product comparison](docs/screenshots/comparison.png)
+[Desktop homepage](docs/screenshots/marketplace.png) · [Mobile homepage](docs/screenshots/mobile.png) · [Evidence-aware matching](docs/screenshots/matching.png) · [Product comparison](docs/screenshots/comparison.png)
 
 ## SDK usage
 
@@ -100,7 +100,7 @@ Listing text is untrusted. Verification stays local and bounded. Public pull req
 
 ## Project status, roadmap and contributing
 
-The alpha is prepared for local review. The five demo products are fictional. Real product submissions require moderation and authorization. Private accounts, transactions and independent execution infrastructure are future work. [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Handover](HANDOVER.md) · [Contributing](CONTRIBUTING.md)
+The alpha source is public on GitHub. The five demo products are fictional. Real product submissions require moderation and authorization. Private accounts, transactions and independent execution infrastructure are future work. [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Handover](HANDOVER.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 

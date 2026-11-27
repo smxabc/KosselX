@@ -1,5 +1,7 @@
 # KosselX v0.1.0-alpha handover
 
+**Publication update.** The alpha source is now [public on GitHub](https://github.com/smxabc/KosselX). The local review record below predates publication.
+
 **READY FOR REVIEW** — local alpha, 27 November 2026. The founder selected KosselX. The project has its own Git checkout on the Desktop. No remote repository, live site, registry release or commercial operation was created.
 
 ## 1. Executive summary

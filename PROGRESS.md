@@ -1,6 +1,10 @@
 # Alpha progress — 27 November 2026
 
-**Current milestone: READY FOR REVIEW, v0.1.0-alpha.** KosselX is the founder-selected name. The Desktop checkout is the current project. The earlier working directory was preserved. The repository has no remote. The founder has not authorized a public launch.
+**Current milestone: public source, v0.1.0-alpha.**
+
+The founder authorized publication. The complete source is public at [smxabc/KosselX](https://github.com/smxabc/KosselX). GitHub private vulnerability reporting is enabled. The milestone below records the original local acceptance before publication.
+
+**Local acceptance record.** KosselX is the founder-selected name. The Desktop checkout is the current project. The earlier working directory was preserved. The repository has no remote. The founder has not authorized a public launch.
 
 ## Completed
 
@@ -35,7 +39,7 @@
 - The first Playwright install automatically cleaned an older shared browser revision. Restored the same revision and documented the garbage-collection opt-out for subsequent installations.
 - Release candidates include actual third-party license texts and exclude internal module inventory paths.
 
-## Pending and next actions
+## Gates recorded at local acceptance
 
 **BLOCKED for public publication** pending the decisions in the [release checklist](RELEASE_CHECKLIST.md#external-actions-requiring-founder-approval). Public deployment, organization creation, package publication, external outreach, real listings, transactions and independent audits have not occurred.
 

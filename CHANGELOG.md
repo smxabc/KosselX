@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-alpha — Local release candidate
+## 0.1.0-alpha — Open-source prerelease
 
 - Added a static fictional software catalog with browsing, comparison, buyer requirements and JSON draft downloads.
 - Added KosselX Protocol 0.1.0 schemas, reference validation, evidence classes and a local verification CLI.

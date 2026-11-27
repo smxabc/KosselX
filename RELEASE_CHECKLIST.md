@@ -1,5 +1,7 @@
 # v0.1.0-alpha release checklist
 
+**Publication update.** The alpha source is now [public on GitHub](https://github.com/smxabc/KosselX). The local review record below predates publication.
+
 **Release target:** local alpha review. **Public status:** unpublished. **Hosting:** local preview only.
 
 ## Local gates

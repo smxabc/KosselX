@@ -6,7 +6,7 @@ matching engine, and read-only MCP server.
 
 ## Reporting a security issue
 
-Use a private channel agreed with the alpha reviewer. Include the affected
+Use [GitHub private vulnerability reporting](https://github.com/smxabc/KosselX/security/advisories/new). Include the affected
 revision and component, the security boundary involved, the observed result
 and impact, and a minimal synthetic example where helpful. Redact credentials,
 personal data and local paths. The alpha listing report creates a local file
