@@ -16,3 +16,5 @@ The current website JavaScript includes Zod and Vite's generated preloading help
 Sharp and the platform-specific libvips packages participate in the build toolchain. Sharp is Apache-2.0. The libvips distributions identify LGPL-3.0-or-later and list terms for included libraries, including applicable MPL and LGPL components. Native packages, build tools and test runners stay in their own dependency distributions. Retain their upstream licenses and notices if redistributing those packages or the installed dependency tree. Review the installed platform package's own metadata and files for that distribution.
 
 The included MinuteSheet demonstration utility is original Apache-2.0 software. Its fictional listing describes the same license.
+
+The marketplace self-hosts the unmodified Latin variable WOFF2 of Instrument Sans, distributed under the SIL Open Font License 1.1. The font and its full license are included in the static distribution under `/fonts/`. Other characters use the visitor's available system fonts. [Font source](https://github.com/google/fonts/tree/main/ofl/instrumentsans) · [Distributed license](../apps/marketplace/public/fonts/OFL.txt)

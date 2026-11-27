@@ -34,13 +34,15 @@ for (const { locale, lang, name } of languages) {
     await expect(root).toHaveAttribute("data-theme", "light");
     await expect(appearance).toHaveValue("system");
     await expect(language).toHaveValue(locale);
-    await expect(page.locator(".hero-art")).toHaveCSS("background-image", /exchange-light\.webp/u);
+    await expect(page.locator(".plot-field img:visible")).toHaveAttribute("src", "/plates/bayline-hero.svg");
+    await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
     await expect(page.locator(`footer a[href="${at(locale, "/legal/")}"]`)).toBeVisible();
     await inspectAccessibility(page);
 
     await appearance.selectOption("dark");
     await expect(root).toHaveAttribute("data-theme", "dark");
-    await expect(page.locator(".hero-art")).toHaveCSS("background-image", /\/exchange\.webp/u);
+    await expect(page.locator(".plot-field img:visible")).toBeVisible();
+    await expect(root).toHaveCSS("background-color", "rgb(16, 18, 25)");
     await inspectAccessibility(page);
 
     const homeQuery = page.locator("#home-query");
@@ -122,6 +124,6 @@ test.describe("without JavaScript", () => {
 
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("html")).toHaveCSS("color-scheme", "light dark");
-    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(13, 20, 26)");
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(16, 18, 25)");
   });
 });

@@ -7,7 +7,7 @@ import { products, categories, capabilities } from '../lib/catalog';
 import { site } from '../lib/site';
 ---
 <Layout title="Explore software">
-  <div class="wrap page">
+  <div class="wrap page catalog-explore">
     <PageTitle title="Explore software" description="Search the catalog by product, category or capability." />
     <form id="explore-filters" class="filter-panel" role="search" action={site.urls.explore}>
       <div class="field">
@@ -22,14 +22,14 @@ import { site } from '../lib/site';
         <label for="capability">Capability</label>
         <select id="capability" name="capability"><option value="">All capabilities</option>{capabilities.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
       </div>
-      <button type="reset" class="button outline">Reset filters</button>
+      <button type="reset" class="button outline icon-action" aria-label="Reset filters" title="Reset filters"><Icon name="reset" size={19} /></button>
     </form>
     <div class="section-heading results-bar">
       <h2 id="result-count" aria-live="polite">{products.length} {products.length === 1 ? 'product' : 'products'}</h2>
       <a class="button outline" id="compare-selection" href={site.urls.compare}><span>Compare products</span><Icon name="compare" size={17} /></a>
     </div>
-    <div class="product-grid" aria-label="Product results">
-      {products.map((product, index) => <ProductCard {product} {index} compare />)}
+    <div class="product-grid catalog-results" aria-label="Product results">
+      {products.map((product) => <ProductCard {product} compare />)}
     </div>
     <p class="notice" id="explore-empty" hidden>No products match these filters. Try a broader search or reset the filters.</p>
     <noscript><p class="notice">JavaScript enables filters and selection. You can open any product above or explore the <a href={site.urls.catalog}>catalog JSON</a>.</p></noscript>

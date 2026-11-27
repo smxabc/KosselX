@@ -82,6 +82,10 @@ Inspect `my-demo/kosselx-report.json`. Checks record PASS, WARN, FAIL, NOT_TESTE
 
 ## Marketplace screenshots
 
+Local alpha.2 redesign, captured from the working static build: [Light](docs/demo/screenshots/exchange-light.png) · [Dark](docs/demo/screenshots/exchange-dark.png) · [Mobile](docs/demo/screenshots/exchange-mobile.png) · [Browse products](docs/demo/screenshots/exchange-catalog.png)
+
+Public alpha.1 captures follow.
+
 [Light](docs/screenshots/de-hell.png) · [Dark](docs/screenshots/de-dunkel.png) · [Mobile](docs/screenshots/de-mobil.png) · [Matching](docs/screenshots/de-bedarf.png) · [Comparison](docs/screenshots/de-vergleich.png) · [Français](docs/screenshots/fr-clair.png) · [简体中文](docs/screenshots/zh-mobile.png)
 
 ## SDK usage

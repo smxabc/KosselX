@@ -1,0 +1,26 @@
+.match-layout { align-items: start; }
+.match-layout .surface { border-radius: 3px; box-shadow: none; }
+.match-layout form.surface { border-top: 3px solid var(--text); }
+.filter-title { display: inline-flex; align-items: center; gap: 10px; }
+.filter-title svg { color: var(--accent); }
+.filter-disclosure[open] .filter-title svg { transform: none; }
+.match-layout .filter-disclosure { border-radius: 2px; }
+.match-layout .filter-disclosure summary { min-height: 44px; }
+.capability-option:not(:last-child) { border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+.match-layout .results-bar { border-top: 3px solid var(--text); padding-top: 13px; align-items: center; }
+.match-layout #download-matches { inline-size: 44px; min-height: 44px; padding: 0; }
+.match-layout .notice { border-radius: 2px; }
+.match-reticle { position: relative; display: grid; place-items: center; min-height: 200px; background: radial-gradient(circle, var(--line) .7px, transparent 1px) center / 14px 14px; color: var(--accent); border: 1px solid var(--line); border-top: 0; }
+.match-reticle span { position: absolute; width: 115px; height: 115px; border: 1px solid var(--line); border-radius: 50%; }
+.match-reticle span::after { content: ''; position: absolute; inset: 14px; border: 1px dashed var(--line); border-radius: inherit; }
+section:has(> #match-results:not(:empty)) > .match-reticle { display: none; }
+.match-card-topline { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px; }
+.result-glyph { width: 32px; height: 32px; padding: 6px; border: 1px solid currentColor; color: var(--gap-text); background: var(--gap-bg); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.result-card:has(.positive) .result-glyph { color: var(--positive-text); background: var(--positive-bg); }
+.result-card .match-card-topline h3 { font-size: clamp(1.18rem,2.25vw,1.65rem); letter-spacing: -.055em; }
+.result-card .match-card-topline a { color: var(--text); text-decoration-thickness: 1px; }
+.result-card h4 { color: var(--muted); font-size: .76rem; letter-spacing: .015em; }
+.result-card .result-explanation { border-top: 1px solid var(--line); margin-top: 14px; }
+.result-explanation summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 44px; align-content: center; font-size: .9rem; }
+@media (max-width: 610px) { .match-reticle { min-height: 125px; } }
+@media (max-width: 420px) { .result-glyph { width: 30px; height: 30px; } .match-card-topline { gap: 6px; } }

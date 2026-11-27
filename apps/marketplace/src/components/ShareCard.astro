@@ -19,7 +19,7 @@ const filename = `kosselx-${product.id}.svg`;
   </div>
   <div class="actions">
     <a class="button outline" href={asset} data-localized-card download={filename}>Download card (SVG) <Icon name="download" size={17} /></a>
-    <button class="button outline" type="button" data-copy-embed hidden>Copy embed HTML</button>
+    <button class="button outline icon-action" type="button" data-copy-embed title="Copy embed HTML" hidden><span class="sr-only">Copy embed HTML</span><Icon name="copy" size={19} /></button>
   </div>
   <p class="form-status" data-embed-status role="status"></p>
 </section>

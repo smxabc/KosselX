@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { categoryName, products } from '../lib/catalog';
+import { plateAsset } from '../lib/plate-art';
+import { site } from '../lib/site';
+const entries = products.slice(0, 6);
+const number = (value: number) => String(value).padStart(2, '0');
+---
+{entries.length > 0 && (
+  <section class="instrument" data-instrument aria-label="Product index">
+    <div class="instrument-rail">
+      <span class="plate-label"><span class="plate-cross" aria-hidden="true"></span><span>Product index</span></span>
+      <span class="plate-counter" translate="no" aria-hidden="true"><span data-plate-count>01</span><i>/</i>{number(entries.length)}</span>
+    </div>
+    <div class="instrument-stage" aria-hidden="true">
+      <div class="plot-field">
+        <span class="plot-register top-left"></span><span class="plot-register top-right"></span>
+        <span class="plot-register bottom-left"></span><span class="plot-register bottom-right"></span>
+        {entries.map((product, index) => (
+          <img data-plate-image hidden={index > 0} src={plateAsset(product.id, 'hero')} alt="" width="640" height="335" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+        ))}
+      </div>
+    </div>
+    <div class="instrument-foot">
+      <div class="plate-captions" aria-live="polite" aria-atomic="true">
+        {entries.map((product, index) => (
+          <div class="plate-caption" data-plate-caption hidden={index > 0}>
+            <span class="plate-domain"><span>{categoryName(product.category)}</span>{product.fictional && <><i aria-hidden="true">/</i><span>Fictional example</span></>}</span>
+            <a href={site.urls.product(product.id)}>{product.name}<Icon name="external" size={21} /></a>
+          </div>
+        ))}
+      </div>
+      {entries.length > 1 && <div class="plate-controls" data-plate-controls hidden>
+        <button type="button" data-step="-1" aria-label="Previous product" title="Previous product"><Icon name="chevron-left" size={19} /></button>
+        <button type="button" data-step="1" aria-label="Next product" title="Next product"><Icon name="chevron-right" size={19} /></button>
+      </div>}
+    </div>
+  </section>
+)}
+<script src="../scripts/catalog-instrument.ts"></script>

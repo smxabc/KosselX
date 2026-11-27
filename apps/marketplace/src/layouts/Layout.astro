@@ -5,12 +5,20 @@ import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { htmlLanguage, localeFromPath, unlocalizedPath } from '../i18n/routing';
 import { primaryNavigation, site } from '../lib/site';
 import '../styles/main.css';
+import '../styles/instrument-nav.css';
 
 const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const locale = localeFromPath(Astro.url.pathname);
 const current = (url: string) => unlocalizedPath(Astro.url.pathname) === url ? 'page' : undefined;
+const navigationIcons: Record<string, string> = {
+  [site.urls.explore]: 'search',
+  [site.urls.categories]: 'grid',
+  [site.urls.compare]: 'compare',
+  [site.urls.match]: 'compass',
+  [site.urls.developers]: 'code',
+};
 const footerGroups = [
   { heading: 'Marketplace', links: [['Explore Software', site.urls.explore], ['Categories', site.urls.categories], ['Compare', site.urls.compare], ['Match', site.urls.match], ['Buyer requests', site.urls.requests], ['List your product', site.urls.submit]] },
   { heading: 'Developers', links: [['Developer overview', site.urls.developers], ['Product protocol', site.urls.protocol], ['Verify a product', site.urls.verify], ['Agent integration', site.urls.agents], ['Catalog JSON', site.urls.catalog]] },
@@ -23,7 +31,8 @@ const footerGroups = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f8f4" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101219" media="(prefers-color-scheme: dark)" />
     <script is:inline src="/theme-init.js"></script>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
@@ -37,22 +46,31 @@ const footerGroups = [
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a class="wordmark" href={site.urls.home} aria-label={`${site.name} home`}>
-          <img src="/logo.svg" width="32" height="32" alt="" />
+          <Icon name="mark" size={24} />
           <span>{site.name}</span>
         </a>
         <nav class="desktop-nav" aria-label="Primary">
-          {primaryNavigation.map(({ url, label }) => <a href={url} aria-current={current(url)}>{label}</a>)}
+          {primaryNavigation.map(({ url, label }) => (
+            <a href={url} aria-current={current(url)}><Icon name={navigationIcons[url]} size={17} /><span>{label}</span></a>
+          ))}
         </nav>
         <div class="header-tools">
           <LocaleSwitch />
           <ThemeSwitch />
-          <a class="button outline header-cta" href={site.urls.submit} aria-current={current(site.urls.submit)}>List your product</a>
+          <a class="button primary header-cta" href={site.urls.submit} aria-current={current(site.urls.submit)} title="List your product">
+            <Icon name="plus" size={18} /><span>List your product</span>
+          </a>
         </div>
         <details class="mobile-nav">
-          <summary aria-label="Open menu"><Icon name="menu" size={23} /></summary>
+          <summary aria-label="Primary" title="Open menu">
+            <span class="menu-open"><Icon name="menu" size={22} /></span>
+            <span class="menu-close"><Icon name="close" size={22} /></span>
+          </summary>
           <nav aria-label="Mobile primary">
-            {primaryNavigation.map(({ url, label }) => <a href={url} aria-current={current(url)}>{label}</a>)}
-            <a href={site.urls.submit} aria-current={current(site.urls.submit)}>List your product</a>
+            {primaryNavigation.map(({ url, label }) => (
+              <a href={url} aria-current={current(url)}><Icon name={navigationIcons[url]} size={18} /><span>{label}</span></a>
+            ))}
+            <a href={site.urls.submit} aria-current={current(site.urls.submit)}><Icon name="plus" size={18} /><span>List your product</span></a>
           </nav>
         </details>
       </div>
@@ -61,7 +79,7 @@ const footerGroups = [
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <a class="wordmark footer-brand" href={site.urls.home} aria-label={`${site.name} home`}>
-          <img src="/logo.svg" width="32" height="32" alt="" /><span>{site.name}</span>
+          <Icon name="mark" size={28} /><span>{site.name}</span>
         </a>
         {footerGroups.map(({ heading, links }) => (
           <nav aria-label={heading}>

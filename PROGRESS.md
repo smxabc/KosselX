@@ -1,8 +1,18 @@
-# Alpha progress — 27 November 2026
+# Alpha progress
+
+## Exchange interface · 28 November 2026
+
+**IMPLEMENTED · TESTED · READY FOR REVIEW.** The six demo products now have original, reproducible wire illustrations in the interactive index, product pages, catalog and self-contained sharing cards. The light theme uses paper and cobalt. The dark theme uses ink and periwinkle. Both use a locally served typeface, localized icon controls and a static alternative for reduced motion. The buyer sees gaps and evidence immediately and can expand supporting match details. [Desktop, mobile and catalog screenshots](docs/demo/README.md)
+
+- Ran the production build, type checks, 68 unit/integration tests and 56 browser cases covering desktop and mobile. The suite exercises localized search, comparison, private matching, downloads, theme switching, keyboard product selection, reduced motion, no-script navigation and automated accessibility on the tested routes.
+- Checked all five language layouts across eight header widths from 300 to 1,440 px, with 44 px minimum visible header targets. Adjusted the breakpoint for longer translated labels. All four non-English translation inventories are complete.
+- A private-brief regression caught image requests triggered when calculating matches. Result status now uses local inline symbols. The regression observes requests with their correct receiver and requires zero requests during the interaction.
+- The sharing-card check also detected an internal SVG fragment link from the hero glow. Embeds now use the smaller illustrated print variant, which contains no link or embedded image and can be hosted on its own.
+- The static build includes 135 human-readable routes. Browser captures in the walkthrough show the redesigned candidate. The public alpha.1 site is a separate deployment. Publication of this revision remains an external decision.
 
 ## Strategic extension — local candidate v0.1.0-alpha.2
 
-**READY FOR REVIEW locally.** The alpha.2 candidate adds the working MinuteSheet fixture as a sixth fictional listing. A developer can produce a six-file submission packet. A buyer can match a private brief against explicit commercial rights and reviewed evidence. A separate MCP client reaches the same result. The existing public alpha.1 still serves five fictional products. [Strategy](docs/strategy/founding-extension.md) · [Demo and five screenshots](docs/demo/README.md)
+**READY FOR REVIEW locally.** The alpha.2 candidate adds the working MinuteSheet fixture as a sixth fictional listing. A developer can produce a six-file submission packet. A buyer can match a private brief against explicit commercial rights and reviewed evidence. A separate MCP client reaches the same result. The existing public alpha.1 still serves five fictional products. [Strategy](docs/strategy/founding-extension.md) · [Demo and screenshots](docs/demo/README.md)
 
 | Candidate gate | Observed result |
 | --- | --- |

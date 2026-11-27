@@ -6,21 +6,21 @@ import ShareCard from '../../components/ShareCard.astro';
 import { products, categoryName, capabilityName } from '../../lib/catalog';
 import { rightsDisclosures, rightsTypes } from '../../lib/commerce';
 import { formatPrice } from '../../lib/format';
+import { plateAsset } from '../../lib/plate-art';
 import { site } from '../../lib/site';
 import type { Evidence, Product } from '@kosselx/protocol';
 import { getProductCommerce } from '@kosselx/protocol/commerce';
 import evidenceReviews from '../../../../../catalog/evidence/reviewed.json';
 
 export function getStaticPaths() {
-  return products.map((product, index) => ({ params: { id: product.id }, props: { product, index } }));
+  return products.map((product) => ({ params: { id: product.id }, props: { product } }));
 }
 
 interface Props {
   product: Product;
-  index: number;
 }
 
-const { product, index } = Astro.props;
+const { product } = Astro.props;
 const {
   id, name, description, category, fictional, version, publisher, capabilities, evidence, pricing, licensing,
   deployment, technologies, support, tags, updatedAt, installation, limitations, dataProcessing, maintenance,
@@ -60,7 +60,7 @@ const productLinks = [
 ].filter(({ href }) => href);
 ---
 <Layout title={name} {description}>
-  <div class="wrap page" itemscope itemtype="https://schema.org/Product">
+  <div class="wrap page catalog-detail" itemscope itemtype="https://schema.org/Product">
     <meta itemprop="name" content={name} />
     <meta itemprop="description" content={description} />
     <meta itemprop="category" content={categoryName(category)} />
@@ -70,22 +70,28 @@ const productLinks = [
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href={site.urls.explore}>Explore</a><span aria-hidden="true">/</span><a href={`${site.urls.explore}?category=${encodeURIComponent(category)}`}>{categoryName(category)}</a>
     </nav>
-    <div class="detail-head">
-      <PageTitle title={name} {description} />
-      {fictional && <span class="example-label" itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue">
-        <meta itemprop="name" content="Fictional example" />
-        <meta itemprop="value" content="true" />
-        Fictional example
-      </span>}
-    </div>
-    <div class="actions detail-actions">
-      <a class="button primary" href={`${site.urls.compare}?product=${encodeURIComponent(id)}`}>Compare product <Icon name="compare" size={17} /></a>
-      <a class="button outline" href={site.urls.manifestDownload(id)} download="kosselx.json">Download product JSON <Icon name="download" size={17} /></a>
-      <a class="button outline" href="#share-product">Share this product</a>
+    <div class="catalog-detail-intro">
+      <div class="catalog-detail-copy">
+        <div class="detail-head">
+          {fictional && <span class="example-label" itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue">
+            <meta itemprop="name" content="Fictional example" />
+            <meta itemprop="value" content="true" />
+            Fictional example
+          </span>}
+          <PageTitle title={name} {description} />
+        </div>
+        <div class="actions detail-actions">
+          <a class="button primary" href={`${site.urls.compare}?product=${encodeURIComponent(id)}`}>Compare product <Icon name="compare" size={17} /></a>
+          <a class="button outline" href={site.urls.manifestDownload(id)} download="kosselx.json">Download product JSON <Icon name="download" size={17} /></a>
+          <a class="text-link" href="#share-product">Share this product</a>
+        </div>
+      </div>
+      <div class="catalog-detail-plate">
+        <img src={plateAsset(id, 'hero')} alt="" width="640" height="335" />
+      </div>
     </div>
     <div class="detail-layout">
       <div class="detail-main">
-        <img class="detail-asset" src={`/catalog-${index % 3}.webp`} alt="" width="320" height="320" />
         <section class="surface">
           <h2>Capabilities</h2>
           <div class="detail-list">

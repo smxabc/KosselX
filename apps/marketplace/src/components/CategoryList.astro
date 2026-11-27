@@ -1,26 +1,54 @@
 ---
 import { categories, products } from '../lib/catalog';
 import { site } from '../lib/site';
+import '../styles/catalog-design.css';
 import Icon from './Icon.astro';
+
+interface Props {
+  compact?: boolean;
+}
 
 const { compact = false } = Astro.props;
 const catalogCounts = new Map<string, number>();
 for (const { category } of products) catalogCounts.set(category, (catalogCounts.get(category) ?? 0) + 1);
 const visibleCategories = compact ? categories.filter(({ id }) => catalogCounts.has(id)) : categories;
-const icons = ['layers', 'signals', 'code', 'shield', 'component', 'square'];
+const categoryIcons = new Map([
+  ['workshop-operations', 'component'],
+  ['field-operations', 'match'],
+  ['finance-operations', 'file'],
+  ['developer-tools', 'code'],
+  ['customer-support', 'shield'],
+  ['saas', 'layers'],
+  ['ai-agents', 'match'],
+  ['ai-applications', 'component'],
+  ['business-automation', 'signals'],
+  ['crm', 'file'],
+  ['erp', 'layers'],
+  ['productivity', 'square'],
+  ['finance', 'file'],
+  ['analytics', 'signals'],
+  ['e-commerce', 'component'],
+  ['booking-systems', 'square'],
+  ['websites', 'code'],
+  ['mobile-applications', 'square'],
+  ['open-source-software', 'code'],
+  ['business-management', 'layers'],
+  ['education', 'file'],
+  ['marketing-tools', 'signals'],
+]);
 ---
-<div class:list={['category-grid', compact && 'category-grid-compact']}>
-  {visibleCategories.map(({ id, name, description }, index) => {
+<div class:list={['catalog-categories', compact && 'catalog-categories-compact']}>
+  {visibleCategories.map(({ id, name, description }) => {
     const count = catalogCounts.get(id) ?? 0;
     return (
-      <a class="category-link" href={`${site.urls.explore}?category=${encodeURIComponent(id)}`}>
-        <span class={`product-mark product-mark-${index % 3}`}><Icon name={icons[index % icons.length]} size={22} /></span>
+      <a class="catalog-category" href={`${site.urls.explore}?category=${encodeURIComponent(id)}`}>
+        <span class="catalog-category-mark"><Icon name={categoryIcons.get(id) ?? 'layers'} size={22} /></span>
         <span>
           <strong>{name}</strong>
           {!compact && <span class="category-description">{description}</span>}
           <small>{count} {count === 1 ? 'product' : 'products'}</small>
         </span>
-        <Icon name="external" size={17} />
+        <Icon name="arrow" size={17} />
       </a>
     );
   })}

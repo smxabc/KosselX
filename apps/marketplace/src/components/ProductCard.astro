@@ -2,32 +2,37 @@
 import type { Product } from '@kosselx/protocol';
 import { capabilityName, categoryName } from '../lib/catalog';
 import { formatPrice } from '../lib/format';
+import { plateAsset } from '../lib/plate-art';
 import { site } from '../lib/site';
+import '../styles/catalog-design.css';
+import Icon from './Icon.astro';
 
 interface Props {
   product: Product;
-  index?: number;
+  compact?: boolean;
   compare?: boolean;
 }
 
-const { product, index = 0, compare = false } = Astro.props;
+const { product, compare = false, compact = false } = Astro.props;
 const { id, name, description, category, fictional, capabilities, pricing, publisher } = product;
+const featuredCapabilities = capabilities.filter(({ status }) => status === 'supported').slice(0, 2);
 ---
-<article class="product-card" data-product={id}>
-  <div class="card-heading">
-    <img class="catalog-thumb" src={`/catalog-${index % 3}.webp`} alt="" width="52" height="52" loading="lazy" />
-    <div>
-      <p class="category-name">{categoryName(category)}</p>
-      <h3><a href={site.urls.product(id)}>{name}</a></h3>
-    </div>
+<article class="catalog-card" data-product={id}>
+  <a class="catalog-card-link" href={site.urls.product(id)}>
+    <img class="catalog-card-plate" src={plateAsset(id, 'card')} alt="" width="368" height="160" loading="lazy" />
+    <h3>{name}</h3>
+    <Icon name="arrow" size={20} />
+  </a>
+  <div class="catalog-card-meta">
+    <p class="category-name">{categoryName(category)}</p>
     {fictional && <span class="example-label">Fictional example</span>}
   </div>
-  <p class="product-description">{description}</p>
-  <ul class="chip-list" aria-label="Capabilities">
-    {capabilities.filter(({ status }) => status === 'supported').slice(0, 2).map(({ id }) => <li>{capabilityName(id)}</li>)}
-  </ul>
-  <div class="card-bottom">
-    <span>{publisher.name}</span>
+  {!compact && <p class="product-description">{description}</p>}
+  {!compact && featuredCapabilities.length > 0 && <ul class="chip-list" aria-label="Capabilities">
+    {featuredCapabilities.map(({ id }) => <li>{capabilityName(id)}</li>)}
+  </ul>}
+  <div class="catalog-card-bottom">
+    {!compact && <span>{publisher.name}</span>}
     <strong>{formatPrice(pricing)}</strong>
   </div>
   {compare && <label class="card-compare"><input type="checkbox" name="product" value={id} /> Add {name} to comparison</label>}

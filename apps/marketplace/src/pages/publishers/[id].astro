@@ -28,7 +28,7 @@ const samplePublisher = listings.every(({ fictional }) => fictional);
     <PageTitle title={name} description="Reviewed catalog listings by this publisher." />
     {samplePublisher && <p class="notice request-intro">Fictional publisher for catalog examples.</p>}
     <div class="product-grid">
-      {listings.map((product) => <ProductCard {product} index={products.indexOf(product)} />)}
+      {listings.map((product) => <ProductCard {product} />)}
     </div>
   </div>
 </Layout>

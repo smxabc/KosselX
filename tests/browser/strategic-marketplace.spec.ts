@@ -21,7 +21,7 @@ test("buyers can download a private, replayable brief from mandatory gaps", asyn
   const submit = page.getByRole("button", { name: "Find matches" });
   await expect(submit).toBeEnabled();
   const network: string[] = [];
-  page.on("request", ({ method, url }) => network.push(`${method()} ${url()}`));
+  page.on("request", (request) => network.push(`${request.method()} ${request.url()}`));
   const draft = "Local buyer fixture only";
   await page.getByLabel("What are you looking for?").fill(draft);
   await page.locator("#require-appointment-booking").selectOption("required");

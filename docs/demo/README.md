@@ -2,6 +2,12 @@
 
 A studio has JSON time logs and wants CSV project totals on its own device. MinuteSheet is the only entry in the six-product demo catalog that meets this synthetic brief. All listings are fictional. The bundled conversion program, its three functional checks, the verification report and the agent calls are real.
 
+## Explore the redesigned marketplace
+
+The local candidate uses a distinct line illustration for each of the six fictional products. The home index opens the selected listing. Use its arrow buttons or the arrow keys with a button focused. Motion follows the device preference. The first product link and catalog navigation also work without scripts.
+
+[German light view](screenshots/exchange-light.png) · [German dark view](screenshots/exchange-dark.png) · [Mobile](screenshots/exchange-mobile.png) · [Catalog](screenshots/exchange-catalog.png)
+
 ## Play the demonstration
 
 From the installed KosselX checkout with Node 24.21.0, run:

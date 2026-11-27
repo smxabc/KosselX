@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import '../styles/matching-workspace.css';
 import { products, capabilities } from '../lib/catalog';
 import { rightsTypes } from '../lib/commerce';
 import { readMarketplaceCatalog } from '../lib/reviewed-catalog';
@@ -32,7 +33,7 @@ const receipts = readMarketplaceCatalog().functionalEvidenceReviews;
         <small>Description adds context to the export. Structured fields determine match results.</small>
       </div>
       <details class="filter-disclosure" open>
-        <summary>Capabilities <Icon name="chevron" size={16} /></summary>
+        <summary><span class="filter-title"><Icon name="layers" size={17} /><span>Capabilities</span></span><Icon name="chevron" size={16} /></summary>
         <div class="capability-options">
           {capabilities.map(({ id, name, description }) => (
             <div class="capability-option">
@@ -45,7 +46,7 @@ const receipts = readMarketplaceCatalog().functionalEvidenceReviews;
         </div>
       </details>
       <details class="filter-disclosure">
-        <summary><span>Budget, rights and deployment</span><Icon name="chevron" size={16} /></summary>
+        <summary><span class="filter-title"><Icon name="tape" size={17} /><span>Budget, rights and deployment</span></span><Icon name="chevron" size={16} /></summary>
         <div class="stack choice-fields">
           <div class="field">
             <label for="budget-max">Maximum budget</label>
@@ -71,9 +72,10 @@ const receipts = readMarketplaceCatalog().functionalEvidenceReviews;
   <section aria-labelledby="match-heading">
     <div class="section-heading results-bar">
       <h2 id="match-heading">Match results</h2>
-      <button class="button outline" id="download-matches" type="button" disabled>Download match JSON <Icon name="download" size={16} /></button>
+      <button class="button outline" id="download-matches" type="button" disabled title="Download match JSON" aria-label="Download match JSON"><Icon name="download" size={18} /></button>
     </div>
     <p id="match-status" class="notice" aria-live="polite" tabindex="-1">Set your requirements and choose Find matches.</p>
+    <div class="match-reticle" aria-hidden="true"><span></span><Icon name="match" size={44} /></div>
     <section id="mandatory-gaps" class="surface" aria-labelledby="mandatory-gaps-heading" hidden>
       <h3 id="mandatory-gaps-heading">Unmet mandatory requirements</h3>
       <p id="mandatory-gaps-summary"></p>

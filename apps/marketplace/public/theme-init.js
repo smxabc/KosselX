@@ -12,11 +12,13 @@
     // The system choice also works when storage is unavailable.
   }
 
-  const appearance = document.querySelector('meta[name="theme-color"]');
+  const appearance = document.querySelectorAll('meta[name="theme-color"]');
   function apply() {
     const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = theme;
-    appearance?.setAttribute('content', theme === 'dark' ? '#0d141a' : '#f5f8f4');
+    for (const meta of appearance) {
+      meta.setAttribute('content', theme === 'dark' ? '#101219' : '#f7f6f2');
+    }
   }
 
   apply();

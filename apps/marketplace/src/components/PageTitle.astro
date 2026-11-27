@@ -1,7 +1,14 @@
 ---
+import '../styles/catalog-design.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
 const { title, description } = Astro.props;
 ---
-<div class="page-title">
+<div class="page-title editorial-title">
   <h1>{title}</h1>
   {description && <p>{description}</p>}
 </div>

@@ -61,7 +61,14 @@ function renderMatch(match: Match) {
   const badge = document.createElement('span');
   badge.className = match.eligible ? 'status-label positive' : 'status-label gap';
   badge.textContent = match.eligible ? translate('Meets requirements') : translate('Missing requirements');
-  topline.append(heading, badge);
+  const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  glyph.setAttribute('viewBox', '0 0 24 24');
+  glyph.setAttribute('aria-hidden', 'true');
+  glyph.setAttribute('class', 'result-glyph');
+  const mark = document.createElementNS(glyph.namespaceURI, 'path');
+  mark.setAttribute('d', match.eligible ? 'M4 12l5 5L20 6' : 'M4 12h6m4 0h6m-8-7v4m0 6v4');
+  glyph.append(mark);
+  topline.append(glyph, heading, badge);
   item.append(topline);
 
   const meta = document.createElement('p');
@@ -73,11 +80,17 @@ function renderMatch(match: Match) {
   ].filter(Boolean).join(' · ');
   item.append(meta);
 
-  const appendList = (label: string, values: string[], productLinks = false) => {
+  const explanation = document.createElement('details');
+  explanation.className = 'result-explanation';
+  const summary = document.createElement('summary');
+  summary.textContent = translate('Match details');
+  explanation.append(summary);
+
+  const appendList = (label: string, values: string[], parent: HTMLElement, productLinks = false) => {
     if (values.length === 0) return;
     const title = document.createElement('h4');
     title.textContent = label;
-    item.append(title);
+    parent.append(title);
     const list = document.createElement('ul');
     for (const value of values) {
       const entry = document.createElement('li');
@@ -90,15 +103,16 @@ function renderMatch(match: Match) {
       } else entry.textContent = value;
       list.append(entry);
     }
-    item.append(list);
+    parent.append(list);
   };
   const capabilityNames = (ids: string[]) => ids.map((id) => translate(capabilityName(id)));
-  appendList(translate('Matched capabilities'), capabilityNames(match.matched));
-  appendList(translate('Reasons'), match.reasons.map(displayMatcherMessage));
-  appendList(translate('Missing capabilities'), capabilityNames(match.missing));
-  appendList(translate('Gaps'), match.gaps.map(displayMatcherMessage));
-  appendList(translate('Evidence'), match.evidence.map(displayMatcherMessage));
-  appendList(translate('Alternatives'), match.alternatives, true);
+  appendList(translate('Matched capabilities'), capabilityNames(match.matched), explanation);
+  appendList(translate('Reasons'), match.reasons.map(displayMatcherMessage), explanation);
+  appendList(translate('Missing capabilities'), capabilityNames(match.missing), item);
+  appendList(translate('Gaps'), match.gaps.map(displayMatcherMessage), item);
+  appendList(translate('Evidence'), match.evidence.map(displayMatcherMessage), item);
+  appendList(translate('Alternatives'), match.alternatives, explanation, true);
+  if (explanation.childElementCount > 1) item.append(explanation);
   return item;
 }
 

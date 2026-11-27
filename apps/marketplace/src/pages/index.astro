@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CatalogInstrument from '../components/CatalogInstrument.astro';
+import '../styles/exchange-home.css';
 import ProductCard from '../components/ProductCard.astro';
 import CategoryList from '../components/CategoryList.astro';
 import Icon from '../components/Icon.astro';
@@ -13,28 +15,25 @@ const waysToUse = [
 ];
 ---
 <Layout>
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1>{site.headline}</h1>
-        <p>{site.description}</p>
-        <div class="actions">
-          <a class="button primary" href={site.urls.requests}>Start a private buyer request <Icon name="arrow" size={17} /></a>
-          <a class="button outline" href={site.urls.explore}>Explore software <Icon name="arrow" size={17} /></a>
-        </div>
-        <form class="hero-search" action={site.urls.explore} method="get" role="search" aria-label="Search the catalog">
-          <label class="sr-only" for="home-query">Search software</label>
-          <div class="search-input">
-            <Icon name="search" size={18} />
-            <input id="home-query" name="q" type="search" maxlength="200" placeholder="Product or capability" />
-          </div>
-          <button type="submit" class="button outline">Search</button>
-        </form>
+  <section class="wrap exchange-hero">
+    <div class="exchange-intro">
+      <p class="exchange-subtitle">The global exchange for software.</p>
+      <h1>{site.headline}</h1>
+      <p class="exchange-description">{site.description}</p>
+      <form class="exchange-search" action={site.urls.explore} method="get" role="search" aria-label="Search the catalog">
+        <label class="sr-only" for="home-query">Search software</label>
+        <Icon name="search" size={19} />
+        <input id="home-query" name="q" type="search" maxlength="200" placeholder="Product or capability" />
+        <button type="submit" aria-label="Search" title="Search"><Icon name="arrow" size={22} /></button>
+      </form>
+      <div class="exchange-actions">
+        <a href={site.urls.requests}><Icon name="match" size={17} /><span>Start a private buyer request</span></a>
+        <a href={site.urls.explore}><Icon name="grid" size={17} /><span>Explore software</span></a>
       </div>
-      <div class="hero-art" aria-hidden="true"></div>
     </div>
+    <CatalogInstrument />
   </section>
-  <section class="home-section wrap">
+  <section class="home-section wrap exchange-band">
     <div class="section-heading">
       <div>
         <h2>Explore the catalog</h2>
@@ -42,15 +41,15 @@ const waysToUse = [
       </div>
       <a class="text-link" href={site.urls.explore}>View all software <Icon name="arrow" size={18} /></a>
     </div>
-    <div class="product-grid">
-      {products.slice(0, 3).map((product, index) => <ProductCard {product} {index} />)}
+    <div class="product-grid home-catalog">
+      {products.slice(0, 4).map((product) => <ProductCard {product} compact />)}
     </div>
   </section>
-  <section class="home-section wrap">
+  <section class="home-section wrap exchange-band">
     <div class="section-heading"><h2>Browse by category</h2><a class="text-link" href={site.urls.categories}>All categories <Icon name="arrow" size={18} /></a></div>
     <CategoryList compact />
   </section>
-  <section class="home-section wrap" aria-labelledby="how-heading">
+  <section class="home-section wrap exchange-band" aria-labelledby="how-heading">
     <div class="section-heading"><h2 id="how-heading">How it works</h2></div>
     <div class="how-grid">
       {waysToUse.map(({ icon, title, text, href, action }) => (
@@ -63,7 +62,7 @@ const waysToUse = [
       ))}
     </div>
   </section>
-  <section class="home-section wrap" aria-labelledby="integration-heading">
+  <section class="home-section wrap exchange-band" aria-labelledby="integration-heading">
     <div class="home-bottom">
       <Icon name="code" size={33} />
       <div>
