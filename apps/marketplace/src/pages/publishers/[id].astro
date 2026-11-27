@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../lib/catalog';
+import { site } from '../../lib/site';
+import type { Product } from '@kosselx/protocol';
+
+export function getStaticPaths() {
+  const publishers = new Map(products.map(({ publisher }) => [publisher.id, publisher.name]));
+  return [...publishers].map(([id, name]) => ({
+    params: { id },
+    props: { name, listings: products.filter(({ publisher }) => publisher.id === id) },
+  }));
+}
+
+interface Props {
+  name: string;
+  listings: Product[];
+}
+
+const { name, listings } = Astro.props;
+const samplePublisher = listings.every(({ fictional }) => fictional);
+---
+<Layout title={name} description="Reviewed catalog listings by this publisher.">
+  <div class="wrap page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={site.urls.explore}>Explore</a></nav>
+    <PageTitle title={name} description="Reviewed catalog listings by this publisher." />
+    {samplePublisher && <p class="notice request-intro">Fictional publisher for catalog examples.</p>}
+    <div class="product-grid">
+      {listings.map((product) => <ProductCard {product} index={products.indexOf(product)} />)}
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,116 @@
+{
+  "id": "minutesheet",
+  "name": "MinuteSheet",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "Turn a local JSON time log into a CSV summary of minutes per project.",
+  "category": "productivity",
+  "tags": [
+    "time",
+    "csv"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "minutesheet-demo",
+    "name": "MinuteSheet Demo"
+  },
+  "capabilities": [
+    {
+      "id": "data-export",
+      "description": "Export total minutes per project as CSV.",
+      "status": "supported",
+      "evidenceRefs": [
+        "minutesheet-export"
+      ]
+    },
+    {
+      "id": "offline-work",
+      "description": "Convert time logs on the local device.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "invoice-generation",
+      "description": "Generate an invoice.",
+      "status": "unsupported",
+      "evidenceRefs": []
+    }
+  ],
+  "pricing": {
+    "model": "free"
+  },
+  "licensing": {
+    "id": "Apache-2.0"
+  },
+  "deployment": {
+    "modes": [
+      "Local CLI"
+    ],
+    "hosting": [
+      "End-user device"
+    ],
+    "requirements": [
+      "Node.js 24"
+    ]
+  },
+  "technologies": [
+    "Node.js"
+  ],
+  "support": {
+    "channels": []
+  },
+  "evidence": [
+    {
+      "id": "minutesheet-export",
+      "kind": "developer-functional",
+      "summary": "Three author-run tests cover grouping, CSV escaping and input validation.",
+      "artifact": "evidence/minutesheet-export.json"
+    }
+  ],
+  "updatedAt": "2026-11-27T22:18:14Z",
+  "targetAudience": [
+    "Freelancers"
+  ],
+  "installation": {
+    "requirements": [
+      "Node.js 24"
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "Maintained as a first-party demonstration."
+  },
+  "dataProcessing": {
+    "personalData": "may-process",
+    "requirements": [
+      "Keep personal time logs on your device."
+    ],
+    "summary": "Time logs stay on your device."
+  },
+  "limitations": [
+    "Requires a local JSON time log.",
+    "No invoicing or payroll."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "MinuteSheet Demo",
+    "statement": "Fictional listing for the included Apache-2.0 example.",
+    "status": "self-declared"
+  },
+  "extensions": [],
+  "interfaces": [
+    {
+      "kind": "cli",
+      "description": "Read JSON from standard input and write CSV to standard output."
+    }
+  ],
+  "screenshots": [],
+  "demo": null,
+  "vendorExtensions": {
+    "org.kosselx.commerce": {
+      "version": 1,
+      "rightsType": "software-license",
+      "rightsStatus": "declared"
+    }
+  }
+}

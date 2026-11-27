@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import { starterProduct, validateProduct, validateReport, type Product, type VerificationReport } from "@kosselx/protocol";
 import manifest from "../package.json" with { type: "json" };
 import {
@@ -11,7 +12,8 @@ import {
   MAX_JSON_BYTES,
   REPORT_NAME,
 } from "./inspection.js";
-import { isJsonBasename, SafeFiles } from "./safe-files.js";
+import { isDirectoryBasename, isJsonBasename, SafeFiles } from "./safe-files.js";
+import { manifestMatchesCredential, SUBMISSION_DIRECTORY, writeSubmission } from "./submission.js";
 
 const HELP = `KosselX Verify
 
@@ -20,33 +22,36 @@ Usage
   kosselx validate [project-directory]
   kosselx verify [project-directory] [--out report-name.json|-]
   kosselx report [project-directory] [--input report-name.json]
+  kosselx submit [project-directory] [--out new-directory-name]
 
 The current directory is the default. Verify creates kosselx-report.json, or
-writes JSON to stdout with --out -. Output files are created exclusively.
+writes JSON to stdout with --out -. Submit prepares a local review package in
+kosselx-submission. Output files and directories are created exclusively.
 `;
-type Command = "init" | "validate" | "verify" | "report";
+type Command = "init" | "validate" | "verify" | "report" | "submit";
 type IO = { stdout: { write(message: string): unknown }; stderr: { write(message: string): unknown } };
 
-type Arguments = { command: Command; directory: string; reportName: string };
+type Arguments = { command: Command; directory: string; outputName: string };
 const MANIFEST_FIELDS = new Set([...Object.keys(starterProduct()), "links"]);
 
 function parseArguments(args: readonly string[]): Arguments | null {
   const [command, ...rest] = args;
-  if (command !== "init" && command !== "validate" && command !== "verify" && command !== "report") return null;
-  const reportFlag = command === "verify" ? "--out" : (command === "report" ? "--input" : null);
+  if (command !== "init" && command !== "validate" && command !== "verify" && command !== "report" && command !== "submit") return null;
+  const outputFlag = command === "verify" || command === "submit" ? "--out" : (command === "report" ? "--input" : null);
   let directory = ".";
-  let reportName = REPORT_NAME;
+  let outputName = command === "submit" ? SUBMISSION_DIRECTORY : REPORT_NAME;
   let sawDirectory = false;
-  let sawReport = false;
+  let sawOutput = false;
   for (let index = 0; index < rest.length; index += 1) {
     const argument = rest[index];
-    if (argument === reportFlag && !sawReport) {
+    if (argument === outputFlag && !sawOutput) {
       const value = rest[++index];
-      if (value === undefined || !(isJsonBasename(value) || (command === "verify" && value === "-"))) {
-        return null;
-      }
-      reportName = value;
-      sawReport = true;
+      if (!value) return null;
+      const valid = command === "submit" ? isDirectoryBasename(value)
+        : isJsonBasename(value) || (command === "verify" && value === "-");
+      if (!valid) return null;
+      outputName = value;
+      sawOutput = true;
     } else if (!sawDirectory && argument && !argument.startsWith("-")) {
       directory = argument;
       sawDirectory = true;
@@ -54,7 +59,7 @@ function parseArguments(args: readonly string[]): Arguments | null {
       return null;
     }
   }
-  return { command, directory, reportName };
+  return { command, directory, outputName };
 }
 
 function readJson(files: SafeFiles, filename: string): unknown {
@@ -128,7 +133,7 @@ export function runCli(args: readonly string[], io: IO = process): number {
 
   if (options.command === "report") {
     try {
-      const report = readJson(files, options.reportName);
+      const report = readJson(files, options.outputName);
       if (!validateReport(report).ok) return fail("The verification report does not match the protocol schema.");
       io.stdout.write(renderReport(report as VerificationReport));
       return 0;
@@ -137,18 +142,42 @@ export function runCli(args: readonly string[], io: IO = process): number {
     }
   }
 
+  const input = files.readText(MANIFEST_NAME, MAX_JSON_BYTES);
+  const invalidManifest = "The manifest must be readable, regular UTF-8 JSON within the project directory.";
+  if (input.kind !== "text") return fail(invalidManifest);
   let product: Product;
   try {
-    const value = readJson(files, MANIFEST_NAME);
+    const value = JSON.parse(input.content) as unknown;
     const result = validateProduct(value);
     if (!result.ok) return fail(validationMessage(result.errors));
     product = value as Product;
   } catch {
-    return fail("The manifest must be readable, regular UTF-8 JSON within the project directory.");
+    return fail(invalidManifest);
   }
   if (options.command === "validate") {
     io.stdout.write("The manifest passed protocol validation.\n");
     return 0;
+  }
+  if (options.command === "submit") {
+    try {
+      if (manifestMatchesCredential(input.content)) {
+        return fail("The manifest matched a known credential pattern. Review it before preparing a submission.");
+      }
+      const report = inspect(files, product, manifest.version);
+      if (!validateReport(report).ok) return fail("The generated report could not be validated.");
+      if (report.checks.some(({ status }) => status === "FAIL")) {
+        return fail("Local verification failed. Run kosselx verify and review its findings before preparing a submission.");
+      }
+      const current = files.readText(MANIFEST_NAME, MAX_JSON_BYTES);
+      if (current.kind !== "text" || Buffer.compare(input.raw, current.raw) !== 0) {
+        return fail("The manifest changed during inspection. Retry with a stable project directory.");
+      }
+      writeSubmission(files, options.outputName, input.raw, product, report);
+      io.stdout.write("Created a local submission package. Open its README.md for review.\n");
+      return 0;
+    } catch {
+      return fail("Could not create the submission package. Retry with a new output directory name.");
+    }
   }
   // Identifiers are the only project-provided strings written to the generated report.
   if (credentialPatternIds(product.id).length > 0 || credentialPatternIds(product.version).length > 0) {
@@ -158,10 +187,10 @@ export function runCli(args: readonly string[], io: IO = process): number {
   try {
     const report = inspect(files, product, manifest.version);
     if (!validateReport(report).ok) return fail("The generated report could not be validated.");
-    if (options.reportName === "-") {
+    if (options.outputName === "-") {
       io.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
     } else {
-      files.createJson(options.reportName, report);
+      files.createJson(options.outputName, report);
       io.stdout.write("Created a local verification report.\n");
     }
     return report.checks.some(({ status }) => status === "FAIL") ? 1 : 0;

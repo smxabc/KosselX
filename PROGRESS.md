@@ -1,6 +1,20 @@
 # Alpha progress — 27 November 2026
 
-**Current milestone — PUBLISHED / DEPLOYED.** [Public website](https://kosselx.pages.dev/) and [GitHub releases](https://github.com/smxabc/KosselX/releases). The Web UI ships in five languages with light, dark and system appearance. The founder approved the operator details from macsConsulting. GitHub private vulnerability reporting is enabled.
+## Strategic extension — local candidate v0.1.0-alpha.2
+
+**READY FOR REVIEW locally.** The alpha.2 candidate adds the working MinuteSheet fixture as a sixth fictional listing. A developer can produce a six-file submission packet. A buyer can match a private brief against explicit commercial rights and reviewed evidence. A separate MCP client reaches the same result. The existing public alpha.1 still serves five fictional products. [Strategy](docs/strategy/founding-extension.md) · [Demo and five screenshots](docs/demo/README.md)
+
+| Candidate gate | Observed result |
+| --- | --- |
+| Clean install and suite | Installed the frozen lockfile in a separate directory using the existing package cache with downloads and lifecycle scripts disabled. `corepack pnpm check` passed lint, type checks, 68 unit/integration cases in 11 files and 52 Chromium cases across desktop and mobile emulation. |
+| Static delivery | With a configured test origin, the production build produced 135 human-readable URLs and 235 static files. The release scan checked 6,790 internal HTML references and both reviewed functional evidence digests. All four translation inventories had zero missing entries. The development server served the German product page, offer JSON, static report and German SVG card successfully. |
+| Reproducible journey | `corepack pnpm demo` passed the converter's three first-party tests, created a fresh review packet, replayed the pinned fictional admission and compared the buyer and MCP results. Invoice generation produced an unmet requirement. The reference SDK retrieved the reviewed static report and checked its bytes and the manifest bytes. |
+| Benchmark and security | The clean run reproduced the 4/11, 9/11 and 11/11 top-result or abstention counts on eleven synthetic briefs. The package audit reported no known advisories. A pattern scan of the configured public build found no private checkout paths or known credential patterns. |
+| Recoveries | Resolved the macOS temporary-directory alias before creating the demo workspace, preserving Verify's symlink checks. Passed the validated checkout root into server-side Astro rendering so relocated build modules resolve the reviewed catalog. |
+| Next external milestone | Obtain a release decision for alpha.2 and recruit a consenting developer and buyer for the private pilot. Human onboarding time, external adoption and the first attributable sale remain unmeasured. No hosted CI run, new public release or hosting deployment occurred for this candidate. [Pilot evidence](docs/strategy/pilot-validation.md) |
+
+
+**Previous release — PUBLISHED / DEPLOYED.** [Public website](https://kosselx.pages.dev/) and [GitHub releases](https://github.com/smxabc/KosselX/releases). The Web UI ships in five languages with light, dark and system appearance. The founder approved the operator details from macsConsulting. GitHub private vulnerability reporting is enabled.
 
 ## Original alpha baseline
 

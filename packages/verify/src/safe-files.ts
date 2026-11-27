@@ -34,6 +34,10 @@ export function isJsonBasename(name: string): boolean {
     !name.includes("..");
 }
 
+export function isDirectoryBasename(name: string): boolean {
+  return /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}$/u.test(name) && !name.includes("..");
+}
+
 export class SafeFiles {
   readonly #root: string;
   readonly #identity: Stats;
@@ -50,14 +54,15 @@ export class SafeFiles {
   static createDirectory(path: string): SafeFiles {
     if (hasParentSegment(path)) throw new Error("Unsafe output path.");
     const absolute = resolve(path);
-    const leaf = basename(absolute);
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}$/u.test(leaf) || leaf.includes("..")) {
-      throw new Error("Invalid output directory name.");
-    }
-    const parent = new SafeFiles(dirname(absolute));
-    const before = parent.#checkDirectory(parent.#root);
+    return new SafeFiles(dirname(absolute)).createChildDirectory(basename(absolute));
+  }
+
+  createChildDirectory(name: string): SafeFiles {
+    if (!isDirectoryBasename(name)) throw new Error("Invalid output directory name.");
+    const absolute = this.#path(name);
+    const before = this.#checkDirectory(this.#root);
     mkdirSync(absolute, { mode: 0o700 });
-    if (!sameEntry(before, parent.#checkDirectory(parent.#root))) {
+    if (!sameEntry(before, this.#checkDirectory(this.#root))) {
       throw new Error("Output directory changed.");
     }
     return new SafeFiles(absolute);
@@ -107,7 +112,11 @@ export class SafeFiles {
         bytes += count;
       }
       const data = buffer.subarray(0, bytes);
-      if (fstatSync(fd).size > maxBytes || data.includes(0)) return { kind: "skipped", bytes };
+      const final = fstatSync(fd);
+      if (final.nlink !== 1 || final.size !== opened.size || final.size !== bytes ||
+          final.mtimeMs !== opened.mtimeMs || final.ctimeMs !== opened.ctimeMs || data.includes(0)) {
+        return { kind: "skipped", bytes };
+      }
       return { kind: "text", content: decoder.decode(data), bytes, raw: data };
     } catch {
       return { kind: "skipped", bytes };
@@ -152,7 +161,11 @@ export class SafeFiles {
   }
 
   createText(name: string, content: string): void {
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}\.(?:json|md|svg)$/u.test(name) || name.includes("..")) {
+    this.createFile(name, content);
+  }
+
+  createFile(name: string, content: string | Uint8Array): void {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}\.(?:json|md|svg|html)$/u.test(name) || name.includes("..")) {
       throw new Error("Invalid output name.");
     }
     const path = this.#path(name);

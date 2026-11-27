@@ -1,4 +1,16 @@
-# KosselX public alpha release checklist
+# KosselX alpha release checklist
+
+## Strategic candidate · v0.1.0-alpha.2
+
+**READY FOR REVIEW** in the local `strategic-alpha` branch.
+
+- [x] Install from the frozen lockfile in an isolated copy and run lint, type checks, unit/integration tests, production build, browser tests, the external-agent demonstration and synthetic benchmark.
+- [x] Check exact reviewed manifest and report bytes, functional evidence scope, optional seller contact approval and the fictional listing labels.
+- [x] Review the static output, dependency audit, read-only workflow permissions, five screenshots and localized routes. [Test record](PROGRESS.md)
+- [ ] Obtain a decision on releasing this revision to the established GitHub repository and Pages project. If approved, run hosted CI on the release revision, prepare new checksummed assets, publish the prerelease and verify the live six-product catalog, report, card and localized pages.
+- [ ] Obtain separate approval before recruiting pilot participants or publishing any real listing. [Pilot protocol](docs/strategy/pilot-validation.md)
+
+## Public baseline · v0.1.0-alpha.1
 
 **PUBLISHED** at [smxabc/KosselX](https://github.com/smxabc/KosselX). **DEPLOYED** to [Cloudflare Pages](https://kosselx.pages.dev/). The founder authorized publication and identified macsConsulting as operator. Security reports use GitHub private vulnerability reporting.
 

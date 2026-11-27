@@ -4,13 +4,23 @@ Build. List. Sell.
 
 The open software exchange for the AI-powered development economy.
 
-**v0.1.0-alpha.1 · open-source software exchange.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
+**Public release v0.1.0-alpha.1.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
 
 [Open the marketplace](https://kosselx.pages.dev/) · [Download the marketplace and verification CLI](https://github.com/smxabc/KosselX/releases) · [Browse platform screenshots](docs/screenshots)
 
 ![German marketplace homepage in light mode](docs/screenshots/de-hell.png)
 
 Browse in [English](https://kosselx.pages.dev/), [Deutsch](https://kosselx.pages.dev/de/), [Español](https://kosselx.pages.dev/es/), [Français](https://kosselx.pages.dev/fr/) or [简体中文](https://kosselx.pages.dev/zh/). Switch between light, dark and system appearance from any page.
+
+## Run the developer-to-buyer demonstration
+
+**Local release candidate v0.1.0-alpha.2** adds MinuteSheet, a working local time-log converter with a fictional listing. From an installed checkout, run:
+
+```sh
+corepack pnpm demo
+```
+
+The demo executes three first-party tests, prepares a review package, admits its approved bytes to an isolated six-product catalog and calls a separate read-only MCP server. Compare a qualifying product with a near match and see which evidence is missing. To keep the private files for inspection, use `corepack pnpm demo --keep`. [Walkthrough and screenshots](docs/demo/README.md) · [Private pilot evidence](docs/strategy/pilot-validation.md) · [Founding strategy extension](docs/strategy/founding-extension.md) · [Evaluation interface](docs/evaluation/README.md)
 
 ## The problem and our mission
 

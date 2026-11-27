@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./commerce": "./src/commerce.ts",
     "./schemas/kosselx.schema.json": "./schemas/kosselx.schema.json",
     "./schemas/kosselx-report.schema.json": "./schemas/kosselx-report.schema.json"
   },

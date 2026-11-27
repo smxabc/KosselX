@@ -2,6 +2,8 @@
 
 The public alpha uses a public GitHub repository, standard Linux CI and static Cloudflare Pages Direct Upload. No subscription, domain purchase, hosted inference or paid upgrade was added for the release. Provider documentation checked November 27, 2026. Local development and runtime use the existing machine. The current alpha requires no paid service, account upgrade, model calls or hosted datastore. Provider limits below apply only if the founder approves the relevant service and the account qualifies.
 
+The strategic alpha.2 candidate adds six-file local submissions, static cards, a CPU-only converter and a local stdio MCP comparison. All were exercised on the existing machine at EUR 0 additional infrastructure cost. The candidate required no external account or paid inference.
+
 | Component | Expected alpha use | Provider cost boundary |
 | --- | --- | --- |
 | Local app, SDK, Verify and MCP | Browser and Node on the existing machine | No external inference, storage or application hosting is required. |

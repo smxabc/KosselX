@@ -6,5 +6,13 @@
     "evidenceId": "ledgerleaf-csv",
     "artifact": "evidence/ledgerleaf-csv.json",
     "sha256": "c11af2a6271655c035a769c595efbb86e14cd503471b32cedf5b936b88b9e5c7"
+  },
+  {
+    "productId": "minutesheet",
+    "productVersion": "0.1.0",
+    "capabilityId": "data-export",
+    "evidenceId": "minutesheet-export",
+    "artifact": "evidence/minutesheet-export.json",
+    "sha256": "fbaa2d877d46cd8b0f279003fbc025dbb3cc9c4121b59bce148de21f78e69099"
   }
 ]

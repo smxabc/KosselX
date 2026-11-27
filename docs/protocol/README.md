@@ -6,6 +6,7 @@ KosselX publishes structured product disclosures for people and software. A publ
 - [Verification report schema](../../packages/protocol/schemas/kosselx-report.schema.json)
 - [Release history](CHANGELOG.md)
 - [Migration guide](MIGRATION.md)
+- [Run an independent catalog](INDEPENDENT_CATALOG.md)
 
 Both formats use JSON Schema Draft 7 and require `protocolVersion: "0.1.0"`. Unknown properties fail validation. The [reference validators](../../packages/protocol/src/index.ts) also enforce rules involving multiple fields or more than one record.
 
@@ -43,6 +44,30 @@ Use unique capability and evidence IDs within each manifest. Capability evidence
 Pricing models are `free`, `open-source`, `one-time`, `monthly`, `annual`, `source-acquisition` and `contact`. For a published price, supply amount and three-letter currency together. Amounts are non-negative values in major currency units. Free, open-source and contact models omit both fields.
 
 The schema lists accepted license IDs. Standard IDs identify the stated license. `LicenseRef-Proprietary`, `LicenseRef-Commercial`, `LicenseRef-Source-Acquisition` and `LicenseRef-Unspecified` identify disclosures in this protocol. A terms URL can provide the applicable agreement or license text. Source acquisition describes an intended commercial arrangement. Any ownership transfer or grant of rights depends on its actual agreement.
+
+The optional `org.kosselx.commerce` extension records the proposed rights arrangement separately from billing and the stated license. Existing 0.1.0 manifests remain valid. A 0.1.0 consumer can read the base fields and treat the extension as opaque vendor data.
+
+```json
+{
+  "vendorExtensions": {
+    "org.kosselx.commerce": {
+      "version": 1,
+      "rightsType": "project-acquisition",
+      "rightsStatus": "negotiable"
+    }
+  }
+}
+```
+
+| Field | Values and meaning |
+| --- | --- |
+| `rightsType` | `software-license` for a proposed license to use or distribute software, `subscription` for access under a subscription, `project-acquisition` for a proposed acquisition of a project or its assets, `unknown` for an undisclosed arrangement. |
+| `rightsStatus` | `declared` for a publisher's stated terms, `negotiable` for scope to be agreed by the parties, `unknown` for undisclosed terms. |
+| `sellerContactUrl` | Optional publisher-provided HTTPS contact page for a real product. The official catalog requires a separate review entry for the exact URL. Omit it from fictional examples. |
+
+An acquisition disclosure can cover source access, a license, assets or other terms that the parties specify. Establish the exact deliverables, permissions and any transfer in the agreement with the seller.
+
+`getProductCommerce` exposes the price, rights type and status, license ID, terms URL and declared seller contact URL. For legacy manifests, it maps an explicit source-acquisition disclosure to `project-acquisition` and `negotiable`, or open-source pricing with a standard license ID to `software-license` and `declared`. Other legacy combinations yield `unknown` for both fields. A price or billing interval alone leaves the rights unknown.
 
 ### External resources
 

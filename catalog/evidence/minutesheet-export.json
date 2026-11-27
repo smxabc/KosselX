@@ -1,0 +1,22 @@
+{
+  "productId": "minutesheet",
+  "productVersion": "0.1.0",
+  "capability": "data-export",
+  "kind": "developer-functional",
+  "origin": "KosselX example author",
+  "status": "PASS",
+  "timestamp": "2026-11-27T22:18:14Z",
+  "runtime": "v24.21.0",
+  "sourceCommit": "4bd219baa177b83a197d495b7573052add241cc7",
+  "sourceSha256": "08088a825e5d1ec40ae361942aa79d5c69a7f6d1c005221c4b9affd2366fb20d",
+  "checkSha256": "3fa1c768992963ccfe0d3dc569fed022baad03d2e5d429231058da38bd1bd891",
+  "command": "node --test examples/demo-products/minutesheet/minutesheet.test.mjs",
+  "checks": [
+    "combines repeated projects, escapes CSV quotes and sorts the rows",
+    "accepts an empty list and Unicode project names",
+    "rejects malformed entries without producing a partial export"
+  ],
+  "limitations": [
+    "Tests cover the bundled CSV utility. Network isolation and spreadsheet interoperability were not independently tested."
+  ]
+}

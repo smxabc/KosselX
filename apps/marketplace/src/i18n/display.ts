@@ -1,5 +1,6 @@
 import type { Product } from "@kosselx/protocol";
 import { capabilityName } from "../lib/catalog";
+import { rightsTypes } from "../lib/commerce";
 import { activeLocale, dateText, localeList, translate } from "./runtime.ts";
 import { htmlLanguage } from "./routing.ts";
 
@@ -19,6 +20,13 @@ export function displayPrice(pricing: Product["pricing"]): string {
 }
 
 export function displayMatcherMessage(message: string): string {
+  const rights = /^Rights type (matches|missing or unknown): (software-license|subscription|project-acquisition)$/u.exec(message);
+  if (rights) {
+    const type = translate(rightsTypes[rights[2] as keyof typeof rightsTypes]);
+    return rights[1] === "matches"
+      ? translate("Rights type matches: {type}", { type })
+      : translate("Rights type missing or unknown: {type}", { type });
+  }
   if (activeLocale() === "en") return message;
   const capability = /^(Required|Optional) capability (declared|missing): (.+)$/u.exec(message);
   if (capability) {

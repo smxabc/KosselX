@@ -2,10 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import PageTitle from '../../components/PageTitle.astro';
+import ShareCard from '../../components/ShareCard.astro';
 import { products, categoryName, capabilityName } from '../../lib/catalog';
+import { rightsDisclosures, rightsTypes } from '../../lib/commerce';
 import { formatPrice } from '../../lib/format';
 import { site } from '../../lib/site';
 import type { Evidence, Product } from '@kosselx/protocol';
+import { getProductCommerce } from '@kosselx/protocol/commerce';
+import evidenceReviews from '../../../../../catalog/evidence/reviewed.json';
 
 export function getStaticPaths() {
   return products.map((product, index) => ({ params: { id: product.id }, props: { product, index } }));
@@ -22,6 +26,7 @@ const {
   deployment, technologies, support, tags, updatedAt, installation, limitations, dataProcessing, maintenance,
   targetAudience, ownership, interfaces, extensions, links, repository, demo, screenshots,
 } = product;
+const { rights, sellerContactUrl } = getProductCommerce(product);
 const evidenceKinds: Record<Evidence['kind'], string> = {
   metadata: 'Metadata',
   static: 'Static inspection',
@@ -40,9 +45,9 @@ function externalLink(url: string | undefined) {
 }
 
 function publishedArtifact(item: Evidence) {
-  if (id === 'ledgerleaf' && item.id === 'ledgerleaf-csv' && item.artifact === 'evidence/ledgerleaf-csv.json') {
-    return site.urls.ledgerleafCsvEvidence;
-  }
+  const receipt = evidenceReviews.find((review) => review.productId === id &&
+    review.productVersion === version && review.evidenceId === item.id && review.artifact === item.artifact);
+  return receipt ? '/' + receipt.artifact : undefined;
 }
 
 const productLinks = [
@@ -76,6 +81,7 @@ const productLinks = [
     <div class="actions detail-actions">
       <a class="button primary" href={`${site.urls.compare}?product=${encodeURIComponent(id)}`}>Compare product <Icon name="compare" size={17} /></a>
       <a class="button outline" href={site.urls.manifestDownload(id)} download="kosselx.json">Download product JSON <Icon name="download" size={17} /></a>
+      <a class="button outline" href="#share-product">Share this product</a>
     </div>
     <div class="detail-layout">
       <div class="detail-main">
@@ -114,6 +120,7 @@ const productLinks = [
               })}
             </div>
           ) : <p>The publisher included no evidence for this listing.</p>}
+          {id === 'minutesheet' && <p><a class="text-link" href="/reports/minutesheet.json">Local static report <Icon name="external" size={16} /></a></p>}
         </section>
         <section class="surface">
           <h2>Setup and limitations</h2>
@@ -144,13 +151,16 @@ const productLinks = [
         </section>}
         <section class="surface"><h2>Ownership declaration</h2><p>{ownership.statement}</p><p class="muted">{ownership.declaredBy} · {ownership.status}</p></section>
         {tags.length > 0 && <section class="surface"><h2>Tags</h2><ul class="chip-list">{tags.map((tag) => <li>{tag}</li>)}</ul></section>}
+        <ShareCard {product} />
       </div>
       <aside class="surface detail-aside">
         <h2>Product details</h2>
         <dl class="facts">
-          <div><dt>Publisher</dt><dd>{publisher.name}</dd></div>
+          <div><dt>Publisher</dt><dd><a href={site.urls.publisher(publisher.id)}>{publisher.name}</a></dd></div>
           <div><dt>Version</dt><dd>{version}</dd></div>
           <div><dt>Pricing</dt><dd>{formatPrice(pricing)}</dd></div>
+          <div><dt>Rights type</dt><dd>{rightsTypes[rights.type]}</dd></div>
+          <div><dt>Rights disclosure</dt><dd>{rightsDisclosures[rights.status]}</dd></div>
           <div><dt>License</dt><dd>{licensing.id}</dd></div>
           <div><dt>Deployment</dt><dd>{deployment.modes.join(', ') || 'Unspecified'}</dd></div>
           <div><dt>Hosting</dt><dd>{deployment.hosting.join(', ') || 'Unspecified'}</dd></div>
@@ -158,6 +168,8 @@ const productLinks = [
           <div><dt>Support</dt><dd>{support.channels.join(', ') || 'Unspecified'}</dd></div>
           <div><dt>Updated</dt><dd><time datetime={updatedAt}>{updatedAt.slice(0, 10)}</time></dd></div>
         </dl>
+        {fictional && <p class="notice">Fictional example with illustrative pricing and rights.</p>}
+        {sellerContactUrl && <a class="text-link" href={sellerContactUrl} rel="noopener noreferrer">Publisher contact <Icon name="external" size={16} /></a>}
         <a class="text-link" href={site.urls.productRecord(id)}>Open API product record <Icon name="external" size={16} /></a>
         <a class="text-link" href={`${site.urls.report}?product=${encodeURIComponent(id)}`}>Report this listing <Icon name="external" size={16} /></a>
       </aside>

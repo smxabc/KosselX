@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { products, capabilities } from '../lib/catalog';
+import { rightsTypes } from '../lib/commerce';
+import { readMarketplaceCatalog } from '../lib/reviewed-catalog';
 
 interface Props {
   id?: string;
@@ -17,9 +19,10 @@ const fields = [
 const currencies = options(['EUR', 'USD', ...products.flatMap((product) => product.pricing.currency ?? [])]);
 const technologies = options(products.flatMap((product) => product.technologies));
 const support = options(products.flatMap((product) => product.support.channels));
+const receipts = readMarketplaceCatalog().functionalEvidenceReviews;
 ---
 <div class="match-layout">
-  <form id={id} class="surface stack" method="dialog" data-requirements-form>
+  <form id={id} class="surface stack" method="dialog" data-requirements-form data-reviewed-receipts={JSON.stringify(receipts)}>
     <p class="muted" data-local-notice>Enable JavaScript to evaluate or download your requirements. This form works locally in your browser.</p>
     <fieldset class="stack" data-local-fields disabled>
       <legend class="sr-only">Software requirements</legend>
@@ -42,7 +45,7 @@ const support = options(products.flatMap((product) => product.support.channels))
         </div>
       </details>
       <details class="filter-disclosure">
-        <summary>Budget and deployment <Icon name="chevron" size={16} /></summary>
+        <summary><span>Budget, rights and deployment</span><Icon name="chevron" size={16} /></summary>
         <div class="stack choice-fields">
           <div class="field">
             <label for="budget-max">Maximum budget</label>
@@ -50,8 +53,9 @@ const support = options(products.flatMap((product) => product.support.channels))
           </div>
           <div class="split-fields">
             <div class="field"><label for="currency">Currency</label><select id="currency" name="currency">{currencies.map((currency) => <option value={currency}>{currency}</option>)}</select></div>
-            <div class="field"><label for="budget-model">Billing period</label><select id="budget-model" name="budget-model"><option value="monthly">Monthly</option><option value="annual">Annual</option><option value="one-time">One-time</option></select></div>
+            <div class="field"><label for="budget-model">Billing period</label><select id="budget-model" name="budget-model"><option value="monthly">Monthly</option><option value="annual">Annual</option><option value="one-time">One-time</option><option value="source-acquisition">Source acquisition</option></select></div>
           </div>
+          <div class="field"><label for="rights-type">Rights type</label><select id="rights-type" name="rights-type"><option value="">Any</option>{Object.entries(rightsTypes).filter(([value]) => value !== 'unknown').map(([value, label]) => <option value={value}>{label}</option>)}</select></div>
           {fields.map(([key, label, values]) => <div class="field"><label for={key}>{label}</label><select id={key} name={key}><option value="">Any</option>{values.map((value) => <option value={value}>{value}</option>)}</select></div>)}
           <fieldset><legend>Required technologies</legend><div class="choice-grid">{technologies.map((value) => <label class="choice"><input type="checkbox" name="technology" value={value} />{value}</label>)}</div></fieldset>
           <fieldset><legend>Required support channels</legend><div class="choice-grid">{support.map((value) => <label class="choice"><input type="checkbox" name="support" value={value} />{value}</label>)}</div></fieldset>
@@ -70,6 +74,13 @@ const support = options(products.flatMap((product) => product.support.channels))
       <button class="button outline" id="download-matches" type="button" disabled>Download match JSON <Icon name="download" size={16} /></button>
     </div>
     <p id="match-status" class="notice" aria-live="polite" tabindex="-1">Set your requirements and choose Find matches.</p>
+    <section id="mandatory-gaps" class="surface" aria-labelledby="mandatory-gaps-heading" hidden>
+      <h3 id="mandatory-gaps-heading">Unmet mandatory requirements</h3>
+      <p id="mandatory-gaps-summary"></p>
+      <ul id="mandatory-gaps-list"></ul>
+      <button id="download-gap-request" class="button outline" type="button">Download this request <Icon name="download" size={17} /></button>
+      <p id="gap-request-status" class="form-status" role="status"></p>
+    </section>
     <div id="match-results" class="match-results"></div>
   </section>
 </div>

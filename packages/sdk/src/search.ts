@@ -1,4 +1,22 @@
 import type { Product } from "@kosselx/protocol";
+
+export interface ReviewedEvidenceArtifact {
+  productId: string;
+  productVersion: string;
+  capabilityId: string;
+  evidenceId: string;
+  artifact: string;
+  sha256: string;
+}
+
+export interface ReviewedVerificationReport {
+  productId: string;
+  productVersion: string;
+  manifestSha256: string;
+  reportSha256: string;
+  path: string;
+}
+
 export interface SearchFilter {
   query?: string;
   category?: string;

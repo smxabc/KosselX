@@ -1,6 +1,6 @@
 {
   "name": "kosselx-alpha",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -20,7 +20,8 @@
     "benchmark": "tsx scripts/benchmark.ts",
     "mcp": "tsx packages/mcp-server/src/stdio.ts",
     "check": "corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build && corepack pnpm e2e",
-    "badges": "tsx scripts/badges.ts"
+    "badges": "tsx scripts/badges.ts",
+    "demo": "corepack pnpm --filter @kosselx/verify build && tsx scripts/exchange-demo.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

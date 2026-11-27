@@ -1,4 +1,5 @@
 import type { Product } from "@kosselx/protocol";
+import { getProductCommerce } from "@kosselx/protocol/commerce";
 import { z } from "zod";
 
 const label = z.string().trim().min(1).max(100);
@@ -12,6 +13,7 @@ export const requirementsSchema = z.strictObject({
   optional: list.optional(),
   deployment: label.optional(),
   license: label.optional(),
+  rightsType: z.enum(["software-license", "subscription", "project-acquisition"]).optional(),
   hosting: label.optional(),
   technologies: list.optional(),
   support: list.optional(),
@@ -19,7 +21,7 @@ export const requirementsSchema = z.strictObject({
     .strictObject({
       max: z.number().finite().nonnegative().max(1e12),
       currency: z.string().regex(/^[A-Z]{3}$/),
-      model: z.enum(["monthly", "annual", "one-time"]),
+      model: z.enum(["monthly", "annual", "one-time", "source-acquisition"]),
     })
     .optional(),
 });
@@ -37,7 +39,7 @@ export function describePrice({ model, amount, currency }: Product["pricing"]) {
 }
 
 function budgetFits(price: Product["pricing"], budget: NonNullable<Requirements["budget"]>) {
-  if (price.model === "free") return true;
+  if (price.model === "free") return budget.model !== "source-acquisition";
   if (price.amount === undefined || price.currency !== budget.currency) return false;
   if (price.model === budget.model) return price.amount <= budget.max;
   if (price.model === "monthly" && budget.model === "annual") return price.amount * 12 <= budget.max;
@@ -45,7 +47,16 @@ function budgetFits(price: Product["pricing"], budget: NonNullable<Requirements[
   return false;
 }
 
-function assess(product: Product, req: Requirements) {
+interface EvidenceBinding {
+  productId: string;
+  productVersion: string;
+  capabilityId: string;
+  evidenceId: string;
+}
+function bindingKey(product: string, version: string, capability: string, evidence: string) {
+  return JSON.stringify([product, version, capability, evidence]);
+}
+function assess(product: Product, req: Requirements, reviewed?: ReadonlySet<string>) {
   const supported = product.capabilities.filter((c) => c.status === "supported");
   const ids = new Set(supported.map((c) => c.id));
   const matched = (req.required ?? []).filter((id) => ids.has(id));
@@ -66,6 +77,7 @@ function assess(product: Product, req: Requirements) {
   check(req.deployment, product.deployment.modes, "Deployment");
   check(req.hosting, product.deployment.hosting, "Hosting");
   check(req.license, [product.licensing.id], "License");
+  check(req.rightsType, [getProductCommerce(product).rights.type], "Rights type");
   for (const tech of req.technologies ?? []) check(tech, product.technologies, "Technology");
   for (const channel of req.support ?? []) check(channel, product.support.channels, "Support");
   if (req.budget) {
@@ -81,15 +93,24 @@ function assess(product: Product, req: Requirements) {
   const functional = product.evidence.filter(
     (e) => e.kind === "developer-functional" || e.kind === "independent-functional",
   );
-  const ofKind = (ids: string[], kind?: string) =>
-    functional.filter((e) => ids.includes(e.id) && (!kind || e.kind === kind));
-  const evidenced = relevant.filter((c) => ofKind(c.evidenceRefs).length);
-  const independent = relevant.filter((c) => ofKind(c.evidenceRefs, "independent-functional").length);
+  function citations(cap: Product["capabilities"][number]) {
+    return functional.filter(
+      (record) =>
+        cap.evidenceRefs.includes(record.id) &&
+        (!reviewed ||
+          ((!product.fictional || record.kind !== "independent-functional") &&
+            reviewed.has(bindingKey(product.id, product.version, cap.id, record.id)))),
+    );
+  }
+  const covered = relevant.map((cap) => ({ cap, records: citations(cap) }));
+  const evidenced = covered.filter((row) => row.records.length).map((row) => row.cap);
+  const independent = covered.filter((row) => row.records.some((e) => e.kind === "independent-functional"));
+  const relevantIds = new Set(covered.flatMap((row) => row.records.map((record) => record.id)));
   const evidence = functional
-    .filter((e) => relevant.some((c) => c.evidenceRefs.includes(e.id)))
+    .filter((record) => relevantIds.has(record.id))
     .map((e) => e.kind + ": " + e.id + " — " + e.summary);
-  const mandatoryGaps = gaps.length;
-  const eligible = mandatoryGaps === 0;
+  const mandatoryGaps = [...gaps];
+  const eligible = mandatoryGaps.length === 0;
   if (relevant.length > evidenced.length)
     gaps.push(
       "Functional evidence missing for: " +
@@ -102,6 +123,8 @@ function assess(product: Product, req: Requirements) {
   return {
     product,
     eligible,
+    mandatoryGaps,
+    evidenceBasis: reviewed ? ("reviewed-artifacts" as const) : ("publisher-declared" as const),
     matched,
     missing,
     reasons,
@@ -112,7 +135,7 @@ function assess(product: Product, req: Requirements) {
     order: [
       Number(eligible),
       matched.length,
-      -mandatoryGaps,
+      -mandatoryGaps.length,
       optional.length,
       independent.length,
       evidenced.length,
@@ -121,10 +144,21 @@ function assess(product: Product, req: Requirements) {
   };
 }
 
-export function matchRequirements(products: readonly Product[], input: Requirements) {
+export function matchRequirements(
+  products: readonly Product[],
+  input: Requirements,
+  reviewedReceipts?: readonly EvidenceBinding[],
+) {
   const req = requirementsSchema.parse(input);
   if (products.length > 500) throw new RangeError("Catalog limit is 500 products.");
-  const rows = products.map((product) => assess(product, req));
+  if (reviewedReceipts && reviewedReceipts.length > 500)
+    throw new RangeError("Review limit is 500 receipts.");
+  const reviewed =
+    reviewedReceipts &&
+    new Set(
+      reviewedReceipts.map((r) => bindingKey(r.productId, r.productVersion, r.capabilityId, r.evidenceId)),
+    );
+  const rows = products.map((product) => assess(product, req, reviewed));
   rows.sort((a, b) => {
     for (let i = 0; i < a.order.length; i++) if (a.order[i] !== b.order[i]) return b.order[i] - a.order[i];
     return a.product.id < b.product.id ? -1 : Number(a.product.id !== b.product.id);

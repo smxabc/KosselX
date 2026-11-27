@@ -1,8 +1,10 @@
 import { compareProducts } from '@kosselx/sdk/search';
 import type { Product } from '@kosselx/protocol';
+import { getProductCommerce } from '@kosselx/protocol/commerce';
 import { displayPrice } from '../i18n/display';
 import { activeLocale, loadTranslations, localeList, localizedPath, numberText, translate } from '../i18n/runtime';
 import { capabilityName, categoryName, products } from '../lib/catalog';
+import { rightsDisclosures, rightsTypes } from '../lib/commerce';
 import { site } from '../lib/site';
 import { downloadJson } from './download';
 
@@ -12,6 +14,7 @@ const form = document.querySelector<HTMLFormElement>('#compare-form');
 const table = document.querySelector<HTMLTableElement>('#comparison-table');
 const selection = document.querySelectorAll<HTMLInputElement>('#compare-form input[name=product]');
 const status = document.querySelector<HTMLElement>('#comparison-status');
+const disclosure = document.querySelector<HTMLElement>('#comparison-disclosure');
 const download = document.querySelector<HTMLButtonElement>('#download-comparison');
 
 const renderList = (items: string[]) => {
@@ -23,6 +26,8 @@ const fields: [string, (product: Product) => string][] = [
   ['Publisher', ({ publisher }) => publisher.name],
   ['Version', ({ version }) => version],
   ['Price', ({ pricing }) => displayPrice(pricing)],
+  ['Rights type', (product) => translate(rightsTypes[getProductCommerce(product).rights.type])],
+  ['Rights disclosure', (product) => translate(rightsDisclosures[getProductCommerce(product).rights.status])],
   ['License', ({ licensing }) => licensing.id],
   ['Deployment', ({ deployment }) => renderList(deployment.modes)],
   ['Hosting', ({ deployment }) => renderList(deployment.hosting)],
@@ -34,11 +39,12 @@ const fields: [string, (product: Product) => string][] = [
     translate('{kind}: {summary}', { kind: translate(kind), summary: translate(summary) })))],
 ];
 
-if (form && table?.tHead && table.tBodies[0] && table.parentElement && status && download) {
+if (form && table?.tHead && table.tBodies[0] && table.parentElement && status && download && disclosure) {
   const head = table.tHead;
   const body = table.tBodies[0];
   const region = table.parentElement;
   const resultStatus = status;
+  const rightsNotice = disclosure;
   const downloadButton = download;
   let selected: Product[] = [];
 
@@ -56,6 +62,7 @@ if (form && table?.tHead && table.tBodies[0] && table.parentElement && status &&
     head.replaceChildren();
     body.replaceChildren();
     region.hidden = selected.length < 2;
+    rightsNotice.hidden = selected.length < 2;
     downloadButton.disabled = selected.length < 2;
     resultStatus.classList.toggle('sr-only', selected.length >= 2);
     if (selected.length < 2) {

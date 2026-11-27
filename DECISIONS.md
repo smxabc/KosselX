@@ -13,6 +13,10 @@
 
 The lockfile is the authoritative dependency graph. [Cost assumptions](COSTS.md) · [License scope](LICENSE) · [Release checklist](RELEASE_CHECKLIST.md)
 
+## Strategic extension
+
+Commercial rights are an optional namespaced extension of protocol 0.1.0. A purchase price, billing cadence and an offer of project ownership convey different information. For buyer matching, the catalog passes version- and capability-bound functional receipts explicitly. Reuse the reference validator in an independent catalog and apply a separate human publication policy. Private buyer briefs, shareable static cards and the local MCP client work without new infrastructure. [Portable catalog](docs/protocol/INDEPENDENT_CATALOG.md) · [Architecture](ARCHITECTURE.md)
+
 ## Localized static pages and appearance
 
 English source pages generate German, Spanish, French and Simplified Chinese editions. Version-pinned parse5 8.0.0 parses the generated markup so translated text can retain link and code boundaries. Browser controls use local dictionaries. Locale prefixes apply to human pages. JSON schemas, API paths, protocol values and exports remain portable across languages. Language selection travels in the URL, while the device remembers its explicit theme preference. This design requires neither an inference service nor a translation account.

@@ -22,6 +22,8 @@ export const site = {
     catalog: '/api/v1/products.json',
     ledgerleafCsvEvidence: '/evidence/ledgerleaf-csv.json',
     product: (id: string) => `/products/${encodeURIComponent(id)}/`,
+    publisher: (id: string) => `/publishers/${encodeURIComponent(id)}/`,
+    productCard: (id: string) => `/cards/en/${encodeURIComponent(id)}.svg`,
     manifestDownload: (id: string) => `/manifests/${encodeURIComponent(id)}/kosselx.json`,
     productRecord: (id: string) => `/api/v1/products/${encodeURIComponent(id)}.json`,
     productSchema: '/schemas/kosselx.schema.json',

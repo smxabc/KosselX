@@ -50,3 +50,9 @@ Use GET or HEAD. JSON resources use application/json and public read-only CORS o
 ## Localized marketplace
 
 The Astro build emits English pages and renders static translations from the dictionaries in `apps/marketplace/src/i18n/translations/`. The build translates public text, accessible names and metadata, preserves escaped content and generates alternate language links. Search, comparison and matching reuse the same reviewed catalog identifiers in all five languages. Localized client strings contain explanations and display values. The original protocol data stays available through the shared static API. Run `corepack pnpm exec tsx scripts/localize-inventory.ts --missing=de` after a build to identify translation changes.
+
+## Strategic extension
+
+The commercial vocabulary uses an optional namespaced protocol extension. SDK projections distinguish license type and rights availability from payment cadence. The signed-in seller and payment concepts remain outside the static marketplace. The approved offer index is served at `/api/v1/offers.json`, per-product offers at `/api/v1/offers/{id}.json`, and evidence indexes at `/api/v1/evidence/{id}.json`. Each published artifact or static report is checked against its review digest. Publisher profiles and share cards are derived from the same approved inputs.
+
+The demand workflow keeps briefs in browser memory and permits explicit downloads. The matcher exposes a separate list of mandatory failures and a declared evidence basis. In the official marketplace and MCP server, only eligible version- and capability-bound passing artifact receipts contribute evidence weight. The separate evaluation package describes and bounds assessment-provider output. [Demonstration](docs/demo/README.md) · [Independent catalogs](docs/protocol/INDEPENDENT_CATALOG.md) · [Evaluation interface](docs/evaluation/README.md)

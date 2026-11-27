@@ -144,6 +144,11 @@ export function localizeHtml(source: string, { locale, pathname, origin, search 
       const action = attr(node, "action");
       if (action) setAttr(node, "action", localizedPath(action, locale));
     }
+    if (attr(node, "data-localized-card") !== undefined) {
+      const field = node.tagName === "img" ? "src" : "href";
+      const path = attr(node, field);
+      if (path?.startsWith("/cards/en/")) setAttr(node, field, path.replace("/cards/en/", `/cards/${locale}/`));
+    }
     const canTranslate = allowTranslation && attr(node, "translate") !== "no" && !localeOption;
     let richReplaced = false;
     if (canTranslate) {

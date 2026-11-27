@@ -35,5 +35,7 @@ jobs:
         run: PLAYWRIGHT_SKIP_BROWSER_GC=1 corepack pnpm exec playwright install --with-deps chromium
       - name: Run lint, type, test, build and browser checks
         run: corepack pnpm check
+      - name: Reproduce the local developer-to-buyer demonstration
+        run: corepack pnpm demo
       - name: Run the synthetic benchmark
         run: corepack pnpm benchmark

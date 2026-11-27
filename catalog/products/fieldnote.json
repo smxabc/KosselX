@@ -112,5 +112,12 @@
     }
   ],
   "screenshots": [],
-  "demo": null
+  "demo": null,
+  "vendorExtensions": {
+    "org.kosselx.commerce": {
+      "version": 1,
+      "rightsType": "software-license",
+      "rightsStatus": "declared"
+    }
+  }
 }

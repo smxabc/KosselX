@@ -1,27 +1,32 @@
 [
   {
     "id": "bayline",
-    "sha256": "967a42237d23be0d77a317d5c8838d330032fe7ff6d85dc6515e069e8b2bce0b",
+    "sha256": "3a516dd7a2b1353a296e52131cd7c50931105cdd721a22941b2039a003b13e3c",
     "scope": "fictional-demo"
   },
   {
     "id": "fieldnote",
-    "sha256": "b89ecb5f3a93aa6990b19e75da3dd8284d32ef279632ddd7586af5443bc3b74a",
+    "sha256": "a834aba4a34a04d4f9347f3eb7b2503b85fc33c515069e55b7ad63ac4441e154",
     "scope": "fictional-demo"
   },
   {
     "id": "handoff-desk",
-    "sha256": "2c6987df0ed1c02b857eb94257225d49e05b3146c09a11f368b2f9bd8ce15005",
+    "sha256": "c07804368dc48ba53773e78ecf716a0cb5654fbb26f9927e6995413067850cb7",
     "scope": "fictional-demo"
   },
   {
     "id": "ledgerleaf",
-    "sha256": "b633c7173f8e5e443c095c4ca8b1ff98c798fe0bc6ef06a8bca837a315f0dcf8",
+    "sha256": "0d59ce6979cd51442febcb591401977a6fc9469de0974bc59a3476fcb915979c",
     "scope": "fictional-demo"
   },
   {
     "id": "signal-shelf",
-    "sha256": "c9c69f1627853e65d5af0ed9967216309205494c47f369624da2154d286a0743",
+    "sha256": "8e48ce6989ae7188ca58097cdc7f481e2148bf92e687b86a21899ada942f0fb5",
     "scope": "fictional-demo"
+  },
+  {
+    "id": "minutesheet",
+    "scope": "fictional-demo",
+    "sha256": "abdf44242b6f04b6081a1f53eacada4ae24dfc35a334cd9c831c72fa24631e74"
   }
 ]

@@ -2,13 +2,13 @@
 
 Runtime Node v24.21.0 on darwin arm64. 7 synthetic manifests, 11 labeled requests and 14 audited product–request pairs.
 
-Input SHA-256 `a3532bd5f90fdcbe37b186cf7a54d577e68ab0e1895fb311479062217b6b7ee0`.
+Input SHA-256 `f3bfa486e3f46f360b8e929295b50d72219b44c40a86a8fdfb48b504143f56d7`.
 
 | Method | Fit-case coverage | Eligible candidate recall | Exact top-1 | Required gap recall | Required gap precision | Evidence gap recall | Evidence gap precision | Median ms/query |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Keyword | 6/8 | 12/16 | 4/11 | 0/5 | — | 0/13 | — | 0.004 |
-| Structured only | 8/8 | 16/16 | 9/11 | 5/5 | 5/5 | 0/13 | — | 0.010 |
-| Evidence-aware | 8/8 | 16/16 | 11/11 | 5/5 | 5/5 | 13/13 | 13/13 | 0.011 |
+| Structured only | 8/8 | 16/16 | 9/11 | 5/5 | 5/5 | 0/13 | — | 0.012 |
+| Evidence-aware | 8/8 | 16/16 | 11/11 | 5/5 | 5/5 | 13/13 | 13/13 | 0.012 |
 
 | Request | Expected top result | Keyword | Structured only | Evidence-aware |
 | --- | --- | --- | --- | --- |

@@ -9,7 +9,7 @@ import { site } from '../lib/site';
 const waysToUse = [
   { icon: 'search', title: 'Find relevant software', text: 'Search by product, category or capability to narrow down the catalog.', href: site.urls.explore, action: 'Browse the catalog' },
   { icon: 'compare', title: 'Compare the details', text: 'Check pricing, license, deployment and evidence side by side.', href: site.urls.compare, action: 'Compare products' },
-  { icon: 'match', title: 'Start with requirements', text: 'Set required capabilities and a budget to see matches, evidence and gaps.', href: site.urls.match, action: 'Find matches' },
+  { icon: 'match', title: 'Start with requirements', text: 'Set required capabilities and a budget to see matches, evidence and gaps.', href: site.urls.requests, action: 'Prepare a buyer request' },
 ];
 ---
 <Layout>
@@ -19,8 +19,8 @@ const waysToUse = [
         <h1>{site.headline}</h1>
         <p>{site.description}</p>
         <div class="actions">
-          <a class="button primary" href={site.urls.explore}>Explore software <Icon name="arrow" size={17} /></a>
-          <a class="button outline" href={site.urls.submit}>List your product <Icon name="arrow" size={17} /></a>
+          <a class="button primary" href={site.urls.requests}>Start a private buyer request <Icon name="arrow" size={17} /></a>
+          <a class="button outline" href={site.urls.explore}>Explore software <Icon name="arrow" size={17} /></a>
         </div>
         <form class="hero-search" action={site.urls.explore} method="get" role="search" aria-label="Search the catalog">
           <label class="sr-only" for="home-query">Search software</label>

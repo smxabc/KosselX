@@ -9,3 +9,7 @@ Version 0.1.0 is the first formal KosselX protocol version. There is no earlier 
 5. Run validation and generate a fresh verification report against the migrated manifest and checkout. Keep any older reports with their original metadata.
 
 Consumers should check `protocolVersion` before interpreting a payload and return an unsupported-version error for unknown versions. Future releases will provide schema and migration notes with their changes.
+
+## Adopt the optional commerce extension
+
+Keep `protocolVersion` at `0.1.0`. Add `vendorExtensions["org.kosselx.commerce"]` with `version: 1`, `rightsType` and `rightsStatus` if the publisher can distinguish the proposed arrangement from the billing model. Set unknown fields explicitly when terms are unavailable. An optional `sellerContactUrl` requires a real product and publication permission. Update the catalog review when any reviewed manifest bytes change. See the [field definitions](README.md#pricing-and-licensing).

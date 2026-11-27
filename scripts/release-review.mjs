@@ -43,10 +43,20 @@ for (const entry of artifacts) {
     links++;
   }
 }
+for (const record of JSON.parse(readFileSync(join(checkout, "catalog/reviewed.json"), "utf8"))) {
+  const bytes = readFileSync(join(dist, "manifests", record.id, "kosselx.json"));
+  if (createHash("sha256").update(bytes).digest("hex") !== record.sha256)
+    bad.add("published manifest differs from reviewed bytes");
+}
 for (const receipt of receipts) {
   const bytes = readFileSync(join(dist, receipt.artifact));
   if (createHash("sha256").update(bytes).digest("hex") !== receipt.sha256)
     bad.add("published evidence differs from reviewed bytes");
+}
+for (const receipt of JSON.parse(readFileSync(join(checkout, "catalog/reports/reviewed.json"), "utf8"))) {
+  const bytes = readFileSync(join(dist, "reports", receipt.productId + ".json"));
+  if (createHash("sha256").update(bytes).digest("hex") !== receipt.reportSha256)
+    bad.add("published static report differs from reviewed bytes");
 }
 if (bad.size) throw new Error([...bad].join("\n"));
 console.log(

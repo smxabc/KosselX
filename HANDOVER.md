@@ -1,4 +1,14 @@
-# KosselX public alpha handover
+# KosselX alpha handover
+
+## Current local candidate · v0.1.0-alpha.2
+
+**IMPLEMENTED · TESTED · READY FOR REVIEW.** Branch `strategic-alpha` adds a sixth fictional listing for the runnable MinuteSheet converter. Run `corepack pnpm demo` after installing workspace dependencies to follow a developer through local submission, an isolated catalog decision, private buyer matching and an external MCP comparison. `corepack pnpm demo --keep` preserves the offline preview and report. [Walkthrough and five actual screenshots](docs/demo/README.md)
+
+A clean, frozen offline install from the existing cache passed lint, type checks, 68 unit/integration tests, the production build and 52 desktop/mobile browser cases. The demo ran three additional first-party functional tests. The 235-file build supports five languages. The SDK verified the exact bytes of MinuteSheet's static report and manifest. Commercial rights, seller-contact review, evidence-aware matching and optional evaluation providers are documented in the [architecture](ARCHITECTURE.md) and [protocol guide](docs/protocol/INDEPENDENT_CATALOG.md). [Current verification record](PROGRESS.md)
+
+The candidate uses local files, CPU and standard browser APIs. Additional infrastructure cost was EUR 0. The next pilot needs real participants, consent and an authorized listing. External demand, a timed human submission and an attributable sale remain open. Hosted CI and publication for alpha.2 are pending a release decision. [Pilot evidence](docs/strategy/pilot-validation.md) · [Release gates](RELEASE_CHECKLIST.md)
+
+## Public baseline · v0.1.0-alpha.1
 
 **PUBLISHED / DEPLOYED** — [source and releases](https://github.com/smxabc/KosselX/releases), [public marketplace](https://kosselx.pages.dev/). The public alpha is operated by macsConsulting. English, German, Spanish, French and Simplified Chinese are available throughout the marketplace. The header offers system, light and dark appearance.
 

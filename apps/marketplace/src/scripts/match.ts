@@ -2,12 +2,15 @@ import { matchRequirements, requirementsSchema } from '@kosselx/matching-engine'
 import { displayMatcherMessage, displayPrice } from '../i18n/display';
 import { activeLocale, loadTranslations, localizedPath, numberText, translate } from '../i18n/runtime';
 import { capabilities, capabilityName, products } from '../lib/catalog';
+import { getProductCommerce } from '@kosselx/protocol/commerce';
+import { rightsTypes } from '../lib/commerce';
 import { site } from '../lib/site';
 import { downloadJson } from './download';
 
 await loadTranslations();
 
 type Requirements = Parameters<typeof matchRequirements>[1];
+type Receipts = Parameters<typeof matchRequirements>[2];
 type Match = ReturnType<typeof matchRequirements>[number];
 
 const form = document.querySelector<HTMLFormElement>('[data-requirements-form]');
@@ -16,6 +19,11 @@ const requestStatus = form?.querySelector<HTMLElement>('[data-request-status]');
 const results = document.querySelector<HTMLElement>('#match-results');
 const status = document.querySelector<HTMLElement>('#match-status');
 const download = document.querySelector<HTMLButtonElement>('#download-matches');
+const gapPanel = document.querySelector<HTMLElement>('#mandatory-gaps');
+const gapSummary = document.querySelector<HTMLParagraphElement>('#mandatory-gaps-summary');
+const gapList = document.querySelector<HTMLUListElement>('#mandatory-gaps-list');
+const gapDownload = document.querySelector<HTMLButtonElement>('#download-gap-request');
+const gapDownloadStatus = document.querySelector<HTMLParagraphElement>('#gap-request-status');
 
 function readRequirements(data: FormData): Requirements {
   const value = (name: string) => String(data.get(name) ?? '').trim();
@@ -29,12 +37,13 @@ function readRequirements(data: FormData): Requirements {
     deployment: value('deployment') || undefined,
     hosting: value('hosting') || undefined,
     license: value('license') || undefined,
+    rightsType: (value('rights-type') || undefined) as Requirements['rightsType'],
     technologies: collect('technology'),
     support: collect('support'),
     budget: maximum === '' ? undefined : {
       max: Number(maximum),
       currency: value('currency'),
-      model: value('budget-model') as 'monthly' | 'annual' | 'one-time',
+      model: value('budget-model') as NonNullable<Requirements['budget']>['model'],
     },
   };
 }
@@ -59,7 +68,8 @@ function renderMatch(match: Match) {
   meta.className = 'match-meta';
   meta.textContent = [
     match.product.fictional ? translate('Fictional example') : '',
-    activeLocale() === 'en' ? match.price : displayPrice(match.product.pricing),
+    displayPrice(match.product.pricing),
+    translate(rightsTypes[getProductCommerce(match.product).rights.type]),
   ].filter(Boolean).join(' · ');
   item.append(meta);
 
@@ -92,7 +102,8 @@ function renderMatch(match: Match) {
   return item;
 }
 
-if (form && results && status && download && fields) {
+if (form && results && status && download && fields && gapPanel && gapSummary && gapList && gapDownload && gapDownloadStatus) {
+  const receipts = JSON.parse(form.dataset.reviewedReceipts ?? '[]') as Receipts;
   let report: { requirements: Requirements; matches: Match[] } | undefined;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -108,15 +119,29 @@ if (form && results && status && download && fields) {
       if (requestStatus) requestStatus.textContent = translate('Buyer request downloaded.');
       return;
     }
-    const matches = matchRequirements(products, requirements);
+    const matches = matchRequirements(products, requirements, receipts);
     report = { requirements, matches };
     const eligible = matches.filter((match) => match.eligible).length;
+    const closest = matches[0];
+    gapPanel.hidden = eligible > 0;
+    gapSummary.textContent = closest
+      ? translate('Closest listed product with gaps: {product}', { product: closest.product.name })
+      : translate('Review your requirements and download them as a brief.');
+    gapList.replaceChildren(...(closest?.mandatoryGaps ?? []).map((gap) => {
+      const item = document.createElement('li');
+      item.textContent = displayMatcherMessage(gap);
+      return item;
+    }));
+    gapList.hidden = !closest;
     results.replaceChildren(...matches.map(renderMatch));
-    status.textContent = matches.length === 0
-      ? translate('The catalog contains no products to evaluate.')
+    status.textContent = eligible === 0
+      ? translate('No product meets all mandatory requirements.')
       : translate('{eligible} of {count} products meet the requirements.', { eligible: numberText(eligible), count: numberText(matches.length) });
     download.disabled = false;
-    if (window.matchMedia('(max-width: 610px)').matches) status.focus();
+    if (window.matchMedia('(max-width: 610px)').matches) {
+      status.focus({ preventScroll: true });
+      status.closest('section')?.scrollIntoView({ block: 'start' });
+    }
   });
   form.addEventListener('invalid', (event) => {
     if (event.target instanceof HTMLElement) {
@@ -129,11 +154,18 @@ if (form && results && status && download && fields) {
     if (!report) return;
     report = undefined;
     results.replaceChildren();
+    gapPanel.hidden = true;
+    gapDownloadStatus.textContent = '';
     status.textContent = translate('Requirements changed. Choose Find matches to update the results.');
     download.disabled = true;
   });
   download.addEventListener('click', () => {
     if (report) downloadJson('kosselx-matches.json', report);
+  });
+  gapDownload.addEventListener('click', () => {
+    if (!report) return;
+    downloadJson('kosselx-buyer-request.json', report.requirements);
+    gapDownloadStatus.textContent = translate('Buyer request downloaded.');
   });
   fields.disabled = false;
   form.querySelector<HTMLElement>('[data-local-notice]')?.setAttribute('hidden', '');

@@ -12,6 +12,7 @@ corepack pnpm exec kosselx init ./my-project
 corepack pnpm exec kosselx validate ./my-project
 corepack pnpm exec kosselx verify ./my-project
 corepack pnpm exec kosselx report ./my-project
+corepack pnpm exec kosselx submit ./my-project
 ```
 
 Use an existing project directory. Omitting it selects the current directory.
@@ -30,6 +31,37 @@ corepack pnpm exec kosselx report ./my-project --input review-02.json
 
 A failed static check returns exit code 1 and still produces the report.
 Read, write, and validation failures return 1. Invalid arguments return 2.
+
+## Preparing a listing for review
+
+`submit` validates the existing `kosselx.json` and runs a fresh bounded static
+inspection. It creates `kosselx-submission` in the supplied project directory.
+Start with `README.md` for the review steps and the evidence-linked **Manifest
+Valid** badge. Open `listing-preview.html` in a browser to see the declared
+details and actual check statuses. The preview renders product text as plain
+text and uses only local assets.
+
+The folder contains the exact validated manifest bytes, a new
+`kosselx-report.json`, the preview, `README.md`, and the badge SVG and evidence
+JSON. The badge evidence records SHA-256 digests of both JSON files. Source
+code, dependencies, screenshots and seller evidence files are outside the export.
+The preview and report remain unsigned local drafts for human review.
+
+An invalid or unreadable manifest or a detected credential pattern blocks the
+export before the output directory is created. Skipped entries and bounded
+checks can leave warnings in the report. Review all public fields before
+sharing. The command works offline in the project directory. A listing request
+is a separate step that you can take after reviewing the draft.
+
+Output uses an exclusive directory creation. To make a new draft after edits
+or recover from an interrupted write, choose a fresh direct-child name.
+
+```sh
+corepack pnpm exec kosselx submit ./my-project --out kosselx-submission-02
+```
+
+The CLI writes `README.md` last. Use a successful command exit and the complete
+file set before sharing an output folder.
 
 ## Interpreting the report
 
@@ -97,3 +129,5 @@ The Ledgerleaf example covers two checks of its fictional CSV export fixture.
 
 Treat badge assets as local snapshots and regenerate after changing the
 manifest. [Catalog review and takedown](../security/TRUST.md)
+
+When distributing a badge for an already published product, set `PUBLIC_SITE_URL` to the HTTPS origin hosting the reviewed revision. A Listed badge then links directly to its product and a Self-Tested badge links to its scoped evidence section. A private or unlisted manifest badge links to its local validation evidence.

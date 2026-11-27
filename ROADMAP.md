@@ -8,6 +8,8 @@
 | Real commercial validation | Interview sellers and buyers, test willingness to pay, and separately document externally attributable activity. |
 | Transactions and scale | Evaluate seller/buyer accounts, private requirements and proposals, independent sandboxed evaluations, enterprise procurement, managed deployment and hosted APIs after demand and governance justify them. |
 
+The strategic alpha.2 candidate implements the local developer-to-agent journey. The next external product test uses a consenting developer, an authorized listing and a real buyer brief. Each of the seven adoption and sales milestones has a separate evidence requirement. [Private pilot protocol](docs/strategy/pilot-validation.md)
+
 ## Business hypotheses
 Ten external developers, twenty authorized real listings, five genuine buyer requests, one attributable software sale and one independent SDK/protocol integration are future targets. No user tracking is enabled. Contributors can voluntarily share aggregated counts or permissioned feedback. Label internal tests, demo interactions, founder sessions and genuine external activity separately. Search-to-detail conversion, seller referrals, SDK use and repeat purchases need an approved method, consent basis when applicable and a defined retention period before collection. Stars alone do not establish commercial demand.
 

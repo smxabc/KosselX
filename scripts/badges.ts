@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { validateProduct, type Product } from "@kosselx/protocol";
 import { z } from "zod";
+import { MANIFEST_VALID_BADGE, renderBadgeSvg, type BadgePresentation } from "../packages/verify/src/badge.js";
 import {
   credentialPatternIds,
   MANIFEST_NAME,
@@ -11,11 +12,7 @@ import { SafeFiles } from "../packages/verify/src/safe-files.js";
 import { readCatalog, root } from "./catalog-lib.js";
 
 const BADGES = {
-  "manifest-valid": {
-    label: "Manifest Valid",
-    description: "A local manifest passed KosselX protocol validation.",
-    width: 110,
-  },
+  "manifest-valid": MANIFEST_VALID_BADGE,
   listed: {
     label: "Listed",
     description: "The manifest matches a reviewed entry in the local KosselX catalog.",
@@ -45,7 +42,6 @@ type Selection = {
   catalogScope?: ListingApproval["scope"];
   evidence?: EvidenceApproval;
 };
-type Presentation = { label: string; description: string; width: number };
 const functionalResult = z.object({
   productId: z.string(),
   productVersion: z.string(),
@@ -108,7 +104,7 @@ function readListed(id: string, checkout: string, capabilityId?: string): Select
   return { ...selection, evidence };
 }
 
-function presentation(badge: Badge, { evidence, catalogScope }: Selection): Presentation {
+function presentation(badge: Badge, { evidence, catalogScope }: Selection): BadgePresentation {
   if (badge !== "self-tested") return BADGES[badge];
   if (!evidence) throw new Error("Missing functional review.");
   const scope = catalogScope === "fictional-demo" ? " fixture" : "";
@@ -116,25 +112,11 @@ function presentation(badge: Badge, { evidence, catalogScope }: Selection): Pres
   return { label, description: BADGES[badge].description, width: 20 + label.length * 8 };
 }
 
-function renderSvg({ label, description, width }: Presentation): string {
-  const brandWidth = 69;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${brandWidth + width}" height="24" role="img" aria-labelledby="title detail">
-  <title id="title">KosselX ${label}</title>
-  <desc id="detail">${description}</desc>
-  <rect width="${brandWidth + width}" height="24" rx="4" fill="#294943"/>
-  <path d="M4 0h${brandWidth - 4}v24H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#23282e"/>
-  <g fill="#fff" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
-    <text x="${brandWidth / 2}" y="16" font-weight="600">KosselX</text>
-    <text x="${brandWidth + width / 2}" y="16">${label}</text>
-  </g>
-</svg>
-`;
-}
-
 export function runBadgeCli(
   args: readonly string[],
   io: IO = process,
   checkout = root,
+  publicSite?: string,
 ): number {
   const [badge, source, target, flag, capabilityId] = args;
   if (args.length === 0 || (args.length === 1 && (badge === "--help" || badge === "-h"))) {
@@ -174,10 +156,17 @@ export function runBadgeCli(
 
   try {
     const design = presentation(badge, selection);
-    const files = SafeFiles.createDirectory(target);
     const name = `kosselx-${badge}`;
-    files.createText(`${name}.svg`, renderSvg(design));
-    files.createText("README.md", `[![KosselX ${design.label}](./${name}.svg)](./${name}.json)\n`);
+    let destination = "./" + name + ".json";
+    if (publicSite && badge !== "manifest-valid") {
+      const url = new URL(publicSite);
+      if (url.protocol !== "https:" || url.href !== url.origin + "/") throw new Error("Invalid public catalog origin.");
+      destination = url.origin + "/products/" + encodeURIComponent(product.id) + "/";
+      if (evidence) destination += "#evidence-" + encodeURIComponent(evidence.evidenceId);
+    }
+    const files = SafeFiles.createDirectory(target);
+    files.createText(`${name}.svg`, renderBadgeSvg(design));
+    files.createText("README.md", `[![KosselX ${design.label}](./${name}.svg)](${destination})\n`);
     files.createJson(`${name}.json`, {
       badge,
       productId: product.id,
@@ -201,5 +190,5 @@ export function runBadgeCli(
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  process.exitCode = runBadgeCli(process.argv.slice(2));
+  process.exitCode = runBadgeCli(process.argv.slice(2), process, root, process.env.PUBLIC_SITE_URL);
 }

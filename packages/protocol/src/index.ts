@@ -2,9 +2,13 @@ import { Ajv, type ErrorObject } from "ajv";
 import addFormats from "ajv-formats";
 import productSchema from "../schemas/kosselx.schema.json" with { type: "json" };
 import reportSchema from "../schemas/kosselx-report.schema.json" with { type: "json" };
-import type { Product, VerificationReport } from "./types.js";
+import { readCommerceExtension } from "./commerce.ts";
+import { isExternalHttpsUrl } from "./external-url.ts";
+import type { Evidence, Product, VerificationReport } from "./types.js";
 
 export type { CheckStatus, Evidence, EvidenceKind, LicenseId, Product, VerificationReport } from "./types.js";
+export { COMMERCE_EXTENSION, getProductCommerce, rightsStatuses, rightsTypes } from "./commerce.ts";
+export type { ProductCommerce, RightsStatus, RightsType } from "./commerce.ts";
 
 export const PROTOCOL_VERSION = "0.1.0";
 
@@ -14,7 +18,7 @@ const ajv = new Ajv({ allErrors: true, ownProperties: true });
 addFormats(ajv);
 const productValidator = ajv.compile<Product>(productSchema);
 const reportValidator = ajv.compile<VerificationReport>(reportSchema);
-const nonPublicSuffixes = new Set(["home", "internal", "lan", "local", "localdomain", "localhost", "onion"]);
+const evidenceValidator = ajv.compile<Evidence>({ $ref: `${productSchema.$id}#/definitions/evidence` });
 
 function schemaResult(errors: ErrorObject[] | null | undefined): ValidationResult {
   return {
@@ -37,22 +41,25 @@ function checkUniqueIds(values: { id: string }[], path: string, errors: string[]
 }
 
 function checkExternalUrl(value: string | undefined, path: string, errors: string[]): void {
-  if (value === undefined) return;
+  if (value !== undefined && !isExternalHttpsUrl(value))
+    errors.push(`${path} must be an HTTPS URL with an external domain and no credentials`);
+}
 
-  try {
-    const url = new URL(value);
-    const names = url.hostname.replace(/\.$/, "").split(".");
-    const suffix = names.at(-1) ?? "";
-    const validDomain =
-      names.length > 1 &&
-      names.every((name) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(name)) &&
-      /^[a-z]/.test(suffix) &&
-      !nonPublicSuffixes.has(suffix);
-    if (url.protocol === "https:" && validDomain && !url.username && !url.password) return;
-  } catch {
-    // The URL parser also rejects invalid ports and host syntax.
-  }
-  errors.push(`${path} must be an HTTPS URL with an external domain and no credentials`);
+function checkEvidence(value: Evidence, path: string, errors: string[]): void {
+  checkExternalUrl(value.url, `${path}/url`, errors);
+  if (
+    (value.kind === "developer-functional" || value.kind === "independent-functional") &&
+    !value.artifact &&
+    !value.url
+  )
+    errors.push(`${path} requires an artifact or URL for functional evidence`);
+}
+
+export function validateEvidence(value: unknown): ValidationResult {
+  if (!evidenceValidator(value)) return schemaResult(evidenceValidator.errors);
+  const errors: string[] = [];
+  checkEvidence(value, "/evidence", errors);
+  return { ok: errors.length === 0, errors };
 }
 
 export function validateProduct(value: unknown): ValidationResult {
@@ -78,15 +85,12 @@ export function validateProduct(value: unknown): ValidationResult {
   checkExternalUrl(value.licensing.termsUrl, "/licensing/termsUrl", errors);
   checkExternalUrl(value.links?.website, "/links/website", errors);
   checkExternalUrl(value.links?.documentation, "/links/documentation", errors);
+  readCommerceExtension(value, errors);
   for (const [index, screenshot] of value.screenshots.entries()) {
     checkExternalUrl(screenshot.url, `/screenshots/${index}/url`, errors);
   }
   for (const [index, evidence] of value.evidence.entries()) {
-    checkExternalUrl(evidence.url, `/evidence/${index}/url`, errors);
-    if ((evidence.kind === "developer-functional" || evidence.kind === "independent-functional") &&
-        !evidence.artifact && !evidence.url) {
-      errors.push(`/evidence/${index} requires an artifact or URL for functional evidence`);
-    }
+    checkEvidence(evidence, `/evidence/${index}`, errors);
   }
 
   return { ok: errors.length === 0, errors };

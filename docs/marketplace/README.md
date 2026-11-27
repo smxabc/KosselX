@@ -14,10 +14,17 @@ Use `pnpm dev` for UI development. Test the deployed headers and final static as
 | Discovery | `/`, `/explore/`, `/categories/`, `/products/{id}/` |
 | Evaluation | `/compare/`, `/match/` |
 | Local drafts | `/submit/`, `/requests/`, `/report/` |
+| Sharing | `/publishers/{id}/`, `/cards/{locale}/{id}.svg` |
 | Developer guidance | `/developers/`, `/docs/protocol/`, `/docs/verify/`, `/docs/agents/` |
 | Project information | `/about/`, `/roadmap/`, `/legal/` |
 
-Search and compare state can be linked using URL parameters. Requirements, buyer requests, draft product manifests and listing reports stay within the browser until downloaded. Draft controls become active after the local handler is installed. The forms use the HTML dialog method to prevent native network submission. Matching uses explicit capability priorities, budget, deployment, license, hosting, technology and support constraints. Both the match and buyer request pages use the same constraint fields and matching engine. The buyer request can also be downloaded directly as a requirements object. The optional description is included for context. Comparison downloads include the selected catalog records. A listing draft still needs completed evidence and review.
+Search and compare state can be linked using URL parameters. Requirements, buyer requests, draft product manifests and listing reports stay within the browser until downloaded. Draft controls become active after the local handler is installed. The forms use the HTML dialog method to prevent native network submission.
+
+**Buyer requests.** Start a private buyer request from the homepage. Set mandatory capabilities and constraints such as deployment, rights type or a budget with its own billing period. An optional description adds context to the export. Both the request and match pages evaluate structured fields in the browser. When zero products qualify, the results show the closest entry's unmet mandatory requirements and offer a local download. Each entry retains its own gaps and evidence. The brief is a requirements JSON object that can be reused by the matcher or shared directly by the buyer.
+
+**Prices and rights.** Comparison and detail pages display price, rights type, rights disclosure and the license identifier separately. Fictional examples are labelled on both surfaces. Comparison downloads include the selected catalog records, including any commerce extension. Listings with functional evidence receive catalog ranking credit only for passing reviewed artifacts attached to the current product version. A listing draft still needs completed evidence and review.
+
+**Product cards.** Open a product and use **Download card (SVG)** and **Copy embed HTML**. Save the SVG next to the page embedding it or update the image path to point to your own assets. The SVG is a static image with the product name and listing type. The snippet loads the image from the publisher's own site and opens the catalog listing on click with the referrer suppressed. It requires no KosselX resource request on render, script, iframe or tracking tag. A Markdown link can wrap the same locally hosted image. The listing also links to a publisher page with that publisher's reviewed entries.
 
 The site name, tagline and routes are managed in `apps/marketplace/src/lib/site.ts`. Set `PUBLIC_SITE_URL` to the approved site origin when building to emit absolute canonical links. `PUBLIC_REPOSITORY_URL` adds the approved repository link to the submission guide. Both settings are optional.
 

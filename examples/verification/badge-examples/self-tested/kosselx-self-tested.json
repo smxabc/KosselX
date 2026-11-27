@@ -3,7 +3,7 @@
   "productId": "ledgerleaf",
   "productVersion": "0.1.0",
   "protocolVersion": "0.1.0",
-  "manifestSha256": "b633c7173f8e5e443c095c4ca8b1ff98c798fe0bc6ef06a8bca837a315f0dcf8",
+  "manifestSha256": "0d59ce6979cd51442febcb591401977a6fc9469de0974bc59a3476fcb915979c",
   "catalogScope": "fictional-demo",
   "capabilityId": "data-export",
   "evidenceId": "ledgerleaf-csv",

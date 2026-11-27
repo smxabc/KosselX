@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,8 @@ import { readCatalog } from '../../scripts/catalog-lib.ts';
 import { localizeStatic } from '../../scripts/localize-static.ts';
 
 // Validate every build entry point, including direct Astro invocations.
-readCatalog(fileURLToPath(new URL('../../', import.meta.url)));
+const checkout = realpathSync(fileURLToPath(new URL('../../', import.meta.url)));
+readCatalog(checkout);
 for (const value of [process.env.PUBLIC_SITE_URL, process.env.PUBLIC_REPOSITORY_URL]) {
   if (!value) continue;
   const target = new URL(value);
@@ -38,6 +39,7 @@ export default defineConfig({
     },
   }],
   vite: {
+    define: { __KOSSELX_CHECKOUT_ROOT__: JSON.stringify(checkout) },
     build: { assetsInlineLimit: 0 },
     plugins: [{
       name: 'kosselx:browser-bundle-inventory',

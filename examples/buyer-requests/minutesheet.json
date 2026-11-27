@@ -1,0 +1,8 @@
+{
+  "description": "Synthetic studio brief: I need to export project time totals while working offline. I can run Node.js locally and need a free software license.",
+  "required": ["offline-work", "data-export"],
+  "budget": { "max": 0, "currency": "EUR", "model": "one-time" },
+  "technologies": ["Node.js"],
+  "deployment": "Local CLI",
+  "rightsType": "software-license"
+}

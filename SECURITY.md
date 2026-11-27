@@ -29,3 +29,7 @@ build, or reader's authority as urgent. Prioritize evidence and listing
 integrity issues by the capabilities, people and decisions affected.
 
 [Threat model](docs/security/THREAT_MODEL.md) · [Catalog review and takedown](docs/security/TRUST.md)
+
+## Submission and agent review
+
+The local submission command writes an allowlisted review packet to a new directory. It rechecks the project and generates its own report. Inspect the packet before deliberately sharing it. The public API exports only fixed, approved catalog resources and a reviewed example report. External clients can verify the bytes against the manifest and report digests. A seller contact is an external destination authorized for an exact reviewed entry. The alpha offers no purchase or payment tool.

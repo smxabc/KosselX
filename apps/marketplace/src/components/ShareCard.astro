@@ -1,0 +1,26 @@
+---
+import type { Product } from '@kosselx/protocol';
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+
+const { product } = Astro.props as { product: Product };
+const asset = site.urls.productCard(product.id);
+const filename = `kosselx-${product.id}.svg`;
+---
+<section id="share-product" class="surface share-product" data-share-card data-product-name={product.name} data-fictional={product.fictional ? 'true' : 'false'}>
+  <h2>Share this product</h2>
+  <p>Download the card and host it beside the page where you embed it. The image loads from your site and links back to this listing.</p>
+  <a class="share-preview" href={site.urls.product(product.id)}>
+    <img src={asset} data-localized-card alt="Open the product listing" width="440" height="152" loading="lazy" />
+  </a>
+  <div class="field" data-embed-field hidden>
+    <label for="embed-html">Embed HTML</label>
+    <textarea id="embed-html" rows="4" readonly spellcheck="false" translate="no"></textarea>
+  </div>
+  <div class="actions">
+    <a class="button outline" href={asset} data-localized-card download={filename}>Download card (SVG) <Icon name="download" size={17} /></a>
+    <button class="button outline" type="button" data-copy-embed hidden>Copy embed HTML</button>
+  </div>
+  <p class="form-status" data-embed-status role="status"></p>
+</section>
+<script src="../scripts/share-card.ts"></script>

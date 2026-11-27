@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import {
+  COMMERCE_EXTENSION,
   PROTOCOL_VERSION,
+  getProductCommerce,
   starterProduct,
   validateProduct,
   validateReport,
@@ -98,6 +100,44 @@ describe("KosselX Protocol 0.1.0", () => {
       ...example,
       vendorExtensions: { "com.example.workspace": { regions: Array.from({ length: 17 }, () => "EU") } },
     }).ok).toBe(false);
+  });
+
+  it("projects declared rights independently of billing and keeps legacy ambiguity visible", () => {
+    const monthly = { ...starterProduct(), pricing: { model: "monthly", amount: 10, currency: "USD" } as const };
+    expect(getProductCommerce(monthly).rights).toMatchObject({ type: "unknown", status: "unknown" });
+    const declared = {
+      ...monthly,
+      vendorExtensions: {
+        [COMMERCE_EXTENSION]: { version: 1, rightsType: "software-license", rightsStatus: "declared" },
+      },
+    };
+    expect(validateProduct(declared).ok).toBe(true);
+    expect(getProductCommerce(declared)).toMatchObject({
+      pricing: { model: "monthly", amount: 10, currency: "USD" },
+      rights: { type: "software-license", status: "declared", termsUrl: null },
+      sellerContactUrl: null,
+    });
+    expect(getProductCommerce({ ...monthly, pricing: { model: "source-acquisition" } }).rights).toMatchObject({
+      type: "project-acquisition", status: "negotiable",
+    });
+  });
+
+  it("validates the namespaced commerce disclosure and keeps seller links out of fictional products", () => {
+    const product = { ...starterProduct(), fictional: false };
+    const sellerContactUrl = "https://example.com/contact";
+    const extension = { version: 1, rightsType: "project-acquisition", rightsStatus: "negotiable", sellerContactUrl };
+    const withExtension = (value: typeof extension) => ({ ...product, vendorExtensions: { [COMMERCE_EXTENSION]: value } });
+    expect(validateProduct(withExtension(extension)).ok).toBe(true);
+    expect(getProductCommerce(withExtension(extension)).sellerContactUrl).toBe(sellerContactUrl);
+    for (const changes of [
+      { version: 2 }, { rightsType: "ownership-transfer" }, { rightsStatus: "approved" }, { hidden: true },
+      { sellerContactUrl: "https://test@example.com/contact" }, { sellerContactUrl: "https://router.local/contact" },
+      { sellerContactUrl: "https://example.com\\../contact" }, { sellerContactUrl: "https://example.com/\ncontact" },
+    ])
+      expect(validateProduct(withExtension({ ...extension, ...changes })).ok).toBe(false);
+    const fictional = { ...withExtension(extension), fictional: true };
+    expect(validateProduct(fictional).ok).toBe(false);
+    expect(getProductCommerce(fictional).sellerContactUrl).toBeNull();
   });
 
   it("accepts all specified report statuses and requires each check ID to be unique", () => {

@@ -156,6 +156,7 @@ legend { padding: 0; margin-bottom: 8px; font-size: 1rem; }
 .stack { display: grid; gap: 15px; align-content: start; }
 .split-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .comparison { margin-top: 24px; }
+#comparison-disclosure { margin-bottom: 10px; }
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 table { width: 100%; border-collapse: collapse; text-align: left; background: var(--panel); font-size: .92rem; }
 td, th { min-width: 155px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; padding: 11px 13px; color: var(--muted); }
@@ -183,6 +184,12 @@ thead th small { display: block; color: var(--muted); font-size: .7rem; margin-t
 .facts > div { display: grid; grid-template-columns: 6.7rem minmax(0,1fr); gap: 8px; border-bottom: 1px solid var(--line); padding-block: 8px; font-size: .89rem; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
+.share-product { display: grid; gap: 14px; }
+.share-product h2 { margin-bottom: 0; }
+.share-product > p:not(.form-status) { color: var(--muted); }
+.share-preview { width: fit-content; max-width: 100%; }
+.share-preview img { display: block; max-width: 100%; height: auto; }
+.share-product textarea { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 .match-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr); align-items: start; gap: clamp(14px, 3vw, 34px); }
 .match-layout .results-bar { margin-top: 0; }
@@ -195,6 +202,9 @@ thead th small { display: block; color: var(--muted); font-size: .7rem; margin-t
 .capability-option { display: grid; grid-template-columns: 1fr 7rem; align-items: center; gap: 7px; color: var(--muted); font-size: .85rem; }
 .capability-option select { min-height: 36px; font-size: .83rem; padding-block: 4px; }
 .match-results { display: grid; gap: 10px; margin-block: 10px; }
+#mandatory-gaps { margin-top: 10px; }
+#mandatory-gaps :is(p, ul, button) { margin-top: 10px; }
+#mandatory-gaps ul { padding-inline-start: 20px; }
 .result-card { border-inline-start: 3px solid var(--line); }
 .result-card:has(.positive) { border-inline-start-color: var(--accent); }
 .result-card h4 { margin-top: 14px; font-size: .94rem; }
