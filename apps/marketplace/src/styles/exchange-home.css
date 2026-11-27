@@ -131,7 +131,7 @@
 }
 .exchange-lightfield {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--header-height)) 0 0;
   z-index: -1;
   overflow: clip;
   pointer-events: none;

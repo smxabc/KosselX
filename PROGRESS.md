@@ -1,5 +1,11 @@
 # Alpha progress
 
+## Transparent navigation and page spacing · 28 November 2026
+
+The shared header is transparent at the top and gains a translucent surface as the page scrolls. It stays in place on desktop and mobile. The compact menu uses native disclosure controls, closes on Escape or outside interaction and restores focus after Escape. The homepage, marketplace and inner pages have wider vertical spacing and short entry or scroll effects that follow the device's motion preference. The public interaction reference was [macsLoop](https://macsloop.de/).
+
+The integrated browser confirmed the mobile route from the menu to the marketplace and the sticky header while scrolling. The German screenshots show the homepage in dark mode, the marketplace in light mode and the open mobile menu. Fifty viewport and language combinations fit without horizontal overflow. The complete check passed the production build, 68 unit and integration tests and 62 Chromium desktop and mobile tests.
+
 ## Motion and controls · 28 November 2026
 
 The local alpha has a diffraction-inspired light field, clearer primary and secondary actions and round icon controls. The product index rotates only on request. It pauses on manual navigation, when the listing link receives focus or hover, and when the page is hidden. Reduced-motion preferences disable rotation and decorative transitions. Desktop navigation stays in view while the mobile layout scrolls naturally. The interaction reference was the publicly rendered [macsLoop homepage](https://macsloop.de/).

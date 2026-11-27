@@ -195,7 +195,7 @@
 .catalog-compare .surface,
 .catalog-compare .table-scroll,
 .catalog-detail .detail-aside.surface {
-  border-radius: 0;
+  border-radius: 16px;
   box-shadow: none;
 }
 
@@ -204,12 +204,9 @@
   gap: 14px;
 }
 
-.catalog-explore .filter-panel :is(input, select, button),
-.catalog-explore .results-bar .button,
-.catalog-compare .choice,
-.catalog-compare .results-bar .button,
-.catalog-detail .detail-actions .button {
-  border-radius: 0;
+.catalog-explore .filter-panel :is(input, select),
+.catalog-compare .choice {
+  border-radius: 9px;
 }
 
 .catalog-explore .filter-panel label {

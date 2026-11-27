@@ -1,7 +1,9 @@
 .topbar {
-  position: relative;
-  z-index: 5;
-  background: var(--bg);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 12;
+  isolation: isolate;
+  background: transparent;
   border: 0;
 }
 
@@ -10,10 +12,10 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
-  min-height: 67px;
+  min-height: var(--header-height);
   gap: clamp(10px, 1.65vw, 24px);
   padding-block: 0;
-  border-bottom: 1px solid var(--text);
+  border-bottom: 1px solid transparent;
 }
 
 .topbar .wordmark,
@@ -260,27 +262,36 @@
 
   .topbar .mobile-nav nav {
     position: absolute;
-    inset: 100% 0 auto;
+    inset-block-start: calc(100% + 8px);
+    inset-inline: auto max(16px, 4vw);
+    width: min(440px, calc(100% - 32px));
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-height: calc(100dvh - 67px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    max-height: calc(100vh - var(--header-height) - 24px);
+    max-height: calc(100dvh - var(--header-height) - 24px);
     overflow-y: auto;
-    padding: 14px max(16px, 4vw) 18px;
+    overscroll-behavior: contain;
+    padding: 10px;
     background: var(--panel);
-    border-block-end: 1px solid var(--text);
+    border: 1px solid var(--line);
+    border-radius: 18px;
     box-shadow: var(--popover-shadow);
   }
 
   .topbar .mobile-nav a {
     gap: 11px;
-    padding: 7px 10px;
+    padding: 10px 13px;
+    border-radius: 11px;
   }
+
+  .topbar .mobile-nav a:hover { background: var(--panel-hover); }
 
   .topbar .mobile-nav a[aria-current="page"] { background: var(--panel-hover); }
 }
 
 @media (max-width: 650px) {
-  .topbar .topbar-inner { min-height: 59px; gap: 3px; }
+  .topbar .topbar-inner { gap: 3px; }
   .topbar .wordmark { gap: 6px; font-size: 1.29rem; }
   .topbar .wordmark svg { width: 20px; height: 20px; }
   .topbar .header-tools { gap: 0; }
@@ -314,11 +325,63 @@
 
 .topbar .header-cta { border-radius: 999px; }
 .topbar :is(.header-select, .locale-fallback summary, .mobile-nav summary) { border-radius: 999px; }
-@media (min-width: 721px) {
-  :root { scroll-padding-top: 87px; }
-  .topbar {
-    position: sticky;
-    top: 0;
-    background: color-mix(in srgb, var(--bg) 95%, var(--panel-muted));
+/* Keep the menu and toolbar stationary while only the glass layer changes. */
+:root {
+  --header-height: 76px;
+  scroll-padding-block-start: calc(var(--header-height) + 16px);
+}
+
+.topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-block-end: 1px solid var(--line);
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topbar[data-scrolled]::before,
+.topbar:has(details[open])::before { opacity: 1; }
+
+@supports (backdrop-filter: blur(12px)) {
+  .topbar::before {
+    background: color-mix(in srgb, var(--bg) 91%, transparent);
+    backdrop-filter: blur(14px) saturate(130%);
   }
+}
+
+.topbar .header-tools { gap: 8px; }
+.topbar :is(.header-select, .locale-fallback summary, .mobile-nav summary) {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 56%, transparent);
+}
+
+@media (min-width: 1201px) {
+  .topbar .topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+  .topbar .wordmark { justify-self: start; }
+  .topbar .desktop-nav { margin: 0; }
+  .topbar .header-tools { justify-self: end; }
+}
+
+@media (max-width: 650px) {
+  :root { --header-height: 64px; }
+  .topbar .header-tools { gap: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar::before { transition: opacity .22s ease; }
+  .topbar .mobile-nav[open] nav { animation: menu-arrive .2s cubic-bezier(.2,.65,.35,1) both; }
+  @keyframes menu-arrive {
+    from { opacity: .74; translate: 0 -7px; }
+    to { opacity: 1; translate: none; }
+  }
+}
+
+@media (forced-colors: active) {
+  .topbar::before { background: Canvas; backdrop-filter: none; }
 }

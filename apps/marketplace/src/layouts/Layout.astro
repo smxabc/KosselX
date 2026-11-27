@@ -6,6 +6,7 @@ import { htmlLanguage, localeFromPath, unlocalizedPath } from '../i18n/routing';
 import { primaryNavigation, site } from '../lib/site';
 import '../styles/main.css';
 import '../styles/instrument-nav.css';
+import '../styles/page-rhythm.css';
 
 const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
@@ -43,7 +44,7 @@ const footerGroups = [
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <header class="topbar">
+    <header class="topbar" data-site-header>
       <div class="wrap topbar-inner">
         <a class="wordmark" href={site.urls.home} aria-label={`${site.name} home`}>
           <Icon name="mark" size={24} />
@@ -61,7 +62,7 @@ const footerGroups = [
             <Icon name="plus" size={18} /><span>List your product</span>
           </a>
         </div>
-        <details class="mobile-nav">
+        <details class="mobile-nav" data-mobile-menu>
           <summary aria-label="Primary" title="Open menu">
             <span class="menu-open"><Icon name="menu" size={22} /></span>
             <span class="menu-close"><Icon name="close" size={22} /></span>
@@ -75,7 +76,7 @@ const footerGroups = [
         </details>
       </div>
     </header>
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main" tabindex="-1" class={unlocalizedPath(Astro.url.pathname) === site.urls.home ? "home-main" : "inner-main"}><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <a class="wordmark footer-brand" href={site.urls.home} aria-label={`${site.name} home`}>
@@ -91,3 +92,4 @@ const footerGroups = [
     </footer>
   </body>
 </html>
+<script src="../scripts/site-header.ts"></script>
