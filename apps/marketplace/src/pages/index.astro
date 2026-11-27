@@ -15,24 +15,27 @@ const waysToUse = [
 ];
 ---
 <Layout>
-  <section class="wrap exchange-hero">
-    <div class="exchange-intro">
-      <p class="exchange-subtitle">The global exchange for software.</p>
-      <h1>{site.headline}</h1>
-      <p class="exchange-description">{site.description}</p>
-      <form class="exchange-search" action={site.urls.explore} method="get" role="search" aria-label="Search the catalog">
-        <label class="sr-only" for="home-query">Search software</label>
-        <Icon name="search" size={19} />
-        <input id="home-query" name="q" type="search" maxlength="200" placeholder="Product or capability" />
-        <button type="submit" aria-label="Search" title="Search"><Icon name="arrow" size={22} /></button>
-      </form>
-      <div class="exchange-actions">
-        <a href={site.urls.requests}><Icon name="match" size={17} /><span>Start a private buyer request</span></a>
-        <a href={site.urls.explore}><Icon name="grid" size={17} /><span>Explore software</span></a>
+  <div class="exchange-atmosphere">
+    <div class="exchange-lightfield" aria-hidden="true"></div>
+    <section class="wrap exchange-hero">
+      <div class="exchange-intro">
+        <p class="exchange-subtitle">The global exchange for software.</p>
+        <h1>{site.headline}</h1>
+        <p class="exchange-description">{site.description}</p>
+        <form class="exchange-search" action={site.urls.explore} method="get" role="search" aria-label="Search the catalog">
+          <label class="sr-only" for="home-query">Search software</label>
+          <Icon name="search" size={19} />
+          <input id="home-query" name="q" type="search" maxlength="200" placeholder="Product or capability" />
+          <button type="submit" aria-label="Search" title="Search"><Icon name="arrow" size={22} /></button>
+        </form>
+        <div class="exchange-actions">
+          <a class="button primary" href={site.urls.requests}><span>Start a private buyer request</span><Icon name="arrow" size={17} /></a>
+          <a class="button outline" href={site.urls.explore}><Icon name="grid" size={17} /><span>Explore software</span></a>
+        </div>
       </div>
-    </div>
-    <CatalogInstrument />
-  </section>
+      <CatalogInstrument />
+    </section>
+  </div>
   <section class="home-section wrap exchange-band">
     <div class="section-heading">
       <div>

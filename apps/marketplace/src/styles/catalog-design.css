@@ -135,7 +135,7 @@
 }
 
 .catalog-categories-compact {
-  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
   margin-top: 6px;
 }
 
@@ -181,6 +181,10 @@
   min-block-size: 70px;
   font-size: .87rem;
   padding: 10px;
+}
+
+.catalog-categories-compact .catalog-category:lang(de) strong {
+  hyphens: auto;
 }
 
 .catalog-categories-compact .catalog-category-mark {
@@ -382,4 +386,12 @@
   .catalog-explore .filter-panel .field:first-child {
     grid-column: 1 / -1;
   }
+}
+
+@media (min-width: 950px) {
+  .catalog-categories-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 365px) {
+  .catalog-categories-compact { grid-template-columns: minmax(0, 1fr); }
 }

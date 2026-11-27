@@ -311,3 +311,14 @@
 @media (forced-colors: active) {
   .topbar .header-cta { border: 1px solid ButtonText; }
 }
+
+.topbar .header-cta { border-radius: 999px; }
+.topbar :is(.header-select, .locale-fallback summary, .mobile-nav summary) { border-radius: 999px; }
+@media (min-width: 721px) {
+  :root { scroll-padding-top: 87px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: color-mix(in srgb, var(--bg) 95%, var(--panel-muted));
+  }
+}

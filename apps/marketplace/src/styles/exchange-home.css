@@ -10,19 +10,15 @@
 }
 .exchange-intro h1:lang(zh) { letter-spacing: -.047em; line-height: 1.12; }
 .exchange-description { max-width: 34em; font-size: clamp(1.04rem,1.41vw,1.26rem); line-height: 1.45; color: var(--muted); margin-top: clamp(18px,1.8vw,28px); }
-.exchange-search { margin-top: clamp(22px,2.25vw,34px); display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px; border: 1px solid var(--field-line); border-radius: 3px; background: var(--panel); padding: 4px 4px 4px 15px; max-width: 33rem; }
+.exchange-search { margin-top: clamp(22px,2.25vw,34px); display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px; border: 1px solid var(--field-line); border-radius: 30px; background: var(--panel); padding: 5px 5px 5px 17px; max-width: 33rem; }
 .exchange-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .exchange-search > svg { color: var(--muted); }
 .exchange-search input { width: 100%; min-width: 0; min-height: 44px; color: var(--text); border: 0; outline: 0; background: transparent; font-size: .98rem; }
 .exchange-search input::placeholder { color: var(--muted); }
-.exchange-search button { width: 51px; height: 44px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); border: 0; border-radius: 1px; }
+.exchange-search button { width: 44px; height: 44px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); border: 0; border-radius: 50%; }
 .exchange-search button:hover { background: var(--primary-hover); }
-.exchange-actions { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 5px; }
-.exchange-actions a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: .845rem; font-weight: 620; color: var(--text); text-decoration: none; }
-.exchange-actions a:hover { text-decoration: underline; color: var(--accent); }
-.exchange-actions svg { color: var(--accent); }
-.instrument { background: #0e1227; color: #f6f5ff; border: 1px solid #252b45; border-radius: 4px; padding: 9px; min-width: 0; position: relative; isolation: isolate; }
-.instrument::before { content:""; position: absolute; inset: 8px; border: 1px solid #4b5473; pointer-events: none; }
+.instrument { background: #0e1227; color: #f6f5ff; border: 1px solid #252b45; border-radius: 22px; padding: 9px; min-width: 0; position: relative; isolation: isolate; }
+.instrument::before { content:""; position: absolute; inset: 8px; border-radius: 14px; border: 1px solid #4b5473; pointer-events: none; }
 .instrument-rail { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 0; }
 .plate-label { display: inline-flex; align-items: center; gap: 10px; color: #c8d1f4; font-size: .62rem; }
 .plate-cross, .plot-register { position: relative; height: 11px; width: 11px; }
@@ -47,7 +43,7 @@
 .plate-caption a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .plate-caption a svg { color: #a8b7f2; }
 .plate-controls { display: flex; gap: 5px; }
-.plate-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #7583a7; border-radius: 2px; color: #e2e8ff; background: transparent; }
+.plate-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #7583a7; border-radius: 50%; color: #e2e8ff; background: transparent; }
 .plate-controls button:is(:hover,:focus-visible) { background: #344075; border-color: #abb9f2; }
 .instrument :focus-visible { outline-color: #e0e9ff; }
 .exchange-band { border-top: 1px solid var(--field-line); }
@@ -86,8 +82,6 @@
   .exchange-intro h1:lang(de) { font-size: clamp(2.5rem,8vw,3.9rem); text-wrap: pretty; letter-spacing: -.047em; }
   .exchange-description { max-width: 36em; margin-top: 14px; }
   .exchange-search { margin-top: 19px; max-width: none; }
-  .exchange-actions { column-gap: 12px; }
-  .exchange-actions a { font-size: .77rem; gap: 5px; }
   .instrument-rail { padding: 8px 10px 0; }
   .instrument-stage { padding: 11px 12px 13px; }
   .plot-field { aspect-ratio: 2.04; }
@@ -113,4 +107,110 @@
 }
 @media (min-width: 360px) and (max-width: 999px) {
   .product-grid.home-catalog { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+.exchange-atmosphere {
+  --beam: #c6cbf5;
+  --ripple: #555ec322;
+  --trace: #656dc01a;
+  --pattern-offset: 43%;
+  position: relative;
+  isolation: isolate;
+}
+:root[data-theme="dark"] .exchange-atmosphere {
+  --beam: #293569;
+  --ripple: #9ca9ff24;
+  --trace: #828ed317;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .exchange-atmosphere {
+    --beam: #293569;
+    --ripple: #9ca9ff24;
+    --trace: #828ed317;
+  }
+}
+.exchange-lightfield {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 85% 38%, var(--beam) -28%, transparent 68%);
+}
+.exchange-lightfield::before,
+.exchange-lightfield::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 18%, black 66%, transparent);
+}
+.exchange-lightfield::before {
+  background: repeating-radial-gradient(ellipse at 89% var(--pattern-offset), transparent 0 25px, var(--ripple) 26px, transparent 27px 42px);
+  mask-image: radial-gradient(ellipse at 86% 52%, black 0 29%, transparent 75%);
+}
+.exchange-lightfield::after {
+  background: radial-gradient(circle, var(--trace) 1px, transparent 1.5px) right center / 27px 27px;
+}
+.exchange-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+.exchange-actions .button { min-height: 46px; padding-inline: 17px; font-size: .875rem; }
+.exchange-actions > .outline { border-color: var(--line); }
+.exchange-actions > .outline:is(:hover, :focus-visible) { border-color: var(--accent); }
+.instrument {
+  background: radial-gradient(ellipse at 45% 28%, #252e56 0, transparent 62%), #10152c;
+  box-shadow: 0 20px 56px #1324562b, 0 2px 5px #10162d22;
+}
+.plate-controls .plate-play {
+  background: #c4ceff15;
+  border-color: #99a9e3;
+}
+.plate-controls .plate-play:hover,
+.plate-controls .plate-play[aria-pressed="true"] { background: #c7d1fa; color: #111833; }
+.plate-controls button > span { display: grid; place-items: center; }
+.plate-play[aria-pressed="false"] > .plate-pause-icon,
+.plate-play[aria-pressed="true"] > .plate-play-icon { display: none; }
+.exchange-band .how-grid { border-block: 0; gap: 10px; }
+.exchange-band .how-grid article,
+.exchange-band .how-grid article:first-child {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 2.7vw, 32px);
+  background: var(--panel);
+}
+.exchange-band .how-grid article + article { border: 1px solid var(--line); }
+.exchange-band .how-grid article:is(:hover, :focus-within) { border-color: var(--accent); }
+@media (max-width: 720px) {
+  .exchange-actions { gap: 7px; margin-top: 13px; }
+  .exchange-actions .button { padding-inline: 11px; font-size: .81rem; }
+  .exchange-atmosphere { --pattern-offset: 66%; }
+  .exchange-lightfield { background: radial-gradient(ellipse at 96% 65%, var(--beam) -50%, transparent 69%); }
+  .instrument { border-radius: 17px; }
+  .instrument::before { border-radius: 10px; }
+  .instrument-foot { gap: 5px; }
+  .plate-controls { gap: 3px; }
+  .plate-domain { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exchange-lightfield::before { animation: plane-settle 3.6s ease-out both; }
+  .plot-field img { animation: plot-arrive .68s cubic-bezier(.2,.7,.35,1) both; }
+  .exchange-actions .primary:hover svg { transform: translateX(3px); }
+  @keyframes plane-settle {
+    from { opacity: .33; transform: scale(1.07); }
+    to { opacity: 1; transform: none; }
+  }
+  @supports (animation-timeline: view()) {
+    .home-catalog .catalog-card-plate, .exchange-band .how-grid .product-mark {
+      animation: image-into-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes image-into-view {
+      from { opacity: .65; transform: translateY(9px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
 }

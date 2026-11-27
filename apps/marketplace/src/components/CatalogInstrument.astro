@@ -22,7 +22,7 @@ const number = (value: number) => String(value).padStart(2, '0');
       </div>
     </div>
     <div class="instrument-foot">
-      <div class="plate-captions" aria-live="polite" aria-atomic="true">
+      <div class="plate-captions" data-plate-captions aria-live="polite" aria-atomic="true">
         {entries.map((product, index) => (
           <div class="plate-caption" data-plate-caption hidden={index > 0}>
             <span class="plate-domain"><span>{categoryName(product.category)}</span>{product.fictional && <><i aria-hidden="true">/</i><span>Fictional example</span></>}</span>
@@ -33,6 +33,10 @@ const number = (value: number) => String(value).padStart(2, '0');
       {entries.length > 1 && <div class="plate-controls" data-plate-controls hidden>
         <button type="button" data-step="-1" aria-label="Previous product" title="Previous product"><Icon name="chevron-left" size={19} /></button>
         <button type="button" data-step="1" aria-label="Next product" title="Next product"><Icon name="chevron-right" size={19} /></button>
+        <button type="button" class="plate-play" data-plate-play aria-pressed="false" aria-label="Automatic product rotation" title="Automatic product rotation">
+          <span class="plate-play-icon"><Icon name="play" size={17} /></span>
+          <span class="plate-pause-icon"><Icon name="pause" size={17} /></span>
+        </button>
       </div>}
     </div>
   </section>

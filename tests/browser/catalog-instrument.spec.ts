@@ -37,3 +37,31 @@ test("without JavaScript the first print and its listing are usable", async ({ b
     await context.close();
   }
 });
+
+test("automatic rotation starts on request, pauses and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.goto("/de/");
+  const instrument = page.getByRole("region", { name: "Produktindex" });
+  const toggle = instrument.getByRole("button", { name: "Automatischer Produktwechsel" });
+  const link = instrument.getByRole("link");
+
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await page.clock.fastForward(6000);
+  await expect(link).toHaveText("Bayline");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await page.clock.fastForward(6000);
+  await expect(link).toHaveText("Fieldnote");
+
+  await toggle.click();
+  await page.clock.fastForward(6000);
+  await expect(link).toHaveText("Fieldnote");
+  await toggle.click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(toggle).toBeHidden();
+  await page.clock.fastForward(6000);
+  await expect(link).toHaveText("Fieldnote");
+  await instrument.getByRole("button", { name: "Nächstes Produkt" }).click();
+  await expect(link).toHaveText("Handoff Desk");
+});

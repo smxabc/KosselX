@@ -1,5 +1,11 @@
 # Alpha progress
 
+## Motion and controls · 28 November 2026
+
+The local alpha has a diffraction-inspired light field, clearer primary and secondary actions and round icon controls. The product index rotates only on request. It pauses on manual navigation, when the listing link receives focus or hover, and when the page is hidden. Reduced-motion preferences disable rotation and decorative transitions. Desktop navigation stays in view while the mobile layout scrolls naturally. The interaction reference was the publicly rendered [macsLoop homepage](https://macsloop.de/).
+
+The integrated browser confirmed play and pause, manual selection and navigation to buyer requests. The production build, 68 unit and integration tests and 58 Chromium desktop and mobile cases passed. The German page was checked at eight widths from 300 to 1,440 px. Theme colors now switch immediately after the contrast check detected a transient low-contrast state during interpolation.
+
 ## Exchange interface · 28 November 2026
 
 **IMPLEMENTED · TESTED · READY FOR REVIEW.** The six demo products now have original, reproducible wire illustrations in the interactive index, product pages, catalog and self-contained sharing cards. The light theme uses paper and cobalt. The dark theme uses ink and periwinkle. Both use a locally served typeface, localized icon controls and a static alternative for reduced motion. The buyer sees gaps and evidence immediately and can expand supporting match details. [Desktop, mobile and catalog screenshots](docs/demo/README.md)

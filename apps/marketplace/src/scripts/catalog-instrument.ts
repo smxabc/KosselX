@@ -3,8 +3,20 @@ if (instrument) {
   const images = Array.from(instrument.querySelectorAll<HTMLImageElement>('[data-plate-image]'));
   const captions = Array.from(instrument.querySelectorAll<HTMLElement>('[data-plate-caption]'));
   const controls = instrument.querySelector<HTMLElement>('[data-plate-controls]');
+  const playback = instrument.querySelector<HTMLButtonElement>('[data-plate-play]');
+  const announcements = instrument.querySelector<HTMLElement>('[data-plate-captions]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const counter = instrument.querySelector<HTMLElement>('[data-plate-count]');
   let index = 0;
+  let interval: number | undefined;
+
+  function stopPlayback() {
+    if (interval === undefined) return;
+    window.clearInterval(interval);
+    interval = undefined;
+    playback?.setAttribute('aria-pressed', 'false');
+    announcements?.setAttribute('aria-live', 'polite');
+  }
 
   function move(step: number) {
     images[index].hidden = true;
@@ -17,14 +29,42 @@ if (instrument) {
 
   if (controls && images.length > 1 && images.length === captions.length) {
     controls.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach((button) => {
-      button.addEventListener('click', () => move(button.dataset.step === '-1' ? -1 : 1));
+      button.addEventListener('click', () => {
+        stopPlayback();
+        move(button.dataset.step === '-1' ? -1 : 1);
+      });
     });
     controls.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
+      stopPlayback();
       move(event.key === 'ArrowLeft' ? -1 : 1);
     });
     controls.hidden = false;
+  }
+
+  if (playback && announcements) {
+    playback.hidden = reducedMotion.matches;
+    reducedMotion.addEventListener('change', () => {
+      stopPlayback();
+      playback.hidden = reducedMotion.matches;
+    });
+    playback.addEventListener('click', () => {
+      if (interval !== undefined) {
+        stopPlayback();
+        return;
+      }
+      if (reducedMotion.matches) return;
+      announcements.setAttribute('aria-live', 'off');
+      playback.setAttribute('aria-pressed', 'true');
+      interval = window.setInterval(() => move(1), 5200);
+    });
+    announcements.addEventListener('pointerenter', stopPlayback);
+    announcements.addEventListener('focusin', stopPlayback);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopPlayback();
+    });
+    window.addEventListener('pagehide', stopPlayback);
   }
 }
 

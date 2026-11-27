@@ -386,3 +386,14 @@ thead th small { display: block; color: var(--muted); font-size: .7rem; margin-t
 }
 
 .button.icon-action { width: 44px; min-height: 44px; padding: 0; }
+
+.button, .button.icon-action { border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: box-shadow .18s ease, transform .18s ease;
+  }
+  .button:not(:disabled):active { transform: translateY(1px); }
+}
+@media (hover: hover) {
+  .button.primary:hover { box-shadow: 0 5px 16px color-mix(in srgb, var(--accent) 27%, transparent); }
+}
