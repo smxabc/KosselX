@@ -1,6 +1,6 @@
 # KosselX v0.1.0-alpha handover
 
-**Publication update.** The alpha source is now [public on GitHub](https://github.com/smxabc/KosselX). The local review record below predates publication.
+**Publication update.** The alpha source is now [public on GitHub](https://github.com/smxabc/KosselX). The [GitHub prerelease and downloadable assets](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) are public. Hosted Linux CI passed. The Cloudflare Pages project has been created. The first public site deployment awaits the operator information identified below. The local review record predates publication.
 
 **READY FOR REVIEW** — local alpha, 27 November 2026. The founder selected KosselX. The project has its own Git checkout on the Desktop. No remote repository, live site, registry release or commercial operation was created.
 

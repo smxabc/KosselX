@@ -1,8 +1,8 @@
 # Alpha progress — 27 November 2026
 
-**Current milestone: public source, v0.1.0-alpha.**
+**Current milestone: PUBLISHED on GitHub, v0.1.0-alpha. Public website deployment pending operator details.**
 
-The founder authorized publication. The complete source is public at [smxabc/KosselX](https://github.com/smxabc/KosselX). GitHub private vulnerability reporting is enabled. The milestone below records the original local acceptance before publication.
+The founder authorized publication. The complete source is public at [smxabc/KosselX](https://github.com/smxabc/KosselX). GitHub private vulnerability reporting is enabled. The [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) targets commit `0b3a939`. The [hosted Linux CI](https://github.com/smxabc/KosselX/actions/runs/46072418216) passed. Anonymous downloads of all three ZIPs matched the published SHA-256 checksums. The production Cloudflare Pages project exists. Its first upload awaits the approved operator and contact details for the website. The milestone below records the original local acceptance before publication.
 
 **Local acceptance record.** KosselX is the founder-selected name. The Desktop checkout is the current project. The earlier working directory was preserved. The repository has no remote. The founder has not authorized a public launch.
 

@@ -6,6 +6,8 @@ The open software exchange for the AI-powered development economy.
 
 **v0.1.0-alpha · open-source software exchange.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
 
+[Download the marketplace and verification CLI](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) · [Browse platform screenshots](docs/screenshots)
+
 ![KosselX marketplace running locally](docs/screenshots/marketplace.png)
 
 ## The problem and our mission
