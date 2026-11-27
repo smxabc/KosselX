@@ -39,17 +39,23 @@ This path is available for founder review. Before any hosted preview or producti
 
 ### Public release
 
-Set both values only after the founder approves the exact HTTPS origin and public repository URL. Replace the placeholders with those values locally.
+Set both values only after the founder approves the exact HTTPS origin and public repository URL. The public alpha uses the following configuration.
 
 ```sh
-PUBLIC_SITE_URL='https://approved-site.example' \
-PUBLIC_REPOSITORY_URL='https://github.com/approved-owner/approved-repository' \
+PUBLIC_SITE_URL='https://kosselx.pages.dev' \
+PUBLIC_REPOSITORY_URL='https://github.com/smxabc/KosselX' \
 corepack pnpm check
 ```
 
 Confirm the generated sitemap uses the approved origin, the repository link points to the approved repository and `robots.txt` declares the intended sitemap. Archive the checked `dist` outside the repository and retain its digest with the release record. In the approved Direct Upload project, choose **Production** for a new deployment and upload that artifact. Capture the deployment ID, live URL, commit and previous production deployment ID.
 
 On the live URL, check TLS, the home and product pages, mobile and desktop interactions, match results, manifest download and JSON API. Confirm the deployed revision and expected cache behavior with a fresh session. Inspect the Content-Type, Content-Security-Policy, X-Content-Type-Options and CORS headers on their intended routes. Recheck sitemap, robots and repository links.
+
+The public project uses Pages Direct Upload with production branch `main`. From `apps/marketplace/` in the checked revision, run the following with authenticated Wrangler 4.169.0 and the reviewed production artifact.
+
+```sh
+WRANGLER_SEND_METRICS=false npx --yes --package=wrangler@4.169.0 -- wrangler pages deploy dist --project-name kosselx --branch main --commit-hash "$(git rev-parse HEAD)"
+```
 
 ### Rollback
 

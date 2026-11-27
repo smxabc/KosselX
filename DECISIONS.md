@@ -12,3 +12,7 @@
 | Static Pages candidate | A prebuilt directory can be reviewed before a manual upload. All features work locally, and no accounts are needed for development. |
 
 The lockfile is the authoritative dependency graph. [Cost assumptions](COSTS.md) · [License scope](LICENSE) · [Release checklist](RELEASE_CHECKLIST.md)
+
+## Localized static pages and appearance
+
+English source pages generate German, Spanish, French and Simplified Chinese editions. Version-pinned parse5 8.0.0 parses the generated markup so translated text can retain link and code boundaries. Browser controls use local dictionaries. Locale prefixes apply to human pages. JSON schemas, API paths, protocol values and exports remain portable across languages. Language selection travels in the URL, while the device remembers its explicit theme preference. This design requires neither an inference service nor a translation account.

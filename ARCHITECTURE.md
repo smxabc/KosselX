@@ -46,3 +46,7 @@ The ordered comparison uses eligibility, required coverage, fewer mandatory fail
 | `/evidence/ledgerleaf-csv.json` | Reviewed author-run fixture receipt |
 
 Use GET or HEAD. JSON resources use application/json and public read-only CORS on Pages and the local production preview. All routes are built from reviewed inputs. No remote mutation, secrets, telemetry, per-buyer persistence or runtime external dependencies are needed. [Agent guide](docs/agents/README.md)
+
+## Localized marketplace
+
+The Astro build emits English pages and renders static translations from the dictionaries in `apps/marketplace/src/i18n/translations/`. The build translates public text, accessible names and metadata, preserves escaped content and generates alternate language links. Search, comparison and matching reuse the same reviewed catalog identifiers in all five languages. Localized client strings contain explanations and display values. The original protocol data stays available through the shared static API. Run `corepack pnpm exec tsx scripts/localize-inventory.ts --missing=de` after a build to identify translation changes.

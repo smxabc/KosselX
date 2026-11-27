@@ -1,5 +1,8 @@
 import type { Product } from '@kosselx/protocol';
+import { loadTranslations, translate } from '../i18n/runtime';
 import { downloadJson } from './download';
+
+await loadTranslations();
 
 for (const form of document.querySelectorAll<HTMLFormElement>('.export-form')) {
   const type = form.dataset.type;
@@ -16,7 +19,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('.export-form')) {
     const requiredFields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]')];
     const blankField = requiredFields.find((field) => field.value.trim() === '');
     if (blankField) {
-      status.textContent = 'Complete the empty required field.';
+      status.textContent = translate('Complete the empty required field.');
       blankField.focus();
       return;
     }
@@ -48,7 +51,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('.export-form')) {
     } else return;
 
     downloadJson(form.dataset.filename, draft);
-    status.textContent = form.dataset.notice ?? 'Download prepared.';
+    status.textContent = form.dataset.notice ?? translate('Download prepared.');
   });
   if (fields) {
     fields.disabled = false;

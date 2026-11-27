@@ -15,12 +15,16 @@ for (const entry of artifacts) {
   const path = "/" + relative(dist, file).split(sep).join("/");
   if (path.split("/").some((segment) => segment.startsWith(".")) || /\.(?:map|env|pem|key|log)$/i.test(path))
     bad.add("unexpected output " + path);
+  if (path.split("/").some((segment) => / [0-9]+(?:\.|$)/u.test(segment)))
+    bad.add("unexpected duplicate file " + path);
   if (!entry.name.endsWith(".html")) continue;
+  if (!["index.html", "404.html"].includes(entry.name)) bad.add("unexpected HTML file " + path);
   const text = readFileSync(file, "utf8");
   if (!text.includes("<h1") || !text.includes("<title>")) bad.add("missing title or heading " + path);
   for (const [, raw] of text.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     // The domain is immaterial. Only same-origin paths are resolved on disk.
     const url = new URL(raw.replaceAll("&amp;", "&"), local + path.replace(/index\.html$/, ""));
+    if (["mailto:info@macsloop.de", "tel:+4917657655781"].includes(raw)) continue;
     if (!["https:", "http:"].includes(url.protocol)) {
       bad.add("unexpected link protocol in " + path);
       continue;

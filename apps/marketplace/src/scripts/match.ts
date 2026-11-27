@@ -1,7 +1,11 @@
 import { matchRequirements, requirementsSchema } from '@kosselx/matching-engine';
+import { displayMatcherMessage, displayPrice } from '../i18n/display';
+import { activeLocale, loadTranslations, localizedPath, numberText, translate } from '../i18n/runtime';
 import { capabilities, capabilityName, products } from '../lib/catalog';
 import { site } from '../lib/site';
 import { downloadJson } from './download';
+
+await loadTranslations();
 
 type Requirements = Parameters<typeof matchRequirements>[1];
 type Match = ReturnType<typeof matchRequirements>[number];
@@ -42,18 +46,21 @@ function renderMatch(match: Match) {
   topline.className = 'match-card-topline';
   const heading = document.createElement('h3');
   const product = document.createElement('a');
-  product.href = site.urls.product(match.product.id);
+  product.href = localizedPath(site.urls.product(match.product.id), activeLocale());
   product.textContent = match.product.name;
   heading.append(product);
   const badge = document.createElement('span');
   badge.className = match.eligible ? 'status-label positive' : 'status-label gap';
-  badge.textContent = match.eligible ? 'Meets requirements' : 'Missing requirements';
+  badge.textContent = match.eligible ? translate('Meets requirements') : translate('Missing requirements');
   topline.append(heading, badge);
   item.append(topline);
 
   const meta = document.createElement('p');
   meta.className = 'match-meta';
-  meta.textContent = [match.product.fictional ? 'Fictional example' : '', match.price].filter(Boolean).join(' · ');
+  meta.textContent = [
+    match.product.fictional ? translate('Fictional example') : '',
+    activeLocale() === 'en' ? match.price : displayPrice(match.product.pricing),
+  ].filter(Boolean).join(' · ');
   item.append(meta);
 
   const appendList = (label: string, values: string[], productLinks = false) => {
@@ -67,7 +74,7 @@ function renderMatch(match: Match) {
       const alternative = productLinks && products.find((product) => product.id === value);
       if (alternative) {
         const link = document.createElement('a');
-        link.href = site.urls.product(alternative.id);
+        link.href = localizedPath(site.urls.product(alternative.id), activeLocale());
         link.textContent = alternative.name;
         entry.append(link);
       } else entry.textContent = value;
@@ -75,12 +82,13 @@ function renderMatch(match: Match) {
     }
     item.append(list);
   };
-  appendList('Matched capabilities', match.matched.map(capabilityName));
-  appendList('Reasons', match.reasons);
-  appendList('Missing capabilities', match.missing.map(capabilityName));
-  appendList('Gaps', match.gaps);
-  appendList('Evidence', match.evidence);
-  appendList('Alternatives', match.alternatives, true);
+  const capabilityNames = (ids: string[]) => ids.map((id) => translate(capabilityName(id)));
+  appendList(translate('Matched capabilities'), capabilityNames(match.matched));
+  appendList(translate('Reasons'), match.reasons.map(displayMatcherMessage));
+  appendList(translate('Missing capabilities'), capabilityNames(match.missing));
+  appendList(translate('Gaps'), match.gaps.map(displayMatcherMessage));
+  appendList(translate('Evidence'), match.evidence.map(displayMatcherMessage));
+  appendList(translate('Alternatives'), match.alternatives, true);
   return item;
 }
 
@@ -90,15 +98,14 @@ if (form && results && status && download && fields) {
     event.preventDefault();
     const result = requirementsSchema.safeParse(readRequirements(new FormData(form)));
     if (!result.success) {
-      const firstIssue = result.error.issues[0];
-      status.textContent = `Review the requirements. ${firstIssue?.path.join(' ') ?? 'Field'}: ${firstIssue?.message ?? 'Invalid input.'}`;
+      status.textContent = translate('Review the requirements and enter valid values.');
       status.focus();
       return;
     }
     const requirements = result.data;
     if (event.submitter instanceof HTMLButtonElement && event.submitter.value === 'download') {
       downloadJson('kosselx-buyer-request.json', requirements);
-      if (requestStatus) requestStatus.textContent = 'Buyer request downloaded.';
+      if (requestStatus) requestStatus.textContent = translate('Buyer request downloaded.');
       return;
     }
     const matches = matchRequirements(products, requirements);
@@ -106,8 +113,8 @@ if (form && results && status && download && fields) {
     const eligible = matches.filter((match) => match.eligible).length;
     results.replaceChildren(...matches.map(renderMatch));
     status.textContent = matches.length === 0
-      ? 'The catalog contains no products to evaluate.'
-      : `${eligible} of ${matches.length} products meet the requirements.`;
+      ? translate('The catalog contains no products to evaluate.')
+      : translate('{eligible} of {count} products meet the requirements.', { eligible: numberText(eligible), count: numberText(matches.length) });
     download.disabled = false;
     if (window.matchMedia('(max-width: 610px)').matches) status.focus();
   });
@@ -122,7 +129,7 @@ if (form && results && status && download && fields) {
     if (!report) return;
     report = undefined;
     results.replaceChildren();
-    status.textContent = 'Requirements changed. Choose Find matches to update the results.';
+    status.textContent = translate('Requirements changed. Choose Find matches to update the results.');
     download.disabled = true;
   });
   download.addEventListener('click', () => {

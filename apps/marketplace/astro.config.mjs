@@ -1,9 +1,12 @@
 import { defineConfig } from 'astro/config';
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCatalog } from '../../scripts/catalog-lib.ts';
+import { localizeStatic } from '../../scripts/localize-static.ts';
 
 // Validate every build entry point, including direct Astro invocations.
 readCatalog(fileURLToPath(new URL('../../', import.meta.url)));
@@ -16,6 +19,8 @@ for (const value of [process.env.PUBLIC_SITE_URL, process.env.PUBLIC_REPOSITORY_
 }
 
 const buildMetadata = new URL('./.astro/', import.meta.url);
+const resolveAstro = createRequire(import.meta.url).resolve;
+const resolveVite = createRequire(resolveAstro('astro/package.json')).resolve;
 
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || undefined,
@@ -26,18 +31,24 @@ export default defineConfig({
     format: 'directory',
     inlineStylesheets: 'never',
   },
+  integrations: [{
+    name: 'kosselx:localization',
+    hooks: {
+      'astro:build:done': ({ dir }) => localizeStatic(dir, process.env.PUBLIC_SITE_URL ? new URL(process.env.PUBLIC_SITE_URL).origin : undefined),
+    },
+  }],
   vite: {
     build: { assetsInlineLimit: 0 },
     plugins: [{
       name: 'kosselx:browser-bundle-inventory',
       apply: 'build',
       applyToEnvironment: (environment) => environment.name === 'client',
-      generateBundle(_options, bundle) {
+      writeBundle(options, bundle) {
         const chunks = Object.values(bundle).flatMap((entry) => entry.type === 'chunk'
           ? [{
               file: entry.fileName,
-              modules: entry.moduleIds,
-              sha256: createHash('sha256').update(entry.code).digest('hex'),
+              modules: entry.moduleIds.map((id) => id.startsWith('\0vite/') ? resolveVite('vite/package.json') : id),
+              sha256: createHash('sha256').update(readFileSync(resolve(options.dir, entry.fileName))).digest('hex'),
             }]
           : []);
         mkdirSync(buildMetadata, { recursive: true });

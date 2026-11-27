@@ -1,0 +1,56 @@
+---
+import { localeFromPath, localizedPath } from '../i18n/routing';
+
+const languages = [
+  ['en', 'English', 'en'],
+  ['de', 'Deutsch', 'de'],
+  ['es', 'Español', 'es'],
+  ['fr', 'Français', 'fr'],
+  ['zh', '简体中文', 'zh-Hans'],
+] as const;
+const current = localeFromPath(Astro.url.pathname);
+const currentLanguage = languages.find(([locale]) => locale === current) ?? languages[0];
+const currentPath = Astro.url.pathname + Astro.url.search;
+---
+<div class="locale-control">
+  <details class="locale-fallback" data-locale-fallback>
+    <summary><span class="sr-only">Language</span><span lang={currentLanguage[2]} data-locale-name>{currentLanguage[1]}</span></summary>
+    <ul>
+      {languages.map(([locale, name, lang]) => (
+        <li><a href={localizedPath(currentPath, locale)} lang={lang} hreflang={lang} data-locale-link={locale} aria-current={locale === current ? 'page' : undefined}>{name}</a></li>
+      ))}
+    </ul>
+  </details>
+  <div class="header-select language-select" data-locale-select hidden>
+    <label class="sr-only" for="language-picker">Language</label>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" />
+    </svg>
+    <select id="language-picker" aria-describedby="language-picker-hint">
+      {languages.map(([locale, name, lang]) => (
+        <option value={locale} lang={lang} data-locale-link={locale} selected={locale === current} data-locale-current={locale === current ? '' : undefined}>{name}</option>
+      ))}
+    </select>
+    <span id="language-picker-hint" class="sr-only">Selecting a language opens this page in that language.</span>
+  </div>
+</div>
+
+<script>
+  import { localeFromPath, localizedPath, locales } from '../i18n/routing';
+  const picker = document.querySelector<HTMLSelectElement>('#language-picker');
+  const fallback = document.querySelector<HTMLDetailsElement>('[data-locale-fallback]');
+  const controls = document.querySelector<HTMLElement>('[data-locale-select]');
+  if (picker && fallback && controls) {
+    const current = localeFromPath(location.pathname);
+    picker.value = current;
+    picker.addEventListener('change', () => {
+      const locale = locales.find((candidate) => candidate === picker.value);
+      if (!locale) return;
+      const currentPath = location.pathname + location.search + location.hash;
+      const next = localizedPath(currentPath, locale);
+      if (next !== currentPath) location.assign(next);
+    });
+    fallback.hidden = true;
+    controls.hidden = false;
+  }
+</script>

@@ -41,7 +41,7 @@ const template = JSON.stringify({ ...starterProduct(), updatedAt: '' });
         <li>Share the manifest and report with your reviewer once you have a review channel.</li>
       </ol>
       <p><a href={site.urls.protocol}>Read the product protocol</a> · <a href={site.urls.verify}>Verify a product locally</a></p>
-      {site.repository && <p><a href={site.repository}>Open the project repository</a></p>}
+      {site.repository && <p><a href={site.repository + "/issues/new?template=product-listing.yml"}>Prepare a public submission on GitHub</a>. Public submissions are visible to everyone. Omit passwords, private source code and personal information.</p>}
     </section>
   </div>
 </Layout>

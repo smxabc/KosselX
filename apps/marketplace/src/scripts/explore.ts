@@ -1,6 +1,17 @@
 import { searchProducts } from '@kosselx/sdk/search';
-import { products } from '../lib/catalog';
+import { activeLocale, loadTranslations, localizedPath, numberText, translate } from '../i18n/runtime';
+import { capabilityName, categoryName, products } from '../lib/catalog';
 import { site } from '../lib/site';
+
+await loadTranslations();
+const searchCatalog = activeLocale() === 'en' ? products : products.map((product) => ({
+  ...product,
+  description: [product.description, translate(product.description), translate(categoryName(product.category))].join(' '),
+  capabilities: product.capabilities.map((capability) => ({
+    ...capability,
+    description: [capability.description, translate(capability.description), translate(capabilityName(capability.id))].join(' '),
+  })),
+}));
 
 const filters = document.querySelector<HTMLFormElement>('#explore-filters');
 const query = document.querySelector<HTMLInputElement>('#query');
@@ -23,31 +34,37 @@ if (filters && query && category && capability && counter && empty && compare &&
   const label = compareLabel;
 
   function applyFilters(updateUrl = true) {
-    const results = searchProducts(products, {
+    const results = searchProducts(searchCatalog, {
       query: searchField.value.trim().slice(0, 200),
       category: selectedCategory.value || undefined,
       capabilities: selectedCapability.value ? [selectedCapability.value] : undefined,
     });
     const visible = new Set(results.map(({ id }) => id));
     for (const card of cards) card.hidden = !visible.has(card.dataset.product ?? '');
-    resultCount.textContent = `${results.length} ${results.length === 1 ? 'product' : 'products'}`;
+    resultCount.textContent = results.length === 1
+      ? translate('{count} product', { count: numberText(results.length) })
+      : translate('{count} products', { count: numberText(results.length) });
     emptyMessage.hidden = results.length !== 0;
     if (updateUrl) {
       const params = new URLSearchParams();
       if (searchField.value.trim()) params.set('q', searchField.value.trim());
       if (selectedCategory.value) params.set('category', selectedCategory.value);
       if (selectedCapability.value) params.set('capability', selectedCapability.value);
-      history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+      const target = new URL(location.href);
+      target.search = params.toString();
+      history.replaceState(null, '', target);
     }
   }
 
   function updateCompareLink() {
     const ids = [...selection].filter(({ checked }) => checked).map(({ value }) => value);
-    const url = new URL(site.urls.compare, location.origin);
+    const url = new URL(localizedPath(site.urls.compare, activeLocale()), location.origin);
     for (const id of ids) url.searchParams.append('product', id);
     for (const checkbox of selection) checkbox.disabled = ids.length === 8 && !checkbox.checked;
     compareLink.href = url.href;
-    label.textContent = ids.length ? `Compare selected (${ids.length})` : 'Compare products';
+    label.textContent = ids.length
+      ? translate('Compare selected ({count})', { count: numberText(ids.length) })
+      : translate('Compare products');
   }
 
   const params = new URLSearchParams(location.search);

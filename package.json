@@ -1,6 +1,6 @@
 {
   "name": "kosselx-alpha",
-  "version": "0.1.0-alpha",
+  "version": "0.1.0-alpha.1",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -25,17 +25,18 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.9",
+    "@kosselx/matching-engine": "workspace:*",
+    "@kosselx/protocol": "workspace:*",
+    "@kosselx/sdk": "workspace:*",
+    "@kosselx/verify": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
-    "@kosselx/protocol": "workspace:*",
-    "@kosselx/verify": "workspace:*",
-    "@kosselx/sdk": "workspace:*",
-    "@kosselx/matching-engine": "workspace:*",
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "typescript": "6.0.3",
+    "esbuild": "0.28.2",
+    "parse5": "8.0.0",
     "tsx": "4.23.15",
+    "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "zod": "4.6.7",
-    "esbuild": "0.28.2"
+    "zod": "4.6.7"
   }
 }

@@ -23,17 +23,8 @@ The site name, tagline and routes are managed in `apps/marketplace/src/lib/site.
 
 Product detail pages expose Product microdata. Fictional products include an explicit fictional property and carry no structured sales offer. [Schema.org Product](https://schema.org/Product)
 
-## Design verification
+## Languages and appearance
 
-The desktop concept used a dark navy catalog, mint and lilac controls, a three-line headline and a floating stack of circuit boards. The production artwork is an original image generated for this marketplace and compressed into a local WebP. The three product thumbnail treatments are decorative illustrations and are independent of listing claims.
+English pages start at the root. German, Spanish, French and Simplified Chinese use `/de/`, `/es/`, `/fr/` and `/zh/`. The header opens the same page in the selected language, including the search or comparison parameters in its URL. Human-readable buyer and developer pages are generated at build time. Machine resources retain a single canonical address and stable identifiers. The developer reference files in the source repository are in English.
 
-The browser inventory was empty while the Mac was locked. Headless Chromium covered the concept’s 1199 px width, a 390 px mobile viewport, and the comparison and matching results.
-
-| Check | Observed result |
-| --- | --- |
-| Hero content | Source headline, supporting sentence and both action labels match the requested copy. |
-| Visual balance | Tightened header and hero spacing. The hero artwork fits inside the desktop and mobile layouts. |
-| Navigation and palette | Desktop links, mobile disclosure, mint primary action, lilac secondary action and navy panels follow the concept. The original wordmark icon appears beside the name. |
-| Catalog and categories | Cards use reviewed fictional entries, their published price models and actual capability labels. The home page shows categories with products. The categories page exposes the full taxonomy. |
-| Product and evaluation layouts | Comparison uses a semantic table, requirements uses a desktop two-column layout, and product pages surface declarations and evidence. Actual details take priority over concept placeholder content and interface mockups. |
-| Interaction and accessibility | Keyboard-friendly filters, mobile menu, linked comparison, match budget and five browser-generated JSON exports were exercised. Axe reported zero WCAG 2.1 A/AA violations on home, populated comparison, populated match and submission views. |
+The appearance selector follows the system by default. An explicit choice of light or dark is remembered on the current device. The site serves the theme script, illustrations, fonts and translation assets from its own origin. No translation API is required. The theme-specific hero illustrations are decorative. Product facts and evidence remain visible as text.

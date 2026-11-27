@@ -2,14 +2,28 @@
 import Article from '../layouts/Article.astro';
 import { site } from '../lib/site';
 ---
-<Article title="Legal and listing notice" description="Information about this local alpha, listing claims and draft handling.">
-  <h2>Alpha catalog</h2>
-  <p>Listings marked “Fictional example” are illustrative. For future real listings, review publisher claims, license terms and supporting evidence directly before using, buying or distributing software.</p>
-  <h2>Drafts and data</h2>
-  <p>Submission, buyer request and listing report forms generate JSON in your browser. The alpha has no hosted collection, account or payment service. Shared export files may contain the information you entered.</p>
-  <h2>Operator and public launch</h2>
-  <p>Operator identity, contact details, hosting log retention and any jurisdiction-specific disclosures require founder review before public launch. The local preview does not operate a commercial exchange.</p>
-  <h2>Listing concerns</h2>
-  <p>Document the affected listing and the basis for your concern. A generated report is intended for a reviewer once a review channel is available.</p>
-  <p><a href={site.urls.report}>Prepare a listing report</a></p>
+<Article title="Legal notice and privacy" description="Operator, contact details and privacy information for the KosselX software exchange.">
+  <h2>Impressum</h2>
+  <p>Service provider under § 5 DDG and controller for this website</p>
+  <address translate="no">
+    macsConsulting<br />Schamilmukktar Amarkhel<br />
+    Günderodestraße 6<br />65375 Oestrich-Winkel<br />Deutschland
+  </address>
+  <p>Email: <a href="mailto:info@macsloop.de" translate="no">info@macsloop.de</a><br />Phone: <a href="tel:+4917657655781" translate="no">+49 176 57655781</a></p>
+  <p>German VAT identification number: <span translate="no">DE454437323</span>.</p>
+  <p>Schamilmukktar Amarkhel is responsible for editorial content under § 18 (2) MStV at the address above.</p>
+  <p>The operator is neither willing nor obliged to participate in dispute resolution before a consumer arbitration board.</p>
+  <p><a href="https://macsloop.de/impressum">Operator details on the macsConsulting website</a></p>
+  <h2>Privacy and hosting</h2>
+  <p>Cloudflare Pages delivers the website. A request includes your IP address, the requested URL, time and browser information. These data are used to deliver content and keep the service secure. The legal basis is the operator’s legitimate interest in reliable, secure hosting under Article 6(1)(f) GDPR.</p>
+  <p>KosselX does not run a visitor analytics service. Cloudflare may process traffic data outside the European Economic Area. Its privacy policy describes retention criteria, international transfers and safeguards.</p>
+  <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a></p>
+  <h2>Your choices and local drafts</h2>
+  <p>Your browser remembers your selected theme on this device. The language is part of the page URL. Buyer requirements, submission drafts and listing reports are prepared in your browser. You choose whether to download or share them.</p>
+  <p>When you email the operator, your contact details and message are used to respond. Messages are retained as needed to handle the inquiry and meet applicable retention duties. Public GitHub issues are visible to anyone. Keep confidential information out of public issues.</p>
+  <p>You can contact the operator about access, correction, deletion, restriction, portability or objection under the GDPR. You may also complain to a data protection authority.</p>
+  <p><a href="https://datenschutz.hessen.de/">Hessian data protection authority</a></p>
+  <h2>Catalog and listing concerns</h2>
+  <p>The alpha catalog contains fictional examples. It processes no orders or payments. For a listing concern, include the product ID and reason when contacting macsConsulting.</p>
+  <p><a href={site.urls.report}>Prepare a listing report</a> · <a href="https://github.com/smxabc/KosselX/security/advisories/new">Report a security issue privately</a></p>
 </Article>

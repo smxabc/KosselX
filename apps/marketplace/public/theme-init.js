@@ -1,0 +1,48 @@
+(() => {
+  const key = 'kosselx-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  const valid = (value) => value === 'light' || value === 'dark' || value === 'system';
+  let preference = 'system';
+
+  try {
+    const saved = localStorage.getItem(key);
+    if (valid(saved)) preference = saved;
+  } catch {
+    // The system choice also works when storage is unavailable.
+  }
+
+  const appearance = document.querySelector('meta[name="theme-color"]');
+  function apply() {
+    const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    root.dataset.theme = theme;
+    appearance?.setAttribute('content', theme === 'dark' ? '#0d141a' : '#f5f8f4');
+  }
+
+  apply();
+  system.addEventListener('change', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    const picker = document.getElementById('theme-picker');
+    if (!(picker instanceof HTMLSelectElement)) return;
+    picker.value = preference;
+    picker.disabled = false;
+
+    picker.addEventListener('change', () => {
+      if (!valid(picker.value)) return;
+      preference = picker.value;
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // The choice is still applied to the current page.
+      }
+      apply();
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== key && event.key !== null) return;
+      preference = valid(event.newValue) ? event.newValue : 'system';
+      picker.value = preference;
+      apply();
+    });
+  });
+})();

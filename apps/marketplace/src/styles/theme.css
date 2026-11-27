@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f8f4;
+  --panel: #fff;
+  --panel-muted: #edf3ef;
+  --panel-hover: #e8f0eb;
+  --line: #cdd8d2;
+  --field-line: #7b9088;
+  --text: #122b29;
+  --muted: #475e5b;
+  --accent: #155e52;
+  --accent-hover: #0a463d;
+  --primary: #155e52;
+  --primary-hover: #0d4e44;
+  --on-primary: #fff;
+  --field: #f7faf7;
+  --tint: #e8f3ed;
+  --positive-bg: #dcefe3;
+  --positive-text: #20563f;
+  --gap-bg: #f5e5ec;
+  --gap-text: #6f2e4d;
+  --purple: #54477f;
+  --purple-bg: #eee8fc;
+  --hero-bg: #f1f6f1;
+  --card-start: #fff;
+  --card-end: #fcfefb;
+  --shadow: 0 10px 30px #2d514510;
+  --popover-shadow: 0 14px 30px #1d352526;
+}
+@supports (color: light-dark(#fff, #000)) {
+  :root {
+    --bg: light-dark(#f5f8f4, #0d141a);
+    --panel: light-dark(#fff, #141e25);
+    --panel-muted: light-dark(#edf3ef, #1a2730);
+    --panel-hover: light-dark(#e8f0eb, #1e2c35);
+    --line: light-dark(#cdd8d2, #34454e);
+    --field-line: light-dark(#7b9088, #6c808b);
+    --text: light-dark(#122b29, #edf6f4);
+    --muted: light-dark(#475e5b, #b5c5c9);
+    --accent: light-dark(#155e52, #9ae8d4);
+    --accent-hover: light-dark(#0a463d, #c8f9ed);
+    --primary: light-dark(#155e52, #a3f2d9);
+    --primary-hover: light-dark(#0d4e44, #c6faeb);
+    --on-primary: light-dark(#fff, #0c3127);
+    --field: light-dark(#f7faf7, #10191f);
+    --tint: light-dark(#e8f3ed, #172b2a);
+    --positive-bg: light-dark(#dcefe3, #1e3d35);
+    --positive-text: light-dark(#20563f, #b5f2d4);
+    --gap-bg: light-dark(#f5e5ec, #3a2b38);
+    --gap-text: light-dark(#6f2e4d, #f5cce2);
+    --purple: light-dark(#54477f, #d8c8f8);
+    --purple-bg: light-dark(#eee8fc, #332746);
+    --hero-bg: light-dark(#f1f6f1, #101a21);
+    --card-start: light-dark(#fff, #18232b);
+    --card-end: light-dark(#fcfefb, #131d25);
+    --shadow: 0 10px 30px light-dark(#2d514510, #00000022);
+    --popover-shadow: 0 14px 30px light-dark(#1d352526, #00000066);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --hero-image: url("/exchange-light.webp");
+  --hero-blend: multiply;
+  --hero-art-size: contain;
+}
+:root[data-theme="dark"] {
+  --hero-image: url("/exchange.webp");
+  --hero-blend: screen;
+  --hero-art-size: auto 116%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --hero-image: url("/exchange.webp");
+    --hero-blend: screen;
+    --hero-art-size: auto 116%;
+  }
+}
