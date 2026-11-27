@@ -56,23 +56,28 @@ const footerGroups = [
           ))}
         </nav>
         <div class="header-tools">
-          <LocaleSwitch />
-          <ThemeSwitch />
+          <div class="utility-controls" data-header-utilities>
+            <LocaleSwitch />
+            <ThemeSwitch />
+          </div>
           <a class="button primary header-cta" href={site.urls.submit} aria-current={current(site.urls.submit)} title="List your product">
             <Icon name="plus" size={18} /><span>List your product</span>
           </a>
         </div>
-        <details class="mobile-nav" data-mobile-menu>
+        <details class="mobile-nav" data-mobile-menu data-header-disclosure>
           <summary aria-label="Primary" title="Open menu">
             <span class="menu-open"><Icon name="menu" size={22} /></span>
             <span class="menu-close"><Icon name="close" size={22} /></span>
           </summary>
-          <nav aria-label="Mobile primary">
-            {primaryNavigation.map(({ url, label }) => (
-              <a href={url} aria-current={current(url)}><Icon name={navigationIcons[url]} size={18} /><span>{label}</span></a>
-            ))}
-            <a href={site.urls.submit} aria-current={current(site.urls.submit)}><Icon name="plus" size={18} /><span>List your product</span></a>
-          </nav>
+          <div class="mobile-nav-panel">
+            <nav aria-label="Mobile primary">
+              {primaryNavigation.map(({ url, label }) => (
+                <a href={url} aria-current={current(url)}><Icon name={navigationIcons[url]} size={18} /><span>{label}</span></a>
+              ))}
+              <a href={site.urls.submit} aria-current={current(site.urls.submit)}><Icon name="plus" size={18} /><span>List your product</span></a>
+            </nav>
+            <div class="mobile-utilities" data-mobile-utilities></div>
+          </div>
         </details>
       </div>
     </header>

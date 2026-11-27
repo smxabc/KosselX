@@ -2,7 +2,7 @@
 
 ## Transparent navigation and page spacing · 28 November 2026
 
-The shared header is transparent at the top and gains a translucent surface as the page scrolls. It stays in place on desktop and mobile. The compact menu uses native disclosure controls, closes on Escape or outside interaction and restores focus after Escape. The homepage, marketplace and inner pages have wider vertical spacing and short entry or scroll effects that follow the device's motion preference. The public interaction reference was [macsLoop](https://macsloop.de/).
+The shared header is transparent at the top and gains a translucent surface as the page scrolls. Appearance and language use labeled icon menus with a check mark for the active choice. On compact screens both controls sit inside the main menu. Language switching preserves the current route, search and fragment. Desktop controls remain in the toolbar. It stays in place on desktop and mobile. The compact menu uses native disclosure controls, closes on Escape or outside interaction and restores focus after Escape. The homepage, marketplace and inner pages have wider vertical spacing and short entry or scroll effects that follow the device's motion preference. The public interaction reference was [macsLoop](https://macsloop.de/).
 
 The integrated browser confirmed the mobile route from the menu to the marketplace and the sticky header while scrolling. The German screenshots show the homepage in dark mode, the marketplace in light mode and the open mobile menu. Fifty viewport and language combinations fit without horizontal overflow. The complete check passed the production build, 68 unit and integration tests and 62 Chromium desktop and mobile tests.
 

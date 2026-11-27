@@ -16,6 +16,7 @@
   function apply() {
     const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = theme;
+    root.dataset.themePreference = preference;
     for (const meta of appearance) {
       meta.setAttribute('content', theme === 'dark' ? '#101219' : '#f7f6f2');
     }
@@ -25,26 +26,39 @@
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
     const picker = document.getElementById('theme-picker');
-    if (!(picker instanceof HTMLSelectElement)) return;
-    picker.value = preference;
-    picker.disabled = false;
-
-    picker.addEventListener('change', () => {
-      if (!valid(picker.value)) return;
-      preference = picker.value;
-      try {
-        localStorage.setItem(key, preference);
-      } catch {
-        // The choice is still applied to the current page.
+    if (!(picker instanceof HTMLDetailsElement)) return;
+    const choices = picker.querySelectorAll('button[data-theme-choice]');
+    const trigger = picker.querySelector('summary');
+    function updateChoices() {
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === preference));
       }
-      apply();
-    });
+    }
+    updateChoices();
+    picker.hidden = false;
+
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        const value = choice.dataset.themeChoice;
+        if (!valid(value)) return;
+        preference = value;
+        try {
+          localStorage.setItem(key, preference);
+        } catch {
+          // The choice is still applied to the current page.
+        }
+        apply();
+        updateChoices();
+        picker.open = false;
+        trigger?.focus({ preventScroll: true });
+      });
+    }
 
     window.addEventListener('storage', (event) => {
       if (event.key !== key && event.key !== null) return;
       preference = valid(event.newValue) ? event.newValue : 'system';
-      picker.value = preference;
       apply();
+      updateChoices();
     });
   });
 })();

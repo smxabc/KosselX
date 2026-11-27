@@ -1,14 +1,26 @@
 ---
 import Icon from './Icon.astro';
+const options = [
+  { value: 'system', label: 'System', icon: 'monitor' },
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+] as const;
 ---
-<div class="header-select theme-select">
-  <label class="sr-only" for="theme-picker">Appearance</label>
-  <span class="theme-icon theme-system"><Icon name="monitor" size={19} /></span>
-  <span class="theme-icon theme-light"><Icon name="sun" size={19} /></span>
-  <span class="theme-icon theme-dark"><Icon name="moon" size={19} /></span>
-  <select id="theme-picker" title="Appearance" disabled>
-    <option value="system">System</option>
-    <option value="light">Light</option>
-    <option value="dark">Dark</option>
-  </select>
-</div>
+<details class="utility-picker theme-control" id="theme-picker" data-header-disclosure hidden>
+  <summary title="Appearance">
+    <span class="utility-label">Appearance</span>
+    {options.map(({ value, icon }) => <span class="theme-icon" data-theme-icon={value}><Icon name={icon} size={19} /></span>)}
+  </summary>
+  <div class="utility-panel">
+    <p class="utility-heading">Appearance</p>
+    <ul class="utility-options">
+      {options.map(({ value, label, icon }) => (
+        <li><button type="button" class="utility-option" data-theme-choice={value} aria-pressed={value === 'system' ? 'true' : 'false'}>
+          <span class="option-code"><Icon name={icon} size={17} /></span>
+          <span>{label}</span>
+          <span class="selection-mark"><Icon name="check" size={16} /></span>
+        </button></li>
+      ))}
+    </ul>
+  </div>
+</details>
