@@ -4,11 +4,13 @@ Build. List. Sell.
 
 The open software exchange for the AI-powered development economy.
 
-**v0.1.0-alpha · open-source software exchange.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
+**v0.1.0-alpha.1 · open-source software exchange.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
 
-[Download the marketplace and verification CLI](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) · [Browse platform screenshots](docs/screenshots)
+[Open the marketplace](https://kosselx.pages.dev/) · [Download the marketplace and verification CLI](https://github.com/smxabc/KosselX/releases) · [Browse platform screenshots](docs/screenshots)
 
-![KosselX marketplace running locally](docs/screenshots/marketplace.png)
+![German marketplace homepage in light mode](docs/screenshots/de-hell.png)
+
+Browse in [English](https://kosselx.pages.dev/), [Deutsch](https://kosselx.pages.dev/de/), [Español](https://kosselx.pages.dev/es/), [Français](https://kosselx.pages.dev/fr/) or [简体中文](https://kosselx.pages.dev/zh/). Switch between light, dark and system appearance from any page.
 
 ## The problem and our mission
 
@@ -70,7 +72,7 @@ Inspect `my-demo/kosselx-report.json`. Checks record PASS, WARN, FAIL, NOT_TESTE
 
 ## Marketplace screenshots
 
-[Desktop homepage](docs/screenshots/marketplace.png) · [Mobile homepage](docs/screenshots/mobile.png) · [Evidence-aware matching](docs/screenshots/matching.png) · [Product comparison](docs/screenshots/comparison.png)
+[Light](docs/screenshots/de-hell.png) · [Dark](docs/screenshots/de-dunkel.png) · [Mobile](docs/screenshots/de-mobil.png) · [Matching](docs/screenshots/de-bedarf.png) · [Comparison](docs/screenshots/de-vergleich.png) · [Français](docs/screenshots/fr-clair.png) · [简体中文](docs/screenshots/zh-mobile.png)
 
 ## SDK usage
 

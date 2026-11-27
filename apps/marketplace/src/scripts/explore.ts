@@ -68,10 +68,13 @@ if (filters && query && category && capability && counter && empty && compare &&
   }
 
   const params = new URLSearchParams(location.search);
-  query.value = (params.get('q') ?? '').slice(0, 200);
-  category.value = params.get('category') ?? '';
-  capability.value = params.get('capability') ?? '';
-  applyFilters(false);
+  // The page is interactive while the browser loads the catalog and its language.
+  // Preserve any input already entered before these listeners attach.
+  const editedWhileLoading = Boolean(query.value || category.value || capability.value);
+  if (!query.value) query.value = (params.get('q') ?? '').slice(0, 200);
+  if (!category.value) category.value = params.get('category') ?? '';
+  if (!capability.value) capability.value = params.get('capability') ?? '';
+  applyFilters(editedWhileLoading);
   updateCompareLink();
   filters.addEventListener('input', () => applyFilters());
   filters.addEventListener('submit', (event) => {

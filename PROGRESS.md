@@ -1,10 +1,10 @@
 # Alpha progress — 27 November 2026
 
-**Current milestone: preparing the multilingual public alpha.** The founder authorized publication and identified macsConsulting as the operator. The updated marketplace now supports English, German, Spanish, French and Simplified Chinese and system, light and dark appearance. The release candidate is being checked before the first Pages upload.
+**Current milestone — PUBLISHED / DEPLOYED.** [Public website](https://kosselx.pages.dev/) and [GitHub releases](https://github.com/smxabc/KosselX/releases). The Web UI ships in five languages with light, dark and system appearance. The founder approved the operator details from macsConsulting. GitHub private vulnerability reporting is enabled.
 
-The founder authorized publication. The complete source is public at [smxabc/KosselX](https://github.com/smxabc/KosselX). GitHub private vulnerability reporting is enabled. The [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) targets commit `0b3a939`. The [hosted Linux CI](https://github.com/smxabc/KosselX/actions/runs/46072418216) passed. Anonymous downloads of all three ZIPs matched the published SHA-256 checksums. The production Cloudflare Pages project exists. The approved provider information is included in the release candidate. The milestone below records the original local acceptance before publication.
+## Original alpha baseline
 
-**Local acceptance record.** KosselX is the founder-selected name. The Desktop checkout is the current project. The earlier working directory was preserved. The repository has no remote. The founder has not authorized a public launch.
+The first release and all three downloadable ZIPs were verified against the [original release](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) and [hosted CI](https://github.com/smxabc/KosselX/actions/runs/46072418216). The following initial acceptance record predates the multilingual release.
 
 ## Completed
 
@@ -39,8 +39,14 @@ The founder authorized publication. The complete source is public at [smxabc/Kos
 - The first Playwright install automatically cleaned an older shared browser revision. Restored the same revision and documented the garbage-collection opt-out for subsequent installations.
 - Release candidates include actual third-party license texts and exclude internal module inventory paths.
 
-## Gates recorded at local acceptance
+## Next product milestone
 
-**BLOCKED for public publication** pending the decisions in the [release checklist](RELEASE_CHECKLIST.md#external-actions-requiring-founder-approval). Public deployment, organization creation, package publication, external outreach, real listings, transactions and independent audits have not occurred.
+A moderated pilot with consenting developers and buyers, authorized real manifests and explicit buyer requirements. The [release checklist](RELEASE_CHECKLIST.md) lists the outstanding commercial and distribution decisions.
 
-Next local product work is pilot preparation with a consenting developer and buyer, an authorized real manifest, and a specific buyer task. Approval of operator details and the intended destinations precedes external activity. [Handover](HANDOVER.md) · [Screenshots](docs/screenshots)
+## Multilingual public release
+
+A clean Node 24.21.0 checkout with the frozen lockfile passed strict type checks and 45 unit and integration tests. The production build generated 100 human-readable URLs, five 404 pages and common machine-readable assets. All four translation inventories reported zero missing entries in the production configuration. The package audit found no known advisories at release review.
+
+The first deployment passed the 100-URL HTTPS sweep, including language metadata, canonical links, operator notice and GitHub submission. The public catalog, schema, evidence, scripts, styles and theme illustrations matched the checked static files. Seven actual browser captures are in [screenshots](docs/screenshots). A live browser run exposed an early-input race missed by the initial 36 local cases. The fix preserves filters entered while scripts load and a deliberate delayed-script regression covers desktop and mobile. The public prerelease records the final test result and deployment revision. [Releases](https://github.com/smxabc/KosselX/releases)
+
+After the fix, the full local production-configured suite passed 45 unit/integration tests and 38 browser cases. Both browser sizes passed the delayed-script regression.

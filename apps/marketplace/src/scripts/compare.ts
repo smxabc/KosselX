@@ -102,4 +102,6 @@ if (form && table?.tHead && table.tBodies[0] && table.parentElement && status &&
   form.addEventListener('submit', (event) => event.preventDefault());
   downloadButton.addEventListener('click', () => downloadJson('kosselx-comparison.json', { productIds: selected.map(({ id }) => id), products: selected }));
   render(false);
+  const productChoices = form.querySelector('fieldset');
+  if (productChoices) productChoices.disabled = false;
 }

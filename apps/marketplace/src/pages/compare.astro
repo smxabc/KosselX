@@ -8,7 +8,7 @@ import { products } from '../lib/catalog';
   <div class="wrap page">
     <PageTitle title="Compare products" description="Compare capabilities, licensing, deployment and evidence across products." />
     <form id="compare-form" class="surface">
-      <fieldset>
+      <fieldset disabled>
         <legend>Products to compare</legend>
         <div class="choice-grid">
           {products.map(({ id, name, fictional }) => <label class="choice"><input type="checkbox" name="product" value={id} /><span>{name}{fictional && <small>Fictional example</small>}</span></label>)}

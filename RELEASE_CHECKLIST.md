@@ -1,24 +1,27 @@
-# v0.1.0-alpha release checklist
+# KosselX public alpha release checklist
 
-**Publication update.** The alpha source is now [public on GitHub](https://github.com/smxabc/KosselX). The [GitHub prerelease and downloadable assets](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) are public. Hosted Linux CI passed. The Cloudflare Pages project has been created. The first public site deployment awaits the operator information identified below. The local review record predates publication.
-
-**Release target:** local alpha review. **Public status:** unpublished. **Hosting:** local preview only.
+**PUBLISHED** at [smxabc/KosselX](https://github.com/smxabc/KosselX). **DEPLOYED** to [Cloudflare Pages](https://kosselx.pages.dev/). The founder authorized publication and identified macsConsulting as operator. Security reports use GitHub private vulnerability reporting.
 
 ## Local gates
 - [x] Review the startup budget, name and neighboring marketplaces. Namespace lookups are time-sensitive.
-- [x] Inspect authorized scope, the original and new checkout, toolchain, GitHub and Cloudflare authentication and local Git state. Configure no remote.
+- [x] Inspect authorized scope, the original and new checkout, toolchain, GitHub and Cloudflare authentication and local Git state. Verify the publication destination.
 - [x] Review manifest and evidence digests, public data, artifact paths, safe links and fictional labeling. Preserve separation between seller declaration, author-run evidence and independent reproduction.
 - [x] Exercise the developer CLI and inspect its real report. Run matching, SDK and all five MCP tools.
 - [x] Run Chromium journeys on desktop and mobile emulation, automated accessibility checks and static production build. Capture screenshots.
 - [x] Inspect dependency licenses and advisories, CI token permissions, public files and credential scan results. [Handover](HANDOVER.md)
 - [x] Confirm the clean install, local build and production distribution in an isolated checkout. [Recorded results](PROGRESS.md)
 
+## Public release gates
+
+- [x] Build the multilingual site with the approved origin and repository, then complete the test suite.
+- [x] Verify the production deployment anonymously across the five locales, including the API, crawler directives, and imprint.
+- [x] Capture the deployed interface on desktop and mobile.
+- Confirm the tagged prerelease, hosted CI status and downloadable checksums against the public release record.
+
 ## External actions requiring founder approval
 
-1. **Identity and legal.** Confirm public use of KosselX, operator identity, disclosures, private contact for sensitive reports, removal workflow and any applicable commercial obligations.
-2. **Repository and release.** Confirm organization ownership, visibility, exact destination and release revision. Recheck availability, create the destination, configure branch protections, run hosted CI, and approve a prerelease tag only after successful review.
-3. **Hosting.** Confirm the Cloudflare account, free plan, approved project and subdomain, final site origin, access policy, and rollback revision. Upload manually and verify HTTP headers, crawler configuration, links and public content at the actual deployment. [Deployment guide](docs/deployment.md)
-4. **Distribution and outreach.** Separately approve any npm or MCP Registry publication and any launch announcements or direct communication.
-5. **Real listings and commercial operation.** Approve listing authorization and public evidence per product. Any analytics, transactions, additional service or spending needs a separate operating decision.
+1. Publication on npm or an MCP registry, launch announcements and direct outreach.
+2. Real listings, independent testing and commercial operation, including legal clearance for those uses.
+3. Any new spend, custom domain, paid service or analytics, and changes to repository governance.
 
-To repeat the local checks use `corepack pnpm check`, `corepack pnpm benchmark`, `corepack pnpm audit` and `node scripts/release-review.mjs`. Review `git status --short --branch`, `git diff --check`, tracked files, third-party notices and the exact commit before remote publication.
+The source, public alpha and operator notice have founder approval. Routine checks and rollback instructions are in the [deployment guide](docs/deployment.md).

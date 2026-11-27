@@ -65,3 +65,21 @@ test("localized filtering and comparison keep route and selection state", async 
   await expect(bayline).toHaveText("Bayline");
   await expect(page.locator("#comparison-status")).toHaveText(words["Comparing {count} products."].replace("{count}", "2"));
 });
+
+test("filtering keeps text entered before scripts finish loading", async ({ page }) => {
+  let allowScript!: () => void;
+  const gate = new Promise<void>((resolve) => { allowScript = resolve; });
+  await page.route("**/_astro/*.js", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto("/fr/explore/", { waitUntil: "commit" });
+    await page.locator("#query").fill("Ledgerleaf");
+  } finally {
+    allowScript();
+  }
+  await expect(page.locator("#query")).toHaveValue("Ledgerleaf");
+  await expect(page.locator("[data-product]:visible")).toHaveCount(1);
+  await expect(page).toHaveURL(/\?q=Ledgerleaf$/u);
+});

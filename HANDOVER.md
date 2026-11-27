@@ -1,8 +1,6 @@
-# KosselX v0.1.0-alpha handover
+# KosselX public alpha handover
 
-**Publication update.** The alpha source is now [public on GitHub](https://github.com/smxabc/KosselX). The [GitHub prerelease and downloadable assets](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha) are public. Hosted Linux CI passed. The Cloudflare Pages project has been created. The first public site deployment awaits the operator information identified below. The local review record predates publication.
-
-**READY FOR REVIEW** — local alpha, 27 November 2026. The founder selected KosselX. The project has its own Git checkout on the Desktop. No remote repository, live site, registry release or commercial operation was created.
+**PUBLISHED / DEPLOYED** — [source and releases](https://github.com/smxabc/KosselX/releases), [public marketplace](https://kosselx.pages.dev/). The public alpha is operated by macsConsulting. English, German, Spanish, French and Simplified Chinese are available throughout the marketplace. The header offers system, light and dark appearance.
 
 ## 1. Executive summary
 A developer can generate and inspect a manifest, prepare it for human review and understand which evidence is publishable. A buyer can find software, compare declarations, download requirements and inspect capability-specific gaps. Five clearly fictional listings demonstrate these flows across 22 supported categories and 14 capability IDs. One original CSV sample has narrowly scoped functional evidence.
@@ -14,6 +12,8 @@ A developer can generate and inspect a manifest, prepare it for human review and
 Astro prerenders the HTML and JSON resources. Node serves the production preview locally with Pages-style headers. Git stores reviewed metadata and evidence. `apps/marketplace/` contains the browser experience, `packages/` the five developer components, `catalog/` the public data, `examples/` the sample projects, `tests/` the suites and `docs/` the operating guides. No backend store or model service is required. [Architecture](ARCHITECTURE.md) · [Decisions and versions](DECISIONS.md)
 
 ## 6. Commands and actual results
+
+The following table records the original alpha baseline. The current multilingual production checks are recorded in [Progress](PROGRESS.md).
 
 | Check | Observed locally |
 |---|---|
@@ -40,7 +40,7 @@ No credential pattern was detected in the tracked release material during the lo
 - Accounts, payments, real independent verification environments, seller contact and private submission storage are **NOT IMPLEMENTED**. Provider-specific agents and hosted MCP were not exercised.
 
 ## 9–10. Infrastructure costs and required external services
-The local runtime incurs **EUR 0 additional infrastructure cost** on the existing Mac. Initial installation downloads dependencies and a browser. An external service is unnecessary for subsequent use. Optional GitHub and Cloudflare Pages need separate confirmation and scoped accounts at publication. GitHub CLI and a read-only Wrangler account check confirmed authenticated sessions. No provider resources were created or changed. [Costs and limits](COSTS.md)
+The local runtime incurs **EUR 0 additional infrastructure cost** on the existing Mac. Initial installation downloads dependencies and a browser. An external service is unnecessary for subsequent use. Public delivery uses a GitHub repository, standard hosted Linux CI, and direct static upload to Cloudflare Pages. [Costs and limits](COSTS.md)
 
 ## 11–12. Install and preview
 From the repository root:
@@ -54,9 +54,9 @@ corepack pnpm preview
 Open **http://127.0.0.1:4321/**. For interactive development use `corepack pnpm dev`. Specify a separate port when a preview already occupies 4321. Astro 7 can run its development server in the background; use `corepack pnpm --filter @kosselx/marketplace exec astro dev stop` to stop that server. Browser automation requires `PLAYWRIGHT_SKIP_BROWSER_GC=1 corepack pnpm exec playwright install chromium`.
 
 ## 13–16. GitHub, deployment, release and approvals
-**PUBLISHED:** no. **DEPLOYED:** no public deployment. **BLOCKED:** external publication until the founder approves the items in the [single approval list](RELEASE_CHECKLIST.md#external-actions-requiring-founder-approval). The proposed namespace returned no public user, organization or repository record at the time of the check. The matching npm name also returned no record. No reservations were made.
+The founder approved the public GitHub repository, website and operator notice. The production origin is https://kosselx.pages.dev and the repository is https://github.com/smxabc/KosselX. See the [release checklist](RELEASE_CHECKLIST.md) for remaining decisions.
 
 The [deployment runbook](docs/deployment.md) covers the approved GitHub destination, public prerelease, branch protection, free Pages direct upload, staging, production smoke tests and rollback. Configure the final HTTPS origin before building public sitemap and canonical links. Verify the public revision after upload. [Launch drafts](docs/launch/README.md)
 
 ## 17. Next development priorities
-The next product test is a consented pilot with actual developers and buyers using a small set of authorized products. Measure successful submission, requirement coverage and how buyers interpret missing evidence. Complete legal/operator details and the private reporting channel before a public launch. [Roadmap and targets](ROADMAP.md)
+The next product test is a consented pilot with actual developers and buyers using a small set of authorized products. Measure successful submission, requirement coverage and how buyers interpret missing evidence. [Roadmap and targets](ROADMAP.md)

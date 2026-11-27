@@ -1,6 +1,6 @@
 # Cost assumptions
 
-Provider documentation checked November 27, 2026. Local development and runtime use the existing machine. The current alpha requires no paid service, account upgrade, model calls or hosted datastore. Provider limits below apply only if the founder approves the relevant service and the account qualifies.
+The public alpha uses a public GitHub repository, standard Linux CI and static Cloudflare Pages Direct Upload. No subscription, domain purchase, hosted inference or paid upgrade was added for the release. Provider documentation checked November 27, 2026. Local development and runtime use the existing machine. The current alpha requires no paid service, account upgrade, model calls or hosted datastore. Provider limits below apply only if the founder approves the relevant service and the account qualifies.
 
 | Component | Expected alpha use | Provider cost boundary |
 | --- | --- | --- |
