@@ -1,0 +1,27 @@
+[
+  {
+    "id": "bayline",
+    "sha256": "967a42237d23be0d77a317d5c8838d330032fe7ff6d85dc6515e069e8b2bce0b",
+    "scope": "fictional-demo"
+  },
+  {
+    "id": "fieldnote",
+    "sha256": "b89ecb5f3a93aa6990b19e75da3dd8284d32ef279632ddd7586af5443bc3b74a",
+    "scope": "fictional-demo"
+  },
+  {
+    "id": "handoff-desk",
+    "sha256": "2c6987df0ed1c02b857eb94257225d49e05b3146c09a11f368b2f9bd8ce15005",
+    "scope": "fictional-demo"
+  },
+  {
+    "id": "ledgerleaf",
+    "sha256": "b633c7173f8e5e443c095c4ca8b1ff98c798fe0bc6ef06a8bca837a315f0dcf8",
+    "scope": "fictional-demo"
+  },
+  {
+    "id": "signal-shelf",
+    "sha256": "c9c69f1627853e65d5af0ed9967216309205494c47f369624da2154d286a0743",
+    "scope": "fictional-demo"
+  }
+]

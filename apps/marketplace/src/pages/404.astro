@@ -1,0 +1,7 @@
+---
+import Article from '../layouts/Article.astro';
+import { site } from '../lib/site';
+---
+<Article title="Page not found" description="The requested page is unavailable.">
+  <a class="button primary" href={site.urls.explore}>Explore software</a>
+</Article>

@@ -1,0 +1,14 @@
+[
+  {
+    "sourceId": "bayline",
+    "id": "bayline-booking-fixture",
+    "capabilityId": "appointment-booking",
+    "evidenceId": "simulated-booking-record"
+  },
+  {
+    "sourceId": "bayline",
+    "id": "bayline-role-fixture",
+    "capabilityId": "role-based-access",
+    "evidenceId": "simulated-role-record"
+  }
+]

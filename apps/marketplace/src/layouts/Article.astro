@@ -1,0 +1,26 @@
+---
+import Layout from './Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { site } from '../lib/site';
+
+const { title, description, docs = false } = Astro.props;
+---
+<Layout {title} {description}>
+  <div class="wrap page">
+    <div class:list={['article-layout', !docs && 'narrow']}>
+      {docs && <aside class="docs-aside">
+        <nav aria-label="Developer documentation">
+          <h2>Documentation</h2>
+          {[
+            ['Developer overview', site.urls.developers], ['Product protocol', site.urls.protocol],
+            ['Verify a product', site.urls.verify], ['Agent integration', site.urls.agents],
+          ].map(([label, url]) => <a aria-current={Astro.url.pathname === url ? 'page' : undefined} href={url}>{label}</a>)}
+        </nav>
+      </aside>}
+      <div class="article-content">
+        <PageTitle {title} {description} />
+        <div class="prose"><slot /></div>
+      </div>
+    </div>
+  </div>
+</Layout>

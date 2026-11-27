@@ -1,0 +1,316 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:kosselx:protocol:0.1.0:product",
+  "title": "KosselX Product Manifest 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "name", "version", "protocolVersion", "description", "category", "tags",
+    "fictional", "publisher", "capabilities", "pricing", "licensing", "deployment",
+    "technologies", "support", "evidence", "updatedAt", "targetAudience",
+    "installation", "maintenance", "dataProcessing", "limitations", "repository",
+    "ownership", "extensions", "interfaces", "screenshots", "demo"
+  ],
+  "properties": {
+    "id": { "$ref": "#/definitions/id" },
+    "name": { "$ref": "#/definitions/label" },
+    "version": { "$ref": "#/definitions/semver" },
+    "protocolVersion": { "const": "0.1.0" },
+    "description": { "$ref": "#/definitions/description" },
+    "category": { "$ref": "#/definitions/id" },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/id" }
+    },
+    "fictional": { "type": "boolean" },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/label" }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "status", "evidenceRefs"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "description": { "$ref": "#/definitions/description" },
+          "status": { "enum": ["supported", "planned", "unsupported"] },
+          "evidenceRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 16,
+            "items": { "$ref": "#/definitions/id" }
+          }
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model"],
+      "properties": {
+        "model": { "enum": ["free", "open-source", "one-time", "monthly", "annual", "source-acquisition", "contact"] },
+        "amount": { "type": "number", "minimum": 0, "maximum": 1000000000 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      },
+      "dependencies": {
+        "amount": ["currency"],
+        "currency": ["amount"]
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "enum": [
+            "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0",
+            "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later",
+            "AGPL-3.0-only", "AGPL-3.0-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
+            "Unlicense", "LicenseRef-Proprietary", "LicenseRef-Commercial",
+            "LicenseRef-Source-Acquisition", "LicenseRef-Unspecified"
+          ]
+        },
+        "termsUrl": { "$ref": "#/definitions/httpsUrl" }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modes", "hosting", "requirements"],
+      "properties": {
+        "modes": { "$ref": "#/definitions/labels" },
+        "hosting": { "$ref": "#/definitions/labels" },
+        "requirements": { "$ref": "#/definitions/notes" }
+      }
+    },
+    "technologies": { "$ref": "#/definitions/labels" },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channels"],
+      "properties": {
+        "channels": { "$ref": "#/definitions/labels" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "$ref": "#/definitions/evidence" }
+    },
+    "updatedAt": { "type": "string", "format": "date-time", "maxLength": 64 },
+    "targetAudience": { "$ref": "#/definitions/labels" },
+    "installation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirements"],
+      "properties": {
+        "requirements": { "$ref": "#/definitions/notes" }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "summary"],
+      "properties": {
+        "status": { "enum": ["active", "maintenance-only", "archived", "prototype", "unknown"] },
+        "summary": { "$ref": "#/definitions/description" }
+      }
+    },
+    "dataProcessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["personalData", "requirements", "summary"],
+      "properties": {
+        "personalData": { "enum": ["none", "may-process", "processes", "unknown"] },
+        "requirements": { "$ref": "#/definitions/notes" },
+        "summary": { "$ref": "#/definitions/description" }
+      }
+    },
+    "limitations": { "$ref": "#/definitions/notes" },
+    "repository": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "commit"],
+          "properties": {
+            "url": { "$ref": "#/definitions/httpsUrl" },
+            "commit": { "type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$" }
+          }
+        }
+      ]
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declaredBy", "statement", "status"],
+      "properties": {
+        "declaredBy": { "$ref": "#/definitions/label" },
+        "statement": { "$ref": "#/definitions/description" },
+        "status": { "const": "self-declared" }
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mechanism", "description"],
+        "properties": {
+          "mechanism": { "enum": ["plugin", "configuration", "source", "api", "webhook", "other"] },
+          "description": { "$ref": "#/definitions/description" }
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "description"],
+        "properties": {
+          "kind": { "enum": ["web", "api", "cli", "desktop", "mobile", "webhook", "file", "other"] },
+          "description": { "$ref": "#/definitions/description" }
+        }
+      }
+    },
+    "screenshots": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "alt"],
+        "properties": {
+          "url": { "$ref": "#/definitions/httpsUrl" },
+          "alt": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "\\S" }
+        }
+      }
+    },
+    "demo": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "authorized"],
+          "properties": {
+            "url": { "$ref": "#/definitions/httpsUrl" },
+            "authorized": { "const": true }
+          }
+        }
+      ]
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "website": { "$ref": "#/definitions/httpsUrl" },
+        "documentation": { "$ref": "#/definitions/httpsUrl" }
+      }
+    },
+    "vendorExtensions": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 12,
+      "propertyNames": {
+        "maxLength": 100,
+        "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 16,
+        "propertyNames": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-zA-Z0-9-]*$"
+        },
+        "additionalProperties": {
+          "anyOf": [
+            { "$ref": "#/definitions/vendorScalar" },
+            {
+              "type": "array",
+              "maxItems": 16,
+              "items": { "$ref": "#/definitions/vendorScalar" }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "semver": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(?:0|[1-9][0-9]*)(?:\\.(?:0|[1-9][0-9]*)){2}(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][A-Za-z0-9-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][A-Za-z0-9-]*))*)?(?:\\+[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*)?$"
+    },
+    "label": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S" },
+    "description": {"type": "string", "minLength": 1, "maxLength": 1500, "pattern": "\\S" },
+    "labels": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/label" }
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/description" }
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+\\.?(?::[0-9]+)?(?:[/?#]|$)",
+      "maxLength": 2048
+    },
+    "vendorScalar": {
+      "anyOf": [
+        { "type": "string", "maxLength": 500 },
+        { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+        { "type": "boolean" },
+        { "type": "null" }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "summary"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "kind": { "enum": ["metadata", "static", "developer-functional", "independent-functional"] },
+        "summary": { "$ref": "#/definitions/description" },
+        "artifact": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+        },
+        "url": { "$ref": "#/definitions/httpsUrl" }
+      }
+    }
+  }
+}

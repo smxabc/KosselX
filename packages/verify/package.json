@@ -1,0 +1,18 @@
+{
+  "name": "@kosselx/verify",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "kosselx": "./bin/kosselx.cjs"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/cli.cjs --metafile=node_modules/.cache/kosselx/cli-metafile.json"
+  },
+  "dependencies": {
+    "@kosselx/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

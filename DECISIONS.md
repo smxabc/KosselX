@@ -1,0 +1,14 @@
+# Implementation decisions
+
+| Decision | Reason and consequence |
+|---|---|
+| KosselX | Founder selected the name on 27 November 2026 after the initial preferred namespace was found occupied. Software, URLs, package names, CLI and docs use KosselX. The original checkout is preserved separately. Registry lookups are point-in-time checks, and legal clearance is a separate launch decision. |
+| Node 24.21.0 and pnpm 10.34.9 | Pinned, locally tested host and package manager. Corepack selects the version even with a different global pnpm. A frozen lockfile, ignored installation scripts and exact direct dependency pins keep installation consistent. |
+| Astro 7.4.13, strict TypeScript 6.0.3 | Static pages provide complete initial HTML. The Astro type checker supports TypeScript 6. Small event handlers and project CSS implement the interactive parts without a client rendering framework. |
+| JSON Schema Draft 7, Ajv 8.20.0 | Broad portable schema support and explicit application checks for reference resolution and URL policy. Locked resolutions supersede an earlier affected Ajv 8.17.1. |
+| Git manifest and evidence review | Exact SHA-256 digests detect edits since review. A digest requires a trusted maintainer to establish authority and provenance. |
+| Source workspace SDK, MCP 1.32.2, Zod 4.6.7 | External integrations can run immediately from checkout. Only the local stdio SDK client was tested. Registry publication is separate. |
+| Vitest 5.1.2, Playwright 1.65.1 and axe-core integration | Fixture, CLI, transport, browser and automated accessibility checks complement a manual screenshot review. |
+| Static Pages candidate | A prebuilt directory can be reviewed before a manual upload. All features work locally, and no accounts are needed for development. |
+
+The lockfile is the authoritative dependency graph. [Cost assumptions](COSTS.md) · [License scope](LICENSE) · [Release checklist](RELEASE_CHECKLIST.md)

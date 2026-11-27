@@ -1,0 +1,120 @@
+{
+  "id": "bayline",
+  "name": "Bayline",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "A workshop booking concept for assigning service appointments to staffed bays and tracking their status on a shared calendar.",
+  "category": "workshop-operations",
+  "tags": [
+    "appointments",
+    "capacity",
+    "workshops"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "bayline-studio",
+    "name": "Bayline Studio"
+  },
+  "capabilities": [
+    {
+      "id": "appointment-booking",
+      "description": "Choose a service, start time and available bay.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "capacity-planning",
+      "description": "Reserve bay capacity by service duration and opening hours.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "role-based-access",
+      "description": "Separate reception, technician and administrator views.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "data-export",
+      "description": "Export appointment and bay assignments as CSV.",
+      "status": "planned",
+      "evidenceRefs": []
+    }
+  ],
+  "pricing": {
+    "model": "monthly",
+    "amount": 39,
+    "currency": "EUR"
+  },
+  "licensing": {
+    "id": "LicenseRef-Proprietary"
+  },
+  "deployment": {
+    "modes": [
+      "Managed web app"
+    ],
+    "hosting": [
+      "EU cloud concept"
+    ],
+    "requirements": [
+      "Browser with JavaScript enabled.",
+      "Managed PostgreSQL is assumed in the deployment design."
+    ]
+  },
+  "technologies": [
+    "TypeScript",
+    "PostgreSQL"
+  ],
+  "support": {
+    "channels": [
+      "Email during business hours"
+    ]
+  },
+  "evidence": [],
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "targetAudience": [
+    "Independent repair shops",
+    "Service reception teams"
+  ],
+  "installation": {
+    "requirements": [
+      "Set up staff, bays, service durations and opening hours before taking bookings."
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "The concept has an illustrative maintenance scope covering security updates and booking issues."
+  },
+  "dataProcessing": {
+    "personalData": "processes",
+    "requirements": [
+      "Configure retention for appointment records.",
+      "Restrict access to contact and vehicle details by role."
+    ],
+    "summary": "The concept handles customer contact details, vehicle identifiers and appointment history."
+  },
+  "limitations": [
+    "One workshop location per workspace in the concept.",
+    "Payments and parts inventory are outside the documented scope."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "Bayline Studio",
+    "statement": "Illustrative declaration by a fictional publisher for this catalog entry.",
+    "status": "self-declared"
+  },
+  "extensions": [
+    {
+      "mechanism": "configuration",
+      "description": "Define service types, service lengths and staffed opening hours."
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "web",
+      "description": "Shared calendar and reception form for appointment intake."
+    }
+  ],
+  "screenshots": [],
+  "demo": null
+}

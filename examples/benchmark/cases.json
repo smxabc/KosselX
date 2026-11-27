@@ -1,0 +1,141 @@
+[
+  {
+    "id": "workshop-booking",
+    "query": "workshop booking",
+    "requirements": {
+      "required": ["appointment-booking"],
+      "budget": { "max": 50, "currency": "EUR", "model": "monthly" }
+    },
+    "eligibleIds": ["bayline", "bayline-booking-fixture", "bayline-role-fixture"],
+    "preferredId": "bayline-booking-fixture",
+    "audit": [
+      { "productId": "bayline", "requiredGaps": [], "evidenceGaps": ["appointment-booking"] },
+      { "productId": "bayline-booking-fixture", "requiredGaps": [], "evidenceGaps": [] },
+      { "productId": "bayline-role-fixture", "requiredGaps": [], "evidenceGaps": ["appointment-booking"] }
+    ]
+  },
+  {
+    "id": "workshop-access",
+    "query": "workshop administrator",
+    "requirements": { "required": ["role-based-access"], "deployment": "Managed web app" },
+    "eligibleIds": ["bayline", "bayline-booking-fixture", "bayline-role-fixture"],
+    "preferredId": "bayline-role-fixture",
+    "audit": [
+      { "productId": "bayline-booking-fixture", "requiredGaps": [], "evidenceGaps": ["role-based-access"] },
+      { "productId": "bayline-role-fixture", "requiredGaps": [], "evidenceGaps": [] }
+    ]
+  },
+  {
+    "id": "workshop-synonym",
+    "query": "garage calendar",
+    "requirements": { "required": ["capacity-planning"] },
+    "eligibleIds": ["bayline", "bayline-booking-fixture", "bayline-role-fixture"],
+    "preferredId": "bayline",
+    "audit": [
+      { "productId": "bayline", "requiredGaps": [], "evidenceGaps": ["capacity-planning"] }
+    ]
+  },
+  {
+    "id": "annual-budget-boundary",
+    "query": "workshop capacity",
+    "requirements": {
+      "required": ["capacity-planning"],
+      "budget": { "max": 468, "currency": "EUR", "model": "annual" }
+    },
+    "eligibleIds": ["bayline", "bayline-booking-fixture", "bayline-role-fixture"],
+    "preferredId": "bayline",
+    "audit": []
+  },
+  {
+    "id": "planned-export",
+    "query": "workshop booking",
+    "requirements": { "required": ["appointment-booking", "data-export"] },
+    "eligibleIds": [],
+    "preferredId": null,
+    "audit": [
+      { "productId": "bayline", "requiredGaps": ["capability:data-export"], "evidenceGaps": ["appointment-booking"] },
+      { "productId": "bayline-booking-fixture", "requiredGaps": ["capability:data-export"], "evidenceGaps": [] }
+    ]
+  },
+  {
+    "id": "offline-checklist",
+    "query": "offline checklists",
+    "requirements": {
+      "required": ["offline-work", "file-attachments"],
+      "hosting": "Customer infrastructure",
+      "budget": { "max": 95, "currency": "USD", "model": "one-time" }
+    },
+    "eligibleIds": ["fieldnote"],
+    "preferredId": "fieldnote",
+    "audit": [
+      { "productId": "fieldnote", "requiredGaps": [], "evidenceGaps": ["offline-work", "file-attachments"] }
+    ]
+  },
+  {
+    "id": "local-invoicing",
+    "query": "invoice desktop",
+    "requirements": {
+      "required": ["invoice-generation"],
+      "optional": ["data-export"],
+      "license": "MIT",
+      "deployment": "Local desktop"
+    },
+    "eligibleIds": ["ledgerleaf"],
+    "preferredId": "ledgerleaf",
+    "audit": [
+      { "productId": "ledgerleaf", "requiredGaps": [], "evidenceGaps": ["invoice-generation"] }
+    ]
+  },
+  {
+    "id": "source-acquisition",
+    "query": "source-acquisition webhook",
+    "requirements": {
+      "required": ["webhook-receiver"],
+      "deployment": "Self-hosted container",
+      "license": "LicenseRef-Source-Acquisition"
+    },
+    "eligibleIds": ["signal-shelf"],
+    "preferredId": "signal-shelf",
+    "audit": [
+      { "productId": "signal-shelf", "requiredGaps": [], "evidenceGaps": ["webhook-receiver"] }
+    ]
+  },
+  {
+    "id": "support-budget-mismatch",
+    "query": "support handoff",
+    "requirements": {
+      "required": ["request-triage"],
+      "support": ["Phone"],
+      "budget": { "max": 40, "currency": "EUR", "model": "monthly" }
+    },
+    "eligibleIds": [],
+    "preferredId": null,
+    "audit": [
+      { "productId": "handoff-desk", "requiredGaps": ["support:Phone", "budget"], "evidenceGaps": ["request-triage"] }
+    ]
+  },
+  {
+    "id": "missing-employee-scheduling",
+    "query": "workshop calendar",
+    "requirements": {
+      "required": ["appointment-booking", "employee-scheduling"],
+      "optional": ["data-export"],
+      "budget": { "max": 50, "currency": "EUR", "model": "monthly" }
+    },
+    "eligibleIds": [],
+    "preferredId": null,
+    "audit": [
+      { "productId": "bayline", "requiredGaps": ["capability:employee-scheduling"], "evidenceGaps": ["appointment-booking"] }
+    ]
+  },
+  {
+    "id": "support-handoff",
+    "query": "support handoff",
+    "requirements": { "required": ["request-triage", "assignment"], "support": ["Email"] },
+    "eligibleIds": ["handoff-desk"],
+    "preferredId": "handoff-desk",
+    "audit": [
+      { "productId": "handoff-desk", "requiredGaps": [], "evidenceGaps": ["request-triage", "assignment"] }
+    ]
+  }
+]

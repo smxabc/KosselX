@@ -1,0 +1,45 @@
+name: Discuss a product listing
+description: Ask about a proposed listing using details that can be posted publicly.
+title: '[Listing] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use it to describe the product and ask about review.
+        Keep draft manifests, reports, source, credentials and personal information
+        in your own checkout. A reviewer can agree on a private review channel
+        if submissions are open.
+  - type: input
+    id: product
+    attributes:
+      label: Public product name
+      description: Provide the product name or a fictional working name.
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Proposed catalog category
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What does the product help someone do?
+      description: State the intended users and one or two capabilities you can describe publicly.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like a reviewer to check?
+      description: Describe the question in public terms. Keep supporting files local.
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Declarations
+      options:
+        - label: I own this product, have permission to represent it, or am describing a fictional example.
+          required: true
+        - label: I reviewed the text for private information and have permission to make it public.
+          required: true

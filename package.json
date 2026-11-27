@@ -1,0 +1,41 @@
+{
+  "name": "kosselx-alpha",
+  "version": "0.1.0-alpha",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
+  "scripts": {
+    "dev": "corepack pnpm catalog && corepack pnpm --filter @kosselx/marketplace dev",
+    "catalog": "tsx scripts/catalog.ts",
+    "build": "corepack pnpm catalog && corepack pnpm --filter @kosselx/verify build && corepack pnpm --filter @kosselx/marketplace build && tsx scripts/static-api.ts && tsx scripts/notices.ts && node scripts/release-review.mjs",
+    "preview": "tsx scripts/serve.ts",
+    "typecheck": "tsc --noEmit && corepack pnpm --filter @kosselx/marketplace check",
+    "lint": "biome lint --diagnostic-level=warn --error-on-warnings packages scripts tests examples/agent-integrations apps/marketplace/src/scripts",
+    "test": "corepack pnpm --filter @kosselx/verify build && vitest run",
+    "e2e": "playwright test",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "mcp": "tsx packages/mcp-server/src/stdio.ts",
+    "check": "corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build && corepack pnpm e2e",
+    "badges": "tsx scripts/badges.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@kosselx/protocol": "workspace:*",
+    "@kosselx/verify": "workspace:*",
+    "@kosselx/sdk": "workspace:*",
+    "@kosselx/matching-engine": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "typescript": "6.0.3",
+    "tsx": "4.23.15",
+    "vitest": "5.1.2",
+    "zod": "4.6.7",
+    "esbuild": "0.28.2"
+  }
+}

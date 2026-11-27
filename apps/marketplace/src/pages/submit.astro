@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import JsonForm from '../components/JsonForm.astro';
+import { categories } from '../lib/catalog';
+import { site } from '../lib/site';
+import { starterProduct } from '@kosselx/protocol';
+import productSchema from '../../../../packages/protocol/schemas/kosselx.schema.json';
+
+const { id, semver, label, description } = productSchema.definitions;
+const versionPattern = semver.pattern.replaceAll('-]', '\\-]');
+const template = JSON.stringify({ ...starterProduct(), updatedAt: '' });
+---
+<Layout title="List your product">
+  <div class="wrap page narrow">
+    <PageTitle title="List your product" description="Prepare a product manifest for local review." />
+    <p class="notice">Your draft stays in this browser until you download it. Prepare the manifest, complete its evidence and run local verification before requesting review.</p>
+    <JsonForm id="submission-form" filename="kosselx.json" type="submission" button="Download product draft" notice="Draft downloaded. Complete the starter fields and run local verification before requesting review.">
+      <input type="hidden" name="template" value={template} />
+      <div class="split-fields">
+        <div class="field"><label for="product-name">Product name</label><input id="product-name" name="name" required maxlength={label.maxLength} /></div>
+        <div class="field"><label for="product-id">Product ID</label><input id="product-id" name="id" required maxlength={id.maxLength} pattern={id.pattern} placeholder="example-product" /><small>Start with a lowercase letter. Use lowercase letters, numbers and hyphens.</small></div>
+      </div>
+      <div class="split-fields">
+        <div class="field"><label for="version">Version</label><input id="version" name="version" required maxlength={semver.maxLength} pattern={versionPattern} value="0.1.0" /><small>Use a semantic version, such as 1.0.0.</small></div>
+        <div class="field"><label for="submit-category">Category</label><select id="submit-category" name="category" required><option value="">Select a category</option>{categories.map(({ id, name }) => <option value={id}>{name}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="description">Product description</label><textarea id="description" name="description" rows="4" required maxlength={description.maxLength}></textarea></div>
+      <div class="split-fields">
+        <div class="field"><label for="publisher-name">Publisher name</label><input id="publisher-name" name="publisher-name" required maxlength={label.maxLength} /></div>
+        <div class="field"><label for="publisher-id">Publisher ID</label><input id="publisher-id" name="publisher-id" required maxlength={id.maxLength} pattern={id.pattern} placeholder="example-publisher" /></div>
+      </div>
+      <div class="field"><label for="ownership">Ownership or permission to list</label><textarea id="ownership" name="ownership" rows="3" required maxlength={description.maxLength}></textarea></div>
+      <label class="choice"><input type="checkbox" name="fictional" /> This is a fictional example</label>
+    </JsonForm>
+    <section class="prose">
+      <h2>Prepare for review</h2>
+      <ol>
+        <li>Complete the capabilities, evidence, license, price, setup and limitations in the manifest.</li>
+        <li>Run the verifier in your own checkout. Keep the report alongside the manifest.</li>
+        <li>Share the manifest and report with your reviewer once you have a review channel.</li>
+      </ol>
+      <p><a href={site.urls.protocol}>Read the product protocol</a> · <a href={site.urls.verify}>Verify a product locally</a></p>
+      {site.repository && <p><a href={site.repository}>Open the project repository</a></p>}
+    </section>
+  </div>
+</Layout>
+<script src="../scripts/export-form.ts"></script>

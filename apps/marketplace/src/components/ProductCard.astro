@@ -1,0 +1,34 @@
+---
+import type { Product } from '@kosselx/protocol';
+import { capabilityName, categoryName } from '../lib/catalog';
+import { formatPrice } from '../lib/format';
+import { site } from '../lib/site';
+
+interface Props {
+  product: Product;
+  index?: number;
+  compare?: boolean;
+}
+
+const { product, index = 0, compare = false } = Astro.props;
+const { id, name, description, category, fictional, capabilities, pricing, publisher } = product;
+---
+<article class="product-card" data-product={id}>
+  <div class="card-heading">
+    <img class="catalog-thumb" src={`/catalog-${index % 3}.webp`} alt="" width="52" height="52" loading="lazy" />
+    <div>
+      <p class="category-name">{categoryName(category)}</p>
+      <h3><a href={site.urls.product(id)}>{name}</a></h3>
+    </div>
+    {fictional && <span class="example-label">Fictional example</span>}
+  </div>
+  <p class="product-description">{description}</p>
+  <ul class="chip-list" aria-label="Capabilities">
+    {capabilities.filter(({ status }) => status === 'supported').slice(0, 2).map(({ id }) => <li>{capabilityName(id)}</li>)}
+  </ul>
+  <div class="card-bottom">
+    <span>{publisher.name}</span>
+    <strong>{formatPrice(pricing)}</strong>
+  </div>
+  {compare && <label class="card-compare"><input type="checkbox" name="product" value={id} /> Add {name} to comparison</label>}
+</article>

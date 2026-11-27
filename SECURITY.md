@@ -1,0 +1,31 @@
+# Security policy
+
+The current review scope is the local KosselX alpha. It includes the marketplace
+build and preview, public catalog data, manifests and reports, Verify and local badges, the SDK,
+matching engine, and read-only MCP server.
+
+## Reporting a security issue
+
+Use a private channel agreed with the alpha reviewer. Include the affected
+revision and component, the security boundary involved, the observed result
+and impact, and a minimal synthetic example where helpful. Redact credentials,
+personal data and local paths. The alpha listing report creates a local file
+for catalog concerns. It has no security intake endpoint.
+
+Test against a local checkout and synthetic data. Report unintended execution,
+private-file access or overwrite, disclosure of draft data, unsafe rendering of
+untrusted data, catalog approval bypass, and misrepresented evidence.
+
+## Triage
+
+1. Record the affected revision, install or deployment context, and potential exposure.
+2. Limit access to the report and preserve a redacted copy of the relevant evidence.
+3. Verify the affected boundary with a safe local check and assign an owner.
+4. Fix and retest the normal and failure paths. Coordinate any release, takedown
+   or external notification with the operator.
+
+Treat issues that expose private data or allow execution with the verifier,
+build, or reader's authority as urgent. Prioritize evidence and listing
+integrity issues by the capabilities, people and decisions affected.
+
+[Threat model](docs/security/THREAT_MODEL.md) · [Catalog review and takedown](docs/security/TRUST.md)

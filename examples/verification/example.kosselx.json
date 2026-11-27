@@ -1,0 +1,57 @@
+{
+  "id": "tiny-notes-export",
+  "name": "Tiny Notes Export",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "A fictional example that serializes an array of note strings to JSON.",
+  "category": "developer-tools",
+  "tags": ["json", "example"],
+  "fictional": true,
+  "publisher": {
+    "id": "kosselx-example",
+    "name": "KosselX Example"
+  },
+  "capabilities": [
+    {
+      "id": "data-export",
+      "description": "Serialize an array of note strings in input order.",
+      "status": "supported",
+      "evidenceRefs": ["readme-documentation"]
+    }
+  ],
+  "pricing": { "model": "open-source" },
+  "licensing": { "id": "Apache-2.0" },
+  "deployment": { "modes": ["local"], "hosting": [], "requirements": ["Node.js 24"] },
+  "technologies": ["JavaScript", "Node.js"],
+  "support": { "channels": ["KosselX alpha review"] },
+  "evidence": [
+    {
+      "id": "readme-documentation",
+      "kind": "static",
+      "summary": "The fixture README describes the JSON export and local setup.",
+      "artifact": "README.md"
+    }
+  ],
+  "updatedAt": "2026-11-27T00:00:00.000Z",
+  "targetAudience": ["KosselX alpha reviewers"],
+  "installation": { "requirements": ["Node.js 24"] },
+  "maintenance": { "status": "prototype", "summary": "Maintained as an alpha walkthrough fixture." },
+  "dataProcessing": {
+    "personalData": "may-process",
+    "requirements": ["Use synthetic strings in the example."],
+    "summary": "Operates on input strings in memory without a network connection."
+  },
+  "limitations": ["The fixture only accepts strings and has no persistent storage."],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "KosselX Example",
+    "statement": "This fictional listing describes a fixture authored for the KosselX alpha.",
+    "status": "self-declared"
+  },
+  "extensions": [],
+  "interfaces": [
+    { "kind": "other", "description": "An exported JavaScript function." }
+  ],
+  "screenshots": [],
+  "demo": null
+}

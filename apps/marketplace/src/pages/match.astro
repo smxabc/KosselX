@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import MatchWorkspace from '../components/MatchWorkspace.astro';
+import { site } from '../lib/site';
+---
+<Layout title="Find a match">
+  <div class="wrap page">
+    <PageTitle title="Find a match" description="Define your requirements and inspect what each catalog product supports." />
+    <MatchWorkspace />
+    <p class="requirements-crosslink"><a href={site.urls.requests}>Prepare a buyer request to share your requirements.</a></p>
+  </div>
+</Layout>

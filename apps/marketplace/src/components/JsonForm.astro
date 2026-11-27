@@ -1,0 +1,12 @@
+---
+const { id, filename, type, button, notice } = Astro.props;
+---
+<form id={id} class="surface stack export-form" method="dialog" data-filename={filename} data-type={type} data-notice={notice}>
+  <p class="muted" data-local-notice>Enable JavaScript to prepare a local download.</p>
+  <fieldset class="stack" data-local-fields disabled>
+    <legend class="sr-only">Draft details</legend>
+    <slot />
+    <div class="actions"><button class="button primary" id={`download-${type}`} type="submit">{button}</button></div>
+  </fieldset>
+  <p class="form-status" role="status"></p>
+</form>

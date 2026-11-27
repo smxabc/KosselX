@@ -1,0 +1,95 @@
+{
+  "id": "sample-exporter",
+  "name": "Sample Exporter",
+  "version": "1.0",
+  "protocolVersion": "0.1.0",
+  "description": "A fictional manifest for an exporter that writes CSV from structured records.",
+  "category": "developer-tools",
+  "tags": [
+    "csv"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "sample-publisher",
+    "name": "Sample Publisher"
+  },
+  "capabilities": [
+    {
+      "id": "data-export",
+      "description": "Write selected records to CSV.",
+      "status": "planned",
+      "evidenceRefs": [
+        "export-scope"
+      ]
+    }
+  ],
+  "pricing": {
+    "model": "free"
+  },
+  "licensing": {
+    "id": "LicenseRef-Unspecified"
+  },
+  "deployment": {
+    "modes": [
+      "Local CLI"
+    ],
+    "hosting": [
+      "Operator workstation"
+    ],
+    "requirements": []
+  },
+  "technologies": [
+    "Node.js"
+  ],
+  "support": {
+    "channels": []
+  },
+  "evidence": [
+    {
+      "id": "export-scope",
+      "kind": "metadata",
+      "summary": "The manifest describes the planned CSV scope."
+    }
+  ],
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "targetAudience": [
+    "Integration developers"
+  ],
+  "installation": {
+    "requirements": [
+      "A Node.js runtime is assumed for this example."
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "Illustrative metadata only."
+  },
+  "dataProcessing": {
+    "personalData": "may-process",
+    "requirements": [
+      "Only export authorized records."
+    ],
+    "summary": "Exported files reflect the input."
+  },
+  "limitations": [
+    "CSV is the only described format."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "Sample Publisher",
+    "statement": "Fictional ownership declaration used for the format example.",
+    "status": "self-declared"
+  },
+  "extensions": [],
+  "interfaces": [
+    {
+      "kind": "cli",
+      "description": "Planned command-line export interface."
+    }
+  ],
+  "screenshots": [],
+  "demo": {
+    "url": "http://example.com/demo",
+    "authorized": false
+  }
+}

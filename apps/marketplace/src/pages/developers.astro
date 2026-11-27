@@ -1,0 +1,15 @@
+---
+import Article from '../layouts/Article.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+<Article title="Developers" description="List software, verify it locally or integrate the catalog into your tools." docs>
+  <div class="link-list">
+    <a href={site.urls.protocol}><Icon name="file" /><span><strong>Describe a product</strong><small>Read the manifest format and download its schema.</small></span><Icon name="arrow" size={18} /></a>
+    <a href={site.urls.verify}><Icon name="shield" /><span><strong>Verify a product locally</strong><small>Inspect project files and produce a verification report.</small></span><Icon name="arrow" size={18} /></a>
+    <a href={site.urls.agents}><Icon name="code" /><span><strong>Integrate a client or agent</strong><small>Read the static catalog and use the SDK or local MCP tools.</small></span><Icon name="arrow" size={18} /></a>
+  </div>
+  <h2>Catalog files</h2>
+  <p>Use the versioned JSON feed to build a directory, evaluate a shortlist or look up evidence references.</p>
+  <div class="actions"><a class="button primary" href={site.urls.catalog}>Open catalog JSON <Icon name="external" size={17} /></a><a class="button outline" href={site.urls.submit}>Prepare a listing</a></div>
+</Article>

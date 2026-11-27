@@ -1,0 +1,12 @@
+{
+  "badge": "self-tested",
+  "productId": "ledgerleaf",
+  "productVersion": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "manifestSha256": "b633c7173f8e5e443c095c4ca8b1ff98c798fe0bc6ef06a8bca837a315f0dcf8",
+  "catalogScope": "fictional-demo",
+  "capabilityId": "data-export",
+  "evidenceId": "ledgerleaf-csv",
+  "catalogArtifact": "evidence/ledgerleaf-csv.json",
+  "artifactSha256": "c11af2a6271655c035a769c595efbb86e14cd503471b32cedf5b936b88b9e5c7"
+}

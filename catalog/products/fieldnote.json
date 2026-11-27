@@ -1,0 +1,116 @@
+{
+  "id": "fieldnote",
+  "name": "Fieldnote",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "An offline-first field checklist concept for maintenance teams that work on sites with unreliable connectivity.",
+  "category": "field-operations",
+  "tags": [
+    "maintenance",
+    "offline",
+    "checklists"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "ridgeway-labs",
+    "name": "Ridgeway Labs"
+  },
+  "capabilities": [
+    {
+      "id": "offline-work",
+      "description": "Complete assigned checklists on the device before syncing.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "file-attachments",
+      "description": "Attach site photos to a checklist item.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "audit-log",
+      "description": "Record revisions and completion events centrally.",
+      "status": "planned",
+      "evidenceRefs": []
+    }
+  ],
+  "pricing": {
+    "model": "one-time",
+    "amount": 95,
+    "currency": "USD"
+  },
+  "licensing": {
+    "id": "LicenseRef-Commercial"
+  },
+  "deployment": {
+    "modes": [
+      "Mobile app",
+      "Self-hosted sync"
+    ],
+    "hosting": [
+      "Customer infrastructure"
+    ],
+    "requirements": [
+      "Provide a reachable sync endpoint when devices reconnect.",
+      "Provide storage for the selected attachment quota."
+    ]
+  },
+  "technologies": [
+    "Swift",
+    "SQLite"
+  ],
+  "support": {
+    "channels": [
+      "Knowledge base",
+      "Email"
+    ]
+  },
+  "evidence": [],
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "targetAudience": [
+    "Field technicians",
+    "Maintenance coordinators"
+  ],
+  "installation": {
+    "requirements": [
+      "Enroll devices and download assigned checklists before visiting offline sites."
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "Illustrative updates cover mobile operating system compatibility and sync fixes."
+  },
+  "dataProcessing": {
+    "personalData": "may-process",
+    "requirements": [
+      "Set attachment retention.",
+      "Provide device encryption and lost-device procedures."
+    ],
+    "summary": "Site photos and optional worker names may identify people."
+  },
+  "limitations": [
+    "The concept supports iOS devices.",
+    "The latest submission wins when two devices edit the same checklist."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "Ridgeway Labs",
+    "statement": "Illustrative declaration by a fictional publisher for this catalog entry.",
+    "status": "self-declared"
+  },
+  "extensions": [
+    {
+      "mechanism": "configuration",
+      "description": "Define templates with required fields and optional photo prompts."
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "mobile",
+      "description": "Checklist and photo capture interface."
+    }
+  ],
+  "screenshots": [],
+  "demo": null
+}

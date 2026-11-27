@@ -1,0 +1,18 @@
+---
+import Article from '../../layouts/Article.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../lib/site';
+---
+<Article title="Product protocol" description="A versioned JSON format for describing independent software." docs>
+  <h2>Product manifest</h2>
+  <p>Place <code>kosselx.json</code> in the project root. Use a stable product ID, a semantic version and the current protocol version <code>0.1.0</code>. Describe the product’s category, publisher, target audience, capabilities, pricing, license and deployment requirements.</p>
+  <p>Include setup, support, maintenance, data processing and limitations so buyers can assess fit. Mark invented products with <code>fictional: true</code>.</p>
+  <h2>Capabilities and evidence</h2>
+  <p>Use catalog capability IDs and mark each capability <code>supported</code>, <code>planned</code> or <code>unsupported</code>. Connect evidence by ID with <code>evidenceRefs</code>. Evidence records identify metadata, static inspection, developer functional evidence or independent functional evidence. A publisher declaration records authorship of the claim.</p>
+  <h2>Schema files</h2>
+  <div class="actions">
+    <a class="button outline" href={site.urls.productSchema} download>Download product schema <Icon name="download" size={17} /></a>
+    <a class="button outline" href={site.urls.reportSchema} download>Download verification schema <Icon name="download" size={17} /></a>
+  </div>
+  <p><a href={site.urls.verify}>Verify the manifest locally</a> · <a href={site.urls.submit}>Prepare a draft</a></p>
+</Article>

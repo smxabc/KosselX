@@ -1,0 +1,108 @@
+{
+  "protocolVersion": "0.1.0",
+  "toolVersion": "0.1.0",
+  "productId": "tiny-notes-export",
+  "productVersion": "0.1.0",
+  "commit": null,
+  "timestamp": "2026-11-27T21:23:51.746Z",
+  "environment": {
+    "platform": "darwin",
+    "node": "24.21.0"
+  },
+  "origin": "local-self-inspection",
+  "checks": [
+    {
+      "id": "functional-evidence",
+      "status": "NOT_TESTED",
+      "summary": "No functional test was executed.",
+      "evidenceRefs": [],
+      "kind": "static"
+    },
+    {
+      "id": "documentation",
+      "status": "PASS",
+      "summary": "The README mentions all capability identifiers declared by the manifest.",
+      "evidenceRefs": [
+        "file-readme",
+        "metadata-capabilities"
+      ],
+      "kind": "static"
+    },
+    {
+      "id": "installability",
+      "status": "PASS",
+      "summary": "Installation guidance was found. Installation was not attempted.",
+      "evidenceRefs": [
+        "file-readme",
+        "docs-installation"
+      ],
+      "kind": "static"
+    },
+    {
+      "id": "maintainability",
+      "status": "PASS",
+      "summary": "Source files and test files or configuration were found.",
+      "evidenceRefs": [
+        "structure-source",
+        "structure-tests"
+      ],
+      "kind": "static"
+    },
+    {
+      "id": "dependency-transparency",
+      "status": "NOT_TESTED",
+      "summary": "Recognized dependency declarations and lockfiles were unavailable.",
+      "evidenceRefs": [],
+      "kind": "static"
+    },
+    {
+      "id": "licensing-transparency",
+      "status": "PASS",
+      "summary": "A readable file with a recognized license filename was found.",
+      "evidenceRefs": [
+        "file-license"
+      ],
+      "kind": "static"
+    },
+    {
+      "id": "security-evidence",
+      "status": "PASS",
+      "summary": "No known credential pattern matched the inspected text.",
+      "evidenceRefs": [
+        "scan-known-credentials"
+      ],
+      "kind": "static"
+    },
+    {
+      "id": "deployment-requirements",
+      "status": "NOT_TESTED",
+      "summary": "Deployment configuration and guidance were unavailable.",
+      "evidenceRefs": [],
+      "kind": "static"
+    },
+    {
+      "id": "accessibility-evidence",
+      "status": "NOT_TESTED",
+      "summary": "Accessibility documentation and functional evidence were unavailable.",
+      "evidenceRefs": [],
+      "kind": "static"
+    },
+    {
+      "id": "support-maintenance",
+      "status": "PASS",
+      "summary": "Support or maintenance documentation was found.",
+      "evidenceRefs": [
+        "docs-support-maintenance"
+      ],
+      "kind": "static"
+    }
+  ],
+  "limitations": [
+    "Local self-inspection with static and metadata checks. No independent verification was performed.",
+    "Project code was not executed, dependencies were not installed, and network access was not used.",
+    "Filesystem inspection is bounded and limited to recognized UTF-8 text and file structures. It excludes symbolic links, hard links, generated directories and dependency trees.",
+    "Credential checks match selected patterns. A passing scan does not establish that credentials are absent or that the software is secure.",
+    "Static findings describe documentation or file presence. They do not establish behavior, installability, deployment readiness or accessibility compliance.",
+    "A commit identifier could not be obtained from local Git metadata."
+  ]
+}

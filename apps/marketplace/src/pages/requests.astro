@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import MatchWorkspace from '../components/MatchWorkspace.astro';
+---
+<Layout title="Buyer requests">
+  <div class="wrap page">
+    <PageTitle title="Buyer requests" description="Compare your requirements with the catalog or download a brief to share with builders." />
+    <p class="notice request-intro">Your draft stays in your browser. Share the downloaded file directly and omit confidential or personal information.</p>
+    <MatchWorkspace id="request-form" request />
+  </div>
+</Layout>

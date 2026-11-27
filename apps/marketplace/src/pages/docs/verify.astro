@@ -1,0 +1,18 @@
+---
+import Article from '../../layouts/Article.astro';
+import { site } from '../../lib/site';
+const commands = `pnpm --filter @kosselx/verify build
+node packages/verify/bin/kosselx.cjs init /path/to/project
+node packages/verify/bin/kosselx.cjs validate /path/to/project
+node packages/verify/bin/kosselx.cjs verify /path/to/project
+node packages/verify/bin/kosselx.cjs report /path/to/project`;
+---
+<Article title="Verify a product locally" description="Inspect project files and produce a structured report from your own checkout." docs>
+  <h2>Run KosselX Verify</h2>
+  <p>Run these commands from the KosselX checkout after installing its pinned dependencies. Skip <code>init</code> if the project already contains <code>kosselx.json</code>.</p>
+  <pre tabindex="0" aria-label="Verifier commands"><code>{commands}</code></pre>
+  <h2>Read the report</h2>
+  <p><code>verify</code> creates <code>kosselx-report.json</code>. It inspects local files and emits static findings. <code>PASS</code>, <code>FAIL</code>, <code>WARN</code>, <code>NOT_TESTED</code> and <code>NOT_APPLICABLE</code> describe the individual checks.</p>
+  <p>The report is unsigned local self-inspection. Review ownership, real-world behavior and security separately before relying on or listing a product. The verifier reads project files without running the project or installing its dependencies.</p>
+  <p><a href={site.urls.reportSchema} download>Download the verification report schema</a> · <a href={site.urls.protocol}>Read the product protocol</a></p>
+</Article>

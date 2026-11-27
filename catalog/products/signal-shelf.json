@@ -1,0 +1,120 @@
+{
+  "id": "signal-shelf",
+  "name": "Signal Shelf",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "A developer tool concept for collecting integration events in a self-hosted workspace and inspecting example payloads.",
+  "category": "developer-tools",
+  "tags": [
+    "integrations",
+    "webhooks",
+    "self-hosted"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "north-signal-works",
+    "name": "North Signal Works"
+  },
+  "capabilities": [
+    {
+      "id": "webhook-receiver",
+      "description": "Accept events on an assigned integration endpoint.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "data-export",
+      "description": "Download selected event records as newline-delimited JSON.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "event-replay",
+      "description": "Resend a stored event to a configured test destination.",
+      "status": "planned",
+      "evidenceRefs": []
+    }
+  ],
+  "pricing": {
+    "model": "source-acquisition",
+    "amount": 2400,
+    "currency": "EUR"
+  },
+  "licensing": {
+    "id": "LicenseRef-Source-Acquisition"
+  },
+  "deployment": {
+    "modes": [
+      "Self-hosted container"
+    ],
+    "hosting": [
+      "Customer infrastructure"
+    ],
+    "requirements": [
+      "Container runtime, HTTPS ingress and persistent storage.",
+      "Keep the event viewer on an authenticated network boundary."
+    ]
+  },
+  "technologies": [
+    "Go",
+    "PostgreSQL",
+    "OCI containers"
+  ],
+  "support": {
+    "channels": [
+      "Handoff documentation",
+      "Email by agreement"
+    ]
+  },
+  "evidence": [],
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "targetAudience": [
+    "Integration engineers",
+    "Platform teams"
+  ],
+  "installation": {
+    "requirements": [
+      "Configure HTTPS ingress, event storage, an access policy and a retention period."
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "The acquisition concept assumes a documented source handoff and separate terms for ongoing maintenance."
+  },
+  "dataProcessing": {
+    "personalData": "may-process",
+    "requirements": [
+      "Filter unnecessary headers and payload fields.",
+      "Use short retention and restricted access for stored events."
+    ],
+    "summary": "Payloads may contain identifiers if senders include them."
+  },
+  "limitations": [
+    "Acquisition price is illustrative.",
+    "No integration connector or replay target has been tested for this entry."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "North Signal Works",
+    "statement": "Illustrative declaration by a fictional publisher for this catalog entry.",
+    "status": "self-declared"
+  },
+  "extensions": [
+    {
+      "mechanism": "api",
+      "description": "Submit events through the documented ingestion interface."
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "api",
+      "description": "Endpoint for integrations to send events."
+    },
+    {
+      "kind": "web",
+      "description": "Filter event records and inspect payloads."
+    }
+  ],
+  "screenshots": [],
+  "demo": null
+}

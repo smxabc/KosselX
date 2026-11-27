@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import { products, categories, capabilities } from '../lib/catalog';
+import { site } from '../lib/site';
+---
+<Layout title="Explore software">
+  <div class="wrap page">
+    <PageTitle title="Explore software" description="Search the catalog by product, category or capability." />
+    <form id="explore-filters" class="filter-panel" role="search" action={site.urls.explore}>
+      <div class="field">
+        <label for="query">Search software</label>
+        <div class="search-input"><Icon name="search" size={18} /><input id="query" name="q" type="search" maxlength="200" placeholder="Product, capability or keyword" /></div>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category"><option value="">All categories</option>{categories.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="capability">Capability</label>
+        <select id="capability" name="capability"><option value="">All capabilities</option>{capabilities.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
+      </div>
+      <button type="reset" class="button outline">Reset filters</button>
+    </form>
+    <div class="section-heading results-bar">
+      <h2 id="result-count" aria-live="polite">{products.length} {products.length === 1 ? 'product' : 'products'}</h2>
+      <a class="button outline" id="compare-selection" href={site.urls.compare}><span>Compare products</span><Icon name="compare" size={17} /></a>
+    </div>
+    <div class="product-grid" aria-label="Product results">
+      {products.map((product, index) => <ProductCard {product} {index} compare />)}
+    </div>
+    <p class="notice" id="explore-empty" hidden>No products match these filters. Try a broader search or reset the filters.</p>
+    <noscript><p class="notice">JavaScript enables filters and selection. You can open any product above or explore the <a href={site.urls.catalog}>catalog JSON</a>.</p></noscript>
+  </div>
+</Layout>
+<script src="../scripts/explore.ts"></script>

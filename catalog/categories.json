@@ -1,0 +1,112 @@
+[
+  {
+    "id": "workshop-operations",
+    "name": "Workshop operations",
+    "description": "Products for workshop bookings, service jobs and capacity planning."
+  },
+  {
+    "id": "field-operations",
+    "name": "Field operations",
+    "description": "Products for work performed on customer or industrial sites."
+  },
+  {
+    "id": "finance-operations",
+    "name": "Finance operations",
+    "description": "Products for preparing invoices, receipts and other operational records."
+  },
+  {
+    "id": "developer-tools",
+    "name": "Developer tools",
+    "description": "Products for building, testing or operating software integrations."
+  },
+  {
+    "id": "customer-support",
+    "name": "Customer support",
+    "description": "Products for tracking requests and handing work between support teams."
+  },
+  {
+    "id": "saas",
+    "name": "SaaS",
+    "description": "Software delivered as a hosted service."
+  },
+  {
+    "id": "ai-agents",
+    "name": "AI Agents",
+    "description": "AI-powered systems that pursue goals through actions and tools."
+  },
+  {
+    "id": "ai-applications",
+    "name": "AI Applications",
+    "description": "Applications that use AI for a defined user-facing workflow."
+  },
+  {
+    "id": "business-automation",
+    "name": "Business Automation",
+    "description": "Products that automate routine processes across business teams."
+  },
+  {
+    "id": "crm",
+    "name": "CRM",
+    "description": "Products for managing customer relationships, contacts and sales opportunities."
+  },
+  {
+    "id": "erp",
+    "name": "ERP",
+    "description": "Products that integrate core enterprise resources and operational workflows."
+  },
+  {
+    "id": "productivity",
+    "name": "Productivity",
+    "description": "Products for organizing, planning or completing knowledge work."
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "description": "Products for financial planning, accounting or treasury workflows."
+  },
+  {
+    "id": "analytics",
+    "name": "Analytics",
+    "description": "Products that measure, analyze or report on operational data."
+  },
+  {
+    "id": "e-commerce",
+    "name": "E-Commerce",
+    "description": "Products for running storefronts or online sales workflows."
+  },
+  {
+    "id": "booking-systems",
+    "name": "Booking Systems",
+    "description": "Products for appointments, reservations and scheduling."
+  },
+  {
+    "id": "websites",
+    "name": "Websites",
+    "description": "Website products and reusable site implementations."
+  },
+  {
+    "id": "mobile-applications",
+    "name": "Mobile Applications",
+    "description": "Products operated primarily through a mobile app."
+  },
+  {
+    "id": "open-source-software",
+    "name": "Open-Source Software",
+    "description": "Products distributed under a declared open-source license."
+  },
+  {
+    "id": "business-management",
+    "name": "Business Management",
+    "description": "Products for coordinating company operations and responsibilities."
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "description": "Products for teaching, learning and educational administration."
+  },
+  {
+    "id": "marketing-tools",
+    "name": "Marketing Tools",
+    "description": "Products for content, campaigns and marketing operations."
+  }
+]

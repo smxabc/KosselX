@@ -1,0 +1,115 @@
+{
+  "id": "handoff-desk",
+  "name": "Handoff Desk",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "A support workflow concept for grouping incoming requests and tracking ownership through internal handoffs.",
+  "category": "customer-support",
+  "tags": [
+    "helpdesk",
+    "assignments",
+    "workflow"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "dovetail-deskworks",
+    "name": "Dovetail Deskworks"
+  },
+  "capabilities": [
+    {
+      "id": "request-triage",
+      "description": "Route requests by topic and urgency using workspace rules.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "assignment",
+      "description": "Attach an owner and handoff note to each assigned request.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "audit-log",
+      "description": "Record assignment and status changes for the request history.",
+      "status": "supported",
+      "evidenceRefs": []
+    }
+  ],
+  "pricing": {
+    "model": "annual",
+    "amount": 480,
+    "currency": "USD"
+  },
+  "licensing": {
+    "id": "LicenseRef-Proprietary"
+  },
+  "deployment": {
+    "modes": [
+      "Managed web app"
+    ],
+    "hosting": [
+      "Managed cloud concept"
+    ],
+    "requirements": [
+      "Browser with JavaScript enabled.",
+      "A configured support inbox is required for inbound email."
+    ]
+  },
+  "technologies": [
+    "TypeScript",
+    "PostgreSQL"
+  ],
+  "support": {
+    "channels": [
+      "Email",
+      "Knowledge base"
+    ]
+  },
+  "evidence": [],
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "targetAudience": [
+    "Small customer support teams",
+    "Shared service desks"
+  ],
+  "installation": {
+    "requirements": [
+      "Connect a test inbox and define queues, owners and routing categories."
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "The managed-service concept includes illustrative maintenance for inbox delivery and routing."
+  },
+  "dataProcessing": {
+    "personalData": "processes",
+    "requirements": [
+      "Define request retention.",
+      "Restrict access to request content and attachments by workspace."
+    ],
+    "summary": "Support requests can contain sender details and information from message bodies."
+  },
+  "limitations": [
+    "Intake covers email and manual web entry.",
+    "Translations require a separate workflow."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "Dovetail Deskworks",
+    "statement": "Illustrative declaration by a fictional publisher for this catalog entry.",
+    "status": "self-declared"
+  },
+  "extensions": [
+    {
+      "mechanism": "configuration",
+      "description": "Set routing rules and team assignment defaults."
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "web",
+      "description": "Request queues and handoff history."
+    }
+  ],
+  "screenshots": [],
+  "demo": null
+}

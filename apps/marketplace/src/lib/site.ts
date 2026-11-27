@@ -1,0 +1,38 @@
+export const site = {
+  name: 'KosselX',
+  headline: 'Great software deserves to be discovered.',
+  description: 'Discover, compare and sell independently built software in the AI-powered economy.',
+  repository: import.meta.env.PUBLIC_REPOSITORY_URL,
+  urls: {
+    home: '/',
+    explore: '/explore/',
+    categories: '/categories/',
+    compare: '/compare/',
+    match: '/match/',
+    submit: '/submit/',
+    requests: '/requests/',
+    developers: '/developers/',
+    protocol: '/docs/protocol/',
+    verify: '/docs/verify/',
+    agents: '/docs/agents/',
+    about: '/about/',
+    roadmap: '/roadmap/',
+    legal: '/legal/',
+    report: '/report/',
+    catalog: '/api/v1/products.json',
+    ledgerleafCsvEvidence: '/evidence/ledgerleaf-csv.json',
+    product: (id: string) => `/products/${encodeURIComponent(id)}/`,
+    manifestDownload: (id: string) => `/manifests/${encodeURIComponent(id)}/kosselx.json`,
+    productRecord: (id: string) => `/api/v1/products/${encodeURIComponent(id)}.json`,
+    productSchema: '/schemas/kosselx.schema.json',
+    reportSchema: '/schemas/kosselx-report.schema.json',
+  },
+};
+
+export const primaryNavigation = [
+  { url: site.urls.explore, label: 'Explore' },
+  { url: site.urls.categories, label: 'Categories' },
+  { url: site.urls.compare, label: 'Compare' },
+  { url: site.urls.match, label: 'Match' },
+  { url: site.urls.developers, label: 'Developers' },
+];

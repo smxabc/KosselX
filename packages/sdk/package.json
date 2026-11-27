@@ -1,0 +1,15 @@
+{
+  "name": "@kosselx/sdk",
+  "private": true,
+  "version": "0.1.0-alpha",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./search": "./src/search.ts"
+  },
+  "dependencies": {
+    "@kosselx/protocol": "workspace:*",
+    "@kosselx/matching-engine": "workspace:*"
+  }
+}

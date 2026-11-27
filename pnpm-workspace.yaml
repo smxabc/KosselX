@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+
+overrides:
+  'ajv@>=7 <8.20.0': 8.20.0

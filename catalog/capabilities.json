@@ -1,0 +1,72 @@
+[
+  {
+    "id": "appointment-booking",
+    "name": "Appointment booking",
+    "description": "Reserve a slot for a customer or internal participant."
+  },
+  {
+    "id": "capacity-planning",
+    "name": "Capacity planning",
+    "description": "See or manage availability of staff, equipment or locations."
+  },
+  {
+    "id": "role-based-access",
+    "name": "Role-based access",
+    "description": "Assign access according to defined application roles."
+  },
+  {
+    "id": "data-export",
+    "name": "Data export",
+    "description": "Export records in a documented and reusable format."
+  },
+  {
+    "id": "offline-work",
+    "name": "Offline work",
+    "description": "Continue a specified workflow without an internet connection."
+  },
+  {
+    "id": "file-attachments",
+    "name": "File attachments",
+    "description": "Attach files to records within a declared workflow."
+  },
+  {
+    "id": "invoice-generation",
+    "name": "Invoice generation",
+    "description": "Create an invoice from supplied billing details and line items."
+  },
+  {
+    "id": "webhook-receiver",
+    "name": "Webhook receiver",
+    "description": "Receive events sent to an HTTP webhook endpoint."
+  },
+  {
+    "id": "event-replay",
+    "name": "Event replay",
+    "description": "Repeat a recorded event under controlled conditions."
+  },
+  {
+    "id": "request-triage",
+    "name": "Request triage",
+    "description": "Classify or route incoming requests for follow-up."
+  },
+  {
+    "id": "assignment",
+    "name": "Assignment",
+    "description": "Assign a record or task to a team or individual."
+  },
+  {
+    "id": "audit-log",
+    "name": "Audit log",
+    "description": "Record selected actions and their timing for review."
+  },
+  {
+    "id": "employee-scheduling",
+    "name": "Employee scheduling",
+    "description": "Assign employees to time slots or shifts."
+  },
+  {
+    "id": "customer-management",
+    "name": "Customer management",
+    "description": "Maintain and retrieve customer profiles and interaction history."
+  }
+]

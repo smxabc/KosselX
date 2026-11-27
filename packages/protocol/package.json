@@ -1,0 +1,15 @@
+{
+  "name": "@kosselx/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas/kosselx.schema.json": "./schemas/kosselx.schema.json",
+    "./schemas/kosselx-report.schema.json": "./schemas/kosselx-report.schema.json"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

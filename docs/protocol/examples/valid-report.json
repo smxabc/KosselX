@@ -1,0 +1,32 @@
+{
+  "protocolVersion": "0.1.0",
+  "toolVersion": "0.1.0",
+  "productId": "sample-exporter",
+  "productVersion": "1.0.0",
+  "commit": null,
+  "timestamp": "2026-11-27T00:00:00Z",
+  "environment": {
+    "platform": "darwin",
+    "node": "v24.21.0"
+  },
+  "origin": "local-self-inspection",
+  "checks": [
+    {
+      "id": "manifest-schema",
+      "status": "PASS",
+      "summary": "The accompanying sample manifest conforms to the 0.1.0 product schema and semantic rules.",
+      "evidenceRefs": [],
+      "kind": "metadata"
+    },
+    {
+      "id": "export-functional",
+      "status": "NOT_TESTED",
+      "summary": "This format example supplies no functional export test.",
+      "evidenceRefs": [],
+      "kind": "developer-functional"
+    }
+  ],
+  "limitations": [
+    "Illustrative report. It records no product test execution."
+  ]
+}

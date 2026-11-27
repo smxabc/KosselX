@@ -1,0 +1,125 @@
+{
+  "id": "ledgerleaf",
+  "name": "Ledgerleaf",
+  "version": "0.1.0",
+  "protocolVersion": "0.1.0",
+  "description": "A desktop invoicing concept for small teams that keep their billing files on devices they control.",
+  "category": "finance-operations",
+  "tags": [
+    "invoices",
+    "desktop",
+    "local-first"
+  ],
+  "fictional": true,
+  "publisher": {
+    "id": "paperleaf-works",
+    "name": "Paperleaf Works"
+  },
+  "capabilities": [
+    {
+      "id": "invoice-generation",
+      "description": "Turn billing details and line items into a PDF invoice.",
+      "status": "supported",
+      "evidenceRefs": []
+    },
+    {
+      "id": "data-export",
+      "description": "Export invoice numbers, dates, totals and currencies as CSV.",
+      "status": "supported",
+      "evidenceRefs": [
+        "ledgerleaf-csv"
+      ]
+    },
+    {
+      "id": "role-based-access",
+      "description": "Allocate separate billing and approval roles.",
+      "status": "unsupported",
+      "evidenceRefs": []
+    }
+  ],
+  "pricing": {
+    "model": "open-source"
+  },
+  "licensing": {
+    "id": "MIT"
+  },
+  "deployment": {
+    "modes": [
+      "Local desktop"
+    ],
+    "hosting": [
+      "End-user device"
+    ],
+    "requirements": [
+      "Use local storage or a customer-managed backup directory."
+    ]
+  },
+  "technologies": [
+    "Rust",
+    "SQLite"
+  ],
+  "support": {
+    "channels": [
+      "Community discussion"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ledgerleaf-csv",
+      "kind": "developer-functional",
+      "summary": "The author ran the isolated CSV export fixture for a quoted invoice number and an empty invoice list. Scope covers only this sample module.",
+      "artifact": "evidence/ledgerleaf-csv.json"
+    }
+  ],
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "targetAudience": [
+    "Freelancers",
+    "Sole traders",
+    "Small finance teams"
+  ],
+  "installation": {
+    "requirements": [
+      "Create a local invoice workspace and choose an invoice numbering scheme."
+    ]
+  },
+  "maintenance": {
+    "status": "prototype",
+    "summary": "The concept models community maintenance without a response schedule."
+  },
+  "dataProcessing": {
+    "personalData": "processes",
+    "requirements": [
+      "Limit local file access.",
+      "Configure backups and applicable record retention."
+    ],
+    "summary": "Billing contacts and payment references reside in the selected local workspace."
+  },
+  "limitations": [
+    "Each workspace has a single operator.",
+    "Bookkeeping rules and tax calculations require a separate workflow."
+  ],
+  "repository": null,
+  "ownership": {
+    "declaredBy": "Paperleaf Works",
+    "statement": "Illustrative declaration by a fictional publisher for this catalog entry.",
+    "status": "self-declared"
+  },
+  "extensions": [
+    {
+      "mechanism": "source",
+      "description": "The illustrative MIT model allows source changes under the stated license."
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "desktop",
+      "description": "Draft, preview and export invoices."
+    },
+    {
+      "kind": "file",
+      "description": "PDF and CSV outputs."
+    }
+  ],
+  "screenshots": [],
+  "demo": null
+}

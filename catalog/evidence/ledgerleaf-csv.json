@@ -1,0 +1,21 @@
+{
+  "productId": "ledgerleaf",
+  "productVersion": "0.1.0",
+  "capability": "data-export",
+  "kind": "developer-functional",
+  "origin": "KosselX fictional catalog fixture author",
+  "status": "PASS",
+  "timestamp": "2026-11-27T21:20:19.249Z",
+  "runtime": "v24.21.0",
+  "sourceSha256": "ab1bd21024067e46fda8777f4800db40b05b2a9b9958195a45a1bb915902e66e",
+  "checkSha256": "7b094ac58b6313e6dec7c6052bcb9e2c9ce0cd4a64053bd81f137c895b956b95",
+  "command": "node --experimental-strip-types examples/demo-products/ledgerleaf/check.ts",
+  "checks": [
+    "Four-column CSV export preserves literal quotes and commas in a synthetic invoice number.",
+    "An empty list produces the header."
+  ],
+  "limitations": [
+    "Only the isolated authored CSV export fixture was executed.",
+    "The desktop application, PDF invoicing, spreadsheet formula handling and production deployment were not tested."
+  ]
+}

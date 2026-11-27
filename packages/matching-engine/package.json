@@ -1,0 +1,12 @@
+{
+  "name": "@kosselx/matching-engine",
+  "private": true,
+  "version": "0.1.0-alpha",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@kosselx/protocol": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

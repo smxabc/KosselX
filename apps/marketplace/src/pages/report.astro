@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import JsonForm from '../components/JsonForm.astro';
+import { products } from '../lib/catalog';
+import { site } from '../lib/site';
+---
+<Layout title="Report a listing">
+  <div class="wrap page narrow">
+    <PageTitle title="Report a listing" description="Document inaccurate claims, ownership concerns or unsafe links for review." />
+    <p class="notice">This page prepares a local report. Share it with your reviewer through an agreed channel and omit private credentials or personal data.</p>
+    <JsonForm id="report-form" filename="kosselx-listing-report.json" type="report" button="Download listing report" notice="Listing report downloaded. Share it with your reviewer through an agreed channel.">
+      <div class="field"><label for="product">Listing</label><select id="product" name="product" required><option value="">Select a product</option>{products.map(({ id, name }) => <option value={id}>{name}</option>)}</select></div>
+      <div class="field"><label for="reason">Concern</label><select id="reason" name="reason" required><option value="">Select a reason</option><option value="inaccurate-claim">Inaccurate claim</option><option value="ownership-or-license">Ownership or license</option><option value="unsafe-link">Unsafe link</option><option value="privacy">Privacy</option><option value="other">Other</option></select></div>
+      <div class="field"><label for="description">Details and evidence</label><textarea id="description" name="description" rows="5" required maxlength="3000"></textarea></div>
+    </JsonForm>
+    <p><a href={site.urls.legal}>Read the marketplace terms and notice</a></p>
+  </div>
+</Layout>
+<script src="../scripts/export-form.ts"></script>

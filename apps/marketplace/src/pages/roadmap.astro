@@ -1,0 +1,12 @@
+---
+import Article from '../layouts/Article.astro';
+import { site } from '../lib/site';
+---
+<Article title="Roadmap" description="Current alpha features and candidate milestones for a reviewed marketplace.">
+  <div class="timeline">
+    <section><h2>Local alpha</h2><p>Static catalog, product comparisons, requirements matching, JSON exports, local verification and read-only tools for agents.</p></section>
+    <section><h2>Reviewed pilot</h2><p>Establish a review channel, confirm the brand and publication setup, then invite a small group of independent builders to propose listings.</p></section>
+    <section><h2>Marketplace services</h2><p>Evaluate managed submissions, buyer requests and transaction options after the pilot.</p></section>
+  </div>
+  <p><a href={site.urls.submit}>Prepare a product draft</a> · <a href={site.urls.about}>About the project</a></p>
+</Article>

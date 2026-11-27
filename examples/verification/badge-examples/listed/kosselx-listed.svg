@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" role="img" aria-labelledby="title detail">
+  <title id="title">KosselX Listed</title>
+  <desc id="detail">The manifest matches a reviewed entry in the local KosselX catalog.</desc>
+  <rect width="128" height="24" rx="4" fill="#294943"/>
+  <path d="M4 0h65v24H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#23282e"/>
+  <g fill="#fff" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <text x="34.5" y="16" font-weight="600">KosselX</text>
+    <text x="98.5" y="16">Listed</text>
+  </g>
+</svg>

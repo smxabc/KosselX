@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="353" height="24" role="img" aria-labelledby="title detail">
+  <title id="title">KosselX Self-Tested · data-export fixture</title>
+  <desc id="detail">A reviewed developer test was run for the named capability. See the evidence reference for scope.</desc>
+  <rect width="353" height="24" rx="4" fill="#294943"/>
+  <path d="M4 0h65v24H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#23282e"/>
+  <g fill="#fff" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <text x="34.5" y="16" font-weight="600">KosselX</text>
+    <text x="211" y="16">Self-Tested · data-export fixture</text>
+  </g>
+</svg>

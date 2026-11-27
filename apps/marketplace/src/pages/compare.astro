@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Icon from '../components/Icon.astro';
+import { products } from '../lib/catalog';
+---
+<Layout title="Compare products">
+  <div class="wrap page">
+    <PageTitle title="Compare products" description="Compare capabilities, licensing, deployment and evidence across products." />
+    <form id="compare-form" class="surface">
+      <fieldset>
+        <legend>Products to compare</legend>
+        <div class="choice-grid">
+          {products.map(({ id, name, fictional }) => <label class="choice"><input type="checkbox" name="product" value={id} /><span>{name}{fictional && <small>Fictional example</small>}</span></label>)}
+        </div>
+      </fieldset>
+    </form>
+    <section aria-labelledby="comparison-heading" class="comparison">
+      <div class="section-heading results-bar">
+        <h2 id="comparison-heading">Comparison</h2>
+        <button class="button outline" type="button" id="download-comparison" disabled>Download comparison JSON <Icon name="download" size={17} /></button>
+      </div>
+      <p id="comparison-status" class="notice" aria-live="polite">Select two to eight products to compare them.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table" hidden>
+        <table id="comparison-table"><caption class="sr-only">Selected product details</caption><thead></thead><tbody></tbody></table>
+      </div>
+      <noscript><p class="notice">JavaScript is required for side-by-side comparison.</p></noscript>
+    </section>
+  </div>
+</Layout>
+<script src="../scripts/compare.ts"></script>

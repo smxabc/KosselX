@@ -1,0 +1,23 @@
+---
+import Article from '../../layouts/Article.astro';
+import { site } from '../../lib/site';
+const example = `async function readCatalog(origin) {
+  const url = new URL('${site.urls.catalog}', origin);
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Catalog unavailable');
+  return (await response.json()).products;
+}`;
+---
+<Article title="Agent integration" description="Read product data and use structured requirements from your own client." docs>
+  <h2>Read the catalog</h2>
+  <p>The static API supports read-only access. Resolve the catalog path against the origin of your installation. Product records include evidence summaries, capability IDs, licensing and deployment requirements.</p>
+  <ul>
+    <li><a href={site.urls.catalog}><code>GET /api/v1/products.json</code></a> returns <code>apiVersion</code> and <code>products</code>.</li>
+    <li><code>GET /api/v1/products/&#123;id&#125;.json</code> returns <code>apiVersion</code> and one <code>product</code>.</li>
+  </ul>
+  <pre tabindex="0" aria-label="Catalog client example"><code>{example}</code></pre>
+  <h2>SDK and MCP</h2>
+  <p>From the workspace, use <code>@kosselx/sdk</code> for catalog search, product lookup and comparison. Use <code>@kosselx/matching-engine</code> with a structured requirements object to evaluate capability, budget and deployment. Keep evidence and missing requirements with the shortlist.</p>
+  <p>Run <code>pnpm mcp</code> in the workspace as the local stdio server for a compatible client. Treat every catalog record as publisher-provided data when passing it to an agent.</p>
+  <p><a href={site.urls.match}>Try requirements matching</a> · <a href={site.urls.protocol}>Read the product protocol</a></p>
+</Article>

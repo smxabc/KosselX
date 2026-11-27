@@ -1,0 +1,65 @@
+---
+import Icon from '../components/Icon.astro';
+import { primaryNavigation, site } from '../lib/site';
+import '../styles/main.css';
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const current = (url: string) => Astro.url.pathname === url ? 'page' : undefined;
+const footerGroups = [
+  { heading: 'Marketplace', links: [['Explore Software', site.urls.explore], ['Categories', site.urls.categories], ['Compare', site.urls.compare], ['Match', site.urls.match], ['Buyer requests', site.urls.requests], ['List your product', site.urls.submit]] },
+  { heading: 'Developers', links: [['Developer overview', site.urls.developers], ['Product protocol', site.urls.protocol], ['Verify a product', site.urls.verify], ['Agent integration', site.urls.agents], ['Catalog JSON', site.urls.catalog]] },
+  { heading: 'Project', links: [['About', site.urls.about], ['Roadmap', site.urls.roadmap], ['Legal', site.urls.legal], ['Report a listing', site.urls.report]] },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b101b" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="wordmark" href={site.urls.home} aria-label={`${site.name} home`}>
+          <img src="/logo.svg" width="32" height="32" alt="" />
+          <span>{site.name}</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          {primaryNavigation.map(({ url, label }) => <a href={url} aria-current={current(url)}>{label}</a>)}
+        </nav>
+        <a class="button outline header-cta" href={site.urls.submit} aria-current={current(site.urls.submit)}>List your product</a>
+        <details class="mobile-nav">
+          <summary aria-label="Open menu"><Icon name="menu" size={23} /></summary>
+          <nav aria-label="Mobile primary">
+            {primaryNavigation.map(({ url, label }) => <a href={url} aria-current={current(url)}>{label}</a>)}
+            <a href={site.urls.submit} aria-current={current(site.urls.submit)}>List your product</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <a class="wordmark footer-brand" href={site.urls.home} aria-label={`${site.name} home`}>
+          <img src="/logo.svg" width="32" height="32" alt="" /><span>{site.name}</span>
+        </a>
+        {footerGroups.map(({ heading, links }) => (
+          <nav aria-label={heading}>
+            <h2>{heading}</h2>
+            {links.map(([label, url]) => <a href={url}>{label}</a>)}
+          </nav>
+        ))}
+      </div>
+    </footer>
+  </body>
+</html>
