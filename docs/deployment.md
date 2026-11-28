@@ -10,7 +10,7 @@ After the founder confirms the destination repository and enables CI, identify t
 
 ## Prepare a release candidate
 
-1. From a clean checkout of the intended revision, confirm Node 24.21.0 and use the pinned lockfile. Record the exact commit, scope of the release, catalog review state and fallback revision.
+1. Export the intended revision to a clean local directory outside file synchronization. Confirm Node 24.21.0 and use the pinned lockfile. Record the exact commit, scope of the release, catalog review state and fallback revision.
 2. Run the checks and benchmark. Run the local preview and exercise filtering, the Bayline booking and export gap, mobile and desktop layout, draft downloads, the API, and local agent discovery. [Contributor checks](../CONTRIBUTING.md), [Agent checks](agents/README.md)
 3. Review `apps/marketplace/dist/` before sharing it. Include the static site only, with `_headers`, pages, assets, schemas and JSON endpoints. Keep local reports and evidence private unless approved for publication.
 4. Draft the changelog and release notes with the tested scope and open limitations. The founder confirms the exact repository, commit, visibility, release tag and destination before publishing. Inspect existing repository contents and tags before making remote changes. [Release draft](launch/github-release.md)
@@ -47,7 +47,7 @@ PUBLIC_REPOSITORY_URL='https://github.com/smxabc/KosselX' \
 corepack pnpm check
 ```
 
-Confirm the generated sitemap uses the approved origin, the repository link points to the approved repository and `robots.txt` declares the intended sitemap. Archive the checked `dist` outside the repository and retain its digest with the release record. In the approved Direct Upload project, choose **Production** for a new deployment and upload that artifact. Capture the deployment ID, live URL, commit and previous production deployment ID.
+Confirm the generated sitemap uses the approved origin, the repository link points to the approved repository and `robots.txt` declares the intended sitemap. Create the archive and upload from the same isolated `dist` directory. Compare the reviewed file count with the upload and retain its digest with the release record. Verify checksums again from fresh downloads after publishing. In the approved Direct Upload project, choose **Production** for a new deployment and upload that artifact. Capture the deployment ID, live URL, commit and previous production deployment ID.
 
 On the live URL, check TLS, the home and product pages, mobile and desktop interactions, match results, manifest download and JSON API. Confirm the deployed revision and expected cache behavior with a fresh session. Inspect the Content-Type, Content-Security-Policy, X-Content-Type-Options and CORS headers on their intended routes. Recheck sitemap, robots and repository links.
 
