@@ -1,6 +1,10 @@
 # KosselX alpha handover
 
-## Current public release · v0.1.0-alpha.2
+## Current public release · v0.1.0-alpha.3
+
+**PUBLISHED · DEPLOYED.** Developers can submit real software for free human review. The public catalog and API publish approved listings and are empty at launch. The seller handles orders and payments through their approved site. Buyers can create and download requirements privately. Build with `PUBLIC_CATALOG_MODE=live` and the canonical GitHub and Pages URLs for production. Use `corepack pnpm demo` to reproduce the sample workflow. [Submit software](https://kosselx.pages.dev/submit/) · [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha.3) · [Verification record](PROGRESS.md)
+
+## Previous public release · v0.1.0-alpha.2
 
 **PUBLISHED · DEPLOYED.** The [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha.2) adds a sixth fictional listing for the runnable MinuteSheet converter. Run `corepack pnpm demo` after installing workspace dependencies to follow a developer through local submission, an isolated catalog decision, private buyer matching and an external MCP comparison. `corepack pnpm demo --keep` preserves the offline preview and report. [Walkthrough and actual screenshots](docs/demo/README.md)
 
@@ -8,7 +12,7 @@ The redesigned local interface also has a keyboard-operated visual index, indivi
 
 At the strategic implementation milestone, a clean, frozen offline install from the existing cache passed lint, type checks, 68 unit/integration tests, the production build and 52 desktop/mobile browser cases. The demo ran three additional first-party functional tests. The 235-file build supports five languages. The SDK verified the exact bytes of MinuteSheet's static report and manifest. Commercial rights, seller-contact review, evidence-aware matching and optional evaluation providers are documented in the [architecture](ARCHITECTURE.md) and [protocol guide](docs/protocol/INDEPENDENT_CATALOG.md). [Current verification record](PROGRESS.md)
 
-The release uses static files and standard browser APIs. Local CLI and MCP examples run on the existing CPU. Additional infrastructure cost was EUR 0. The next pilot needs real participants, consent and an authorized listing. External demand, a timed human submission and an attributable sale remain open. Hosted CI passed for the exact release tag. Cloudflare Pages serves the [browser demo](https://kosselx.pages.dev/demo/) and the six-product catalog. [Pilot evidence](docs/strategy/pilot-validation.md) · [Release gates](RELEASE_CHECKLIST.md)
+The release uses static files and standard browser APIs. Local CLI and MCP examples run on the existing CPU. Additional infrastructure cost was EUR 0. The next pilot needs real participants, consent and an authorized listing. External demand, a timed human submission and an attributable sale remain open. Hosted CI passed for the exact release tag. The historical deployment contains the walkthrough and six fictional products. [Archived walkthrough](https://068352a4.kosselx.pages.dev/demo/) · [Pilot evidence](docs/strategy/pilot-validation.md) · [Release gates](RELEASE_CHECKLIST.md)
 
 ## Public baseline · v0.1.0-alpha.1
 

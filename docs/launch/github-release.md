@@ -4,7 +4,7 @@ KosselX is an open software exchange for developers who want their products disc
 
 ## Try the workflow
 
-Start with the [interactive walkthrough](https://kosselx.pages.dev/demo/). Describe a buyer who needs to export time totals and work offline. MinuteSheet matches the declared requirements. Its author-run test covers CSV export, and the result reports the missing functional evidence for offline work. Add invoice generation to see an unmet requirement. Compare MinuteSheet and Fieldnote or save a buyer brief for private use.
+Start with the [archived alpha.2 walkthrough](https://068352a4.kosselx.pages.dev/demo/). Describe a buyer who needs to export time totals and work offline. MinuteSheet matches the declared requirements. Its author-run test covers CSV export, and the result reports the missing functional evidence for offline work. Add invoice generation to see an unmet requirement. Compare MinuteSheet and Fieldnote or save a buyer brief for private use.
 
 The six sample listings and their prices are fictional. The MinuteSheet converter and its three author-run functional tests are reproducible from the checkout.
 

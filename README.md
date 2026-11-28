@@ -26,7 +26,7 @@ Follow a small local project from its first CSV export to a buyer decision. Minu
 corepack pnpm demo
 ```
 
-Add `--keep` to review the generated manifest, local report, HTML preview and badge. [Walkthrough and screenshots](docs/demo/README.md) · [Source utility](examples/demo-products/minutesheet/) · [Agent sample](examples/agent-integrations/buyer.ts) · [Public demo guide for reviewers](docs/launch/reviewer-demo.md)
+Add `--keep` to review the generated manifest, local report, HTML preview and badge. [Walkthrough and screenshots](docs/demo/README.md) · [Source utility](examples/demo-products/minutesheet/) · [Agent sample](examples/agent-integrations/buyer.ts) · [Guide for reviewers](docs/launch/reviewer-demo.md)
 
 ## The problem and our mission
 
@@ -87,7 +87,7 @@ Inspect `my-demo/kosselx-report.json`. Checks record PASS, WARN, FAIL, NOT_TESTE
 
 ## Marketplace screenshots
 
-Alpha.2 redesign captured from the static preview. [Light](docs/demo/screenshots/exchange-light.png) · [Dark](docs/demo/screenshots/exchange-dark.png) · [Mobile](docs/demo/screenshots/exchange-mobile.png) · [Browse products](docs/demo/screenshots/exchange-catalog.png)
+The alpha.3 release includes desktop and mobile screenshots of the production build. [Download screenshots](https://github.com/smxabc/KosselX/releases/download/v0.1.0-alpha.3/kosselx-screenshots-v0.1.0-alpha.3.zip) · [Previous sample catalog](docs/demo/screenshots/exchange-catalog.png)
 
 Public alpha.1 captures follow.
 

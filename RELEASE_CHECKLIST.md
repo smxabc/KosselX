@@ -1,5 +1,14 @@
 # KosselX alpha release checklist
 
+## Public release · v0.1.0-alpha.3
+
+**PUBLISHED · DEPLOYED** on 28 November 2026. [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha.3) · [Cloudflare Pages](https://kosselx.pages.dev/)
+
+- [x] Validate the live catalog profile, production build and hosted checks on the exact tagged commit.
+- [x] Check the deployed pages and API in all five locales. Verify demo redirects and confirm fictional products and reports are absent from the canonical production site.
+- [x] Verify the real submission path and private buyer brief download on desktop and mobile. Capture the deployed interface and check the public downloads against the release checksums. [Verification record](PROGRESS.md)
+- [ ] Review publisher authorization, evidence and seller links before approving the first real listing.
+
 ## Public release · v0.1.0-alpha.2
 
 **PUBLISHED · DEPLOYED** on 28 November 2026. [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha.2) · [Cloudflare Pages](https://kosselx.pages.dev/)
