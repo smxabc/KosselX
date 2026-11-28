@@ -1,4 +1,5 @@
 import { matchRequirements, requirementsSchema } from '@kosselx/matching-engine';
+import minutesheetBrief from '../../../../examples/buyer-requests/minutesheet.json';
 import { displayMatcherMessage, displayPrice } from '../i18n/display';
 import { activeLocale, loadTranslations, localizedPath, numberText, translate } from '../i18n/runtime';
 import { capabilities, capabilityName, products } from '../lib/catalog';
@@ -46,6 +47,37 @@ function readRequirements(data: FormData): Requirements {
       model: value('budget-model') as NonNullable<Requirements['budget']>['model'],
     },
   };
+}
+
+function loadDemo(form: HTMLFormElement, scenario: string) {
+  const requirements = requirementsSchema.parse(minutesheetBrief);
+  for (const id of requirements.required ?? []) {
+    const field = form.elements.namedItem(`capability:${id}`);
+    if (field instanceof HTMLSelectElement) field.value = 'required';
+  }
+  if (scenario === 'minutesheet-invoicing') {
+    const invoicing = form.elements.namedItem('capability:invoice-generation');
+    if (invoicing instanceof HTMLSelectElement) invoicing.value = 'required';
+  }
+  const values = {
+    description: translate('Synthetic studio brief: I need to export project time totals while working offline. I can run Node.js locally and need a free software license.'),
+    deployment: requirements.deployment,
+    'rights-type': requirements.rightsType,
+    'budget-max': requirements.budget?.max,
+    currency: requirements.budget?.currency,
+    'budget-model': requirements.budget?.model,
+  };
+  for (const [name, value] of Object.entries(values)) {
+    const field = form.elements.namedItem(name);
+    if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) && value !== undefined) {
+      field.value = String(value);
+    }
+  }
+  for (const field of form.querySelectorAll<HTMLInputElement>('input[name="technology"]')) {
+    field.checked = requirements.technologies?.includes(field.value) ?? false;
+  }
+  form.querySelector('[data-demo-loaded]')?.removeAttribute('hidden');
+  form.requestSubmit();
 }
 
 function renderMatch(match: Match) {
@@ -183,4 +215,8 @@ if (form && results && status && download && fields && gapPanel && gapSummary &&
   });
   fields.disabled = false;
   form.querySelector<HTMLElement>('[data-local-notice]')?.setAttribute('hidden', '');
+  const scenario = new URLSearchParams(location.search).get('demo');
+  if (form.id === 'match-form' && (scenario === 'minutesheet' || scenario === 'minutesheet-invoicing')) {
+    loadDemo(form, scenario);
+  }
 }

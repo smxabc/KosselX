@@ -17,7 +17,10 @@ const number = (value: number) => String(value).padStart(2, '0');
         <span class="plot-register top-left"></span><span class="plot-register top-right"></span>
         <span class="plot-register bottom-left"></span><span class="plot-register bottom-right"></span>
         {entries.map((product, index) => (
-          <img data-plate-image hidden={index > 0} src={plateAsset(product.id, 'hero')} alt="" width="640" height="335" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+          <picture data-plate-image class:list={{ 'optic-render': product.id === 'bayline' }} hidden={index > 0}>
+            {product.id === 'bayline' && <source srcset="/plates/bayline-optic.webp" type="image/webp" />}
+            <img src={plateAsset(product.id, 'hero')} alt="" width="640" height="335" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+          </picture>
         ))}
       </div>
     </div>

@@ -1,27 +1,29 @@
-# KosselX 0.1.0-alpha
+# KosselX v0.1.0-alpha.2
 
-KosselX is an alpha catalog for discovering and comparing independent software by capabilities, operating requirements and evidence. This release shows the workflow with five fictional products.
+KosselX is an open software exchange for developers who want their products discovered by capability, price, license and evidence. Listing review is free during the alpha.
 
-## Try the alpha
+## Try the workflow
 
-1. Open Find a match and require Appointment booking and Data export.
-2. Inspect Bayline's match. Its manifest declares appointment booking and marks export as planned, so the required export appears as a gap.
-3. Read the product's evidence and limitations, or download the results as JSON. [Interactive demo]({{DEMO_URL}}/match/)
+Start with the [interactive walkthrough](https://kosselx.pages.dev/demo/). Describe a buyer who needs to export time totals and work offline. MinuteSheet matches the declared requirements. Its author-run test covers CSV export, and the result reports the missing functional evidence for offline work. Add invoice generation to see an unmet requirement. Compare MinuteSheet and Fieldnote or save a buyer brief for private use.
 
-## What's included
+The six sample listings and their prices are fictional. The MinuteSheet converter and its three author-run functional tests are reproducible from the checkout.
 
-- The KosselX Protocol 0.1.0 product manifest and verification report formats, with validators and examples.
-- A browser catalog, product comparisons and deterministic matching against required and preferred capabilities, a stated budget and deployment requirements.
-- An SDK, machine-readable catalog endpoints and a read-only MCP server for agent integrations.
-- A local verification CLI that records metadata and static observations from your own checkout.
-- A reproducible synthetic benchmark with its labeled inputs, comparisons and limitations.
+## What changed
 
-From the repository checkout, run the demo and benchmark with the pinned toolchain.
+- Prepare a local listing review package with a validated manifest, static inspection report, offline preview and badge. The verifier scans your project locally and leaves untested capabilities marked accordingly.
+- Compare software licenses, subscriptions and project acquisitions. The catalog can link to an authorized seller contact after human review. Checkout and payments are outside this alpha.
+- Explore the marketplace in five languages, with an optical 3D render, an interactive product index, light and dark themes and keyboard-accessible navigation.
+- Retrieve product manifests, reports and capability evidence through the static API. The walkthrough exercises deterministic matching through a separate read-only MCP process.
+
+## Run the same scenario locally
+
+Use Node 24.21.0 and Corepack. Clone the tagged source, install the locked dependencies and run the walkthrough.
 
 ```sh
-corepack pnpm install --frozen-lockfile
-corepack pnpm dev
-corepack pnpm benchmark
+corepack pnpm install --frozen-lockfile --ignore-scripts
+corepack pnpm demo
 ```
 
-The listings and prices are fictional. Local verification reports are unsigned self-inspections. Catalog inclusion, functional testing and independent review have separate scopes. [Repository]({{REPO_URL}}), [Feedback]({{FEEDBACK_URL}})
+The release downloads include the static marketplace, the bundled Verify CLI and screenshots. Check the archive hashes against `SHA256SUMS.txt`.
+
+To propose a product, share a public summary in the [listing issue form](https://github.com/smxabc/KosselX/issues/new?template=product-listing.yml). Keep private code and evidence in your checkout. For feedback, tell us which requirement or evidence you would need before contacting a seller. [Open a feedback issue](https://github.com/smxabc/KosselX/issues/new?template=workflow-feedback.yml) · [Read the protocol](https://kosselx.pages.dev/docs/protocol/)

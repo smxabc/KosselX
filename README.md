@@ -4,23 +4,30 @@ Build. List. Sell.
 
 The open software exchange for the AI-powered development economy.
 
-**Public release v0.1.0-alpha.1.** Explore five fictional software products, compare their declared capabilities, inspect evidence, and export a buyer brief. The alpha runs locally with no accounts, payments, remote agents or model keys.
+<!-- alpha.2 deployment status -->
+**Release series.** This checkout contains v0.1.0-alpha.2. See [GitHub releases](https://github.com/smxabc/KosselX/releases) for published revisions and downloads.
 
-[Open the marketplace](https://kosselx.pages.dev/) · [Download the marketplace and verification CLI](https://github.com/smxabc/KosselX/releases) · [Browse platform screenshots](docs/screenshots)
+KosselX is a free alpha for discovering and comparing independent software. This revision includes six clearly marked fictional listings for testing the matching and evidence workflows. Developers can ask for free listing review. Purchases and payments are handled outside the alpha.
 
-![German marketplace homepage in light mode](docs/screenshots/de-hell.png)
+[Browse software](https://kosselx.pages.dev/explore/) · [Propose a software listing](https://github.com/smxabc/KosselX/issues/new?template=product-listing.yml) · [Releases and downloads](https://github.com/smxabc/KosselX/releases)
+
+![KosselX marketplace and visual product index in light mode](docs/demo/screenshots/exchange-light.png)
 
 Browse in [English](https://kosselx.pages.dev/), [Deutsch](https://kosselx.pages.dev/de/), [Español](https://kosselx.pages.dev/es/), [Français](https://kosselx.pages.dev/fr/) or [简体中文](https://kosselx.pages.dev/zh/). Switch between light, dark and system appearance from any page.
 
-## Run the developer-to-buyer demonstration
+## Try the developer-to-buyer demonstration
 
-**Local release candidate v0.1.0-alpha.2** adds MinuteSheet, a working local time-log converter with a fictional listing. From an installed checkout, run:
+Follow a small local project from its first CSV export to a buyer decision. MinuteSheet's listing is fictional. The converter, three first-party functional tests, verification report and local MCP calls are reproducible.
+
+1. In the [buyer workspace](https://kosselx.pages.dev/requests/), require **Data export** and **Offline work**. Set deployment to **Local CLI**, rights to **Software license**, required technology to **Node.js** and maximum budget to **0 EUR** with **One-time** billing to reproduce the exact fixture.
+2. Inspect MinuteSheet and compare it with Fieldnote. The reviewed author-run evidence covers CSV export. Separate evidence for offline use is missing. Require invoice generation as well to see an unmet mandatory requirement.
+3. To reproduce the seller side, run the command below from an installed checkout. It creates a review package, adds its reviewed bytes to an isolated six-product catalog, then asks a separate local MCP server to find the match.
 
 ```sh
 corepack pnpm demo
 ```
 
-The demo executes three first-party tests, prepares a review package, admits its approved bytes to an isolated six-product catalog and calls a separate read-only MCP server. Compare a qualifying product with a near match and see which evidence is missing. To keep the private files for inspection, use `corepack pnpm demo --keep`. [Walkthrough and screenshots](docs/demo/README.md) · [Private pilot evidence](docs/strategy/pilot-validation.md) · [Founding strategy extension](docs/strategy/founding-extension.md) · [Evaluation interface](docs/evaluation/README.md)
+Add `--keep` to review the generated manifest, local report, HTML preview and badge. [Walkthrough and screenshots](docs/demo/README.md) · [Source utility](examples/demo-products/minutesheet/) · [Agent sample](examples/agent-integrations/buyer.ts) · [Public demo guide for reviewers](docs/launch/reviewer-demo.md)
 
 ## The problem and our mission
 
@@ -51,12 +58,11 @@ corepack pnpm check
 corepack pnpm benchmark
 ```
 
-## A developer-to-buyer walkthrough
+## List software for free
 
-1. Run the authored [Ledgerleaf CSV fixture](examples/demo-products/ledgerleaf/README.md). Two assertions exercise a quoted invoice number and an empty table. Compare the recorded source hashes with your checkout.
-2. Inspect the fictional [Ledgerleaf manifest](catalog/products/ledgerleaf.json). Only its CSV capability references the author-run result.
-3. Open **Find a match**, require **Data export** and **Invoice generation** and select **MIT**. Ledgerleaf declares both capabilities. The CSV evidence is shown alongside the missing invoice-generation evidence. Download the result. A buyer can also export a reusable brief from **Buyer requests**.
-4. Open **List your product** to prepare a manifest for software you control. The review flow covers authorization, evidence and publication scope. [Contributing](CONTRIBUTING.md)
+1. Use the [submission form](https://kosselx.pages.dev/submit/) or `kosselx init` to start the manifest for software you control.
+2. Describe the capabilities, license or rights on offer, pricing and available evidence. Run `kosselx submit ./my-project` to build your local review package.
+3. Open a [listing issue](https://github.com/smxabc/KosselX/issues/new?template=product-listing.yml) to ask for human review. Share public details only. Keep private code, evidence and credentials in your checkout. Approved real listings can link to an authorized seller contact. [Contributing](CONTRIBUTING.md) · [Review policy](docs/security/TRUST.md)
 
 ## Protocol example
 
@@ -82,7 +88,7 @@ Inspect `my-demo/kosselx-report.json`. Checks record PASS, WARN, FAIL, NOT_TESTE
 
 ## Marketplace screenshots
 
-Local alpha.2 redesign, captured from the working static build: [Light](docs/demo/screenshots/exchange-light.png) · [Dark](docs/demo/screenshots/exchange-dark.png) · [Mobile](docs/demo/screenshots/exchange-mobile.png) · [Browse products](docs/demo/screenshots/exchange-catalog.png)
+Alpha.2 redesign captured from the static preview. [Light](docs/demo/screenshots/exchange-light.png) · [Dark](docs/demo/screenshots/exchange-dark.png) · [Mobile](docs/demo/screenshots/exchange-mobile.png) · [Browse products](docs/demo/screenshots/exchange-catalog.png)
 
 Public alpha.1 captures follow.
 
@@ -118,7 +124,7 @@ Listing text is untrusted. Verification stays local and bounded. Public pull req
 
 ## Project status, roadmap and contributing
 
-The alpha source is public on GitHub. The five demo products are fictional. Real product submissions require moderation and authorization. Private accounts, transactions and independent execution infrastructure are future work. [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Handover](HANDOVER.md) · [Contributing](CONTRIBUTING.md)
+The alpha source is public on GitHub. The six alpha.2 demo listings and their prices are fictional. Real product submissions require moderation and authorization. Private accounts, transactions and independent execution infrastructure are future work. [Progress](PROGRESS.md) · [Roadmap](ROADMAP.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Handover](HANDOVER.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 

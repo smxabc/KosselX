@@ -25,6 +25,7 @@ const receipts = readMarketplaceCatalog().functionalEvidenceReviews;
 <div class="match-layout">
   <form id={id} class="surface stack" method="dialog" data-requirements-form data-reviewed-receipts={JSON.stringify(receipts)}>
     <p class="muted" data-local-notice>Enable JavaScript to evaluate or download your requirements. This form works locally in your browser.</p>
+    {!request && <p class="notice" data-demo-loaded hidden>Example requirements loaded. You can change them and run the match again.</p>}
     <fieldset class="stack" data-local-fields disabled>
       <legend class="sr-only">Software requirements</legend>
       <div class="field">

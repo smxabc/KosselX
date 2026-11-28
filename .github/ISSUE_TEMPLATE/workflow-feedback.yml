@@ -1,0 +1,28 @@
+name: Share workflow feedback
+description: Tell us where discovery, matching or manifest preparation could improve.
+title: '[Feedback] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Try the walkthrough at https://kosselx.pages.dev/demo/.
+        This issue is public. Please use public links and fictional or redacted examples.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which workflow did you try?
+      options:
+        - Buyer matching or comparison
+        - Manifest or listing preparation
+        - Evidence or reporting
+        - SDK or MCP
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What were you trying to do, and where did you get stuck?
+      description: Include the steps you tried and the change that would help.
+    validations:
+      required: true

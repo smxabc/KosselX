@@ -10,6 +10,7 @@ import '../styles/page-rhythm.css';
 
 const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const shareImage = Astro.site && new URL('/plates/bayline-optic.webp', Astro.site).href;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const locale = localeFromPath(Astro.url.pathname);
 const current = (url: string) => unlocalizedPath(Astro.url.pathname) === url ? 'page' : undefined;
@@ -21,7 +22,7 @@ const navigationIcons: Record<string, string> = {
   [site.urls.developers]: 'code',
 };
 const footerGroups = [
-  { heading: 'Marketplace', links: [['Explore Software', site.urls.explore], ['Categories', site.urls.categories], ['Compare', site.urls.compare], ['Match', site.urls.match], ['Buyer requests', site.urls.requests], ['List your product', site.urls.submit]] },
+  { heading: 'Marketplace', links: [['Explore Software', site.urls.explore], ['Categories', site.urls.categories], ['Compare', site.urls.compare], ['Match', site.urls.match], ['Buyer requests', site.urls.requests], ['Try the demo', '/demo/'], ['List your product', site.urls.submit]] },
   { heading: 'Developers', links: [['Developer overview', site.urls.developers], ['Product protocol', site.urls.protocol], ['Verify a product', site.urls.verify], ['Agent integration', site.urls.agents], ['Catalog JSON', site.urls.catalog]] },
   { heading: 'Project', links: [['About', site.urls.about], ['Roadmap', site.urls.roadmap], ['Legal / Impressum', site.urls.legal], ['Report a listing', site.urls.report]] },
 ];
@@ -38,6 +39,13 @@ const footerGroups = [
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    {shareImage && <>
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:width" content="1100" />
+      <meta property="og:image:height" content="733" />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{pageTitle}</title>

@@ -1,11 +1,13 @@
 # Changelog
 
-## 0.1.0-alpha.2 — Local strategic release candidate
+## 0.1.0-alpha.2 — Evidence and listing workflow
 
 - Prepare a local review packet with a validated manifest, freshly generated report, escaped preview and digest-bound badge.
 - Specify commercial rights independently from billing cadence. The matcher identifies mandatory gaps and uses scoped, reviewed functional evidence in the marketplace and its MCP service.
 - Match private buyer briefs, compare rights, open publisher profiles and share static cards in five languages.
 - Reproduce the MinuteSheet developer-to-buyer demonstration with the bundled working utility and a separate MCP client.
+- Open a five-language browser demo with two runnable buyer scenarios and use the reviewed sample listing to trace evidence from manifest to match.
+- Browse a refreshed marketplace with an optical 3D illustration and a transparent navigation bar.
 - Try the provider-independent evaluation interface and the private commercial pilot protocol.
 
 ## 0.1.0-alpha.1 — International marketplace

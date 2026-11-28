@@ -2,12 +2,12 @@
 
 ## Strategic candidate · v0.1.0-alpha.2
 
-**READY FOR REVIEW** in the local `strategic-alpha` branch.
+**AUTHORIZED FOR PUBLIC RELEASE** by the founder on 28 November 2026. The approved destinations are the established public GitHub repository and Cloudflare Pages project.
 
 - [x] Install from the frozen lockfile in an isolated copy and run lint, type checks, unit/integration tests, production build, browser tests, the external-agent demonstration and synthetic benchmark.
 - [x] Check exact reviewed manifest and report bytes, functional evidence scope, optional seller contact approval and the fictional listing labels.
 - [x] Review the static output, dependency audit, read-only workflow permissions, screenshots and localized routes. [Test record](PROGRESS.md)
-- [ ] Obtain a decision on releasing this revision to the established GitHub repository and Pages project. If approved, run hosted CI on the release revision, prepare new checksummed assets, publish the prerelease and verify the live six-product catalog, report, card and localized pages.
+- [ ] Record hosted CI for the release revision, checksummed assets and anonymous checks of the public six-product catalog, report, cards and localized pages.
 - [ ] Obtain separate approval before recruiting pilot participants or publishing any real listing. [Pilot protocol](docs/strategy/pilot-validation.md)
 
 ## Public baseline · v0.1.0-alpha.1

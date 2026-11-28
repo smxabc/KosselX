@@ -1,5 +1,11 @@
 # Alpha progress
 
+## Alpha.2 release build · 28 November 2026
+
+The founder approved a public alpha release to the existing GitHub repository and Cloudflare Pages project with zero added infrastructure cost. The launch revision adds a photographic optical render, the guided MinuteSheet browser demo, two executable example searches and GitHub templates for listing review and feedback. Each of the six listings is fictional. Developer tests and the static inspection report remain separate.
+
+The production-configured check passed 68 unit/integration cases and 68 desktop/mobile browser cases. The build has 260 static files and 140 localized HTML routes. The registry audit reported no known vulnerabilities. The walkthrough can be used without a local installation. [Launch resources](docs/launch/README.md)
+
 ## Transparent navigation and page spacing · 28 November 2026
 
 The shared header is transparent at the top and gains a translucent surface as the page scrolls. Appearance and language use labeled icon menus with a check mark for the active choice. On compact screens both controls sit inside the main menu. Language switching preserves the current route, search and fragment. Desktop controls remain in the toolbar. It stays in place on desktop and mobile. The compact menu uses native disclosure controls, closes on Escape or outside interaction and restores focus after Escape. The homepage, marketplace and inner pages have wider vertical spacing and short entry or scroll effects that follow the device's motion preference. The public interaction reference was [macsLoop](https://macsloop.de/).

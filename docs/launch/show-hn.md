@@ -1,11 +1,11 @@
-# Show HN: KosselX, a software catalog that explains requirement gaps
+# Show HN: KosselX – compare software by what it can prove
 
-Submission link — `{{DEMO_URL}}/match/`
+Submission link — https://kosselx.pages.dev/demo/
 
-I built KosselX after reviewing how much product comparison depends on searching descriptions and checking each claim manually. The experiment starts with a product manifest that names capabilities, price, license, hosting and the evidence available for individual claims.
+I built KosselX to make software listings easier to compare. When a team needs offline work and CSV export, it helps to know which claims have functional evidence. The open manifest describes those capabilities and points to evidence for specific claims.
 
-The demo has five fictional products. In Find a match, require Appointment booking and Data export. Bayline, the workshop booking example, declares the first and lists the second as planned. The result shows the missing requirement and the available evidence. You can compare products and download the result as JSON.
+You can try the workflow in the browser without an account. Start with the MinuteSheet example and require **Data export** and **Offline work**. A reviewed author-run artifact covers CSV export. The recommendation also shows that offline use has no separate functional evidence. Require **Invoice generation** to see where the catalog stops being a fit.
 
-The matching engine uses the selected fields deterministically. The repository includes the schemas, local self-inspection CLI, TypeScript SDK, read-only MCP tools and a synthetic benchmark. [Source]({{REPO_URL}}), [Benchmark]({{REPO_URL}}/blob/main/docs/benchmark/README.md)
+The six listings are fictional. The converter, tests and local MCP buyer are real and reproducible with `corepack pnpm demo` from the tagged checkout. Builders can generate a manifest, a static report and a local preview, then open a GitHub issue to ask for free listing review. [Source and protocol](https://github.com/smxabc/KosselX)
 
-I'd like to hear about one criterion you had to check manually the last time you selected software. If you try the demo, which field or evidence would you need before trusting a match?
+Which software requirement did you have to verify manually the last time you evaluated a product? I'd like feedback on whether the manifest or the matching result makes that easier to check.

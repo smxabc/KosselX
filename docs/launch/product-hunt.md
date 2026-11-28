@@ -3,22 +3,18 @@
 | Field | Copy |
 | --- | --- |
 | Product name | KosselX |
-| Tagline | Compare software capabilities and see what’s missing |
-| Product link | `{{DEMO_URL}}` |
-| Description | Compare software against the capabilities, budget and deployment you need. KosselX shows which requirements a product declares, where evidence exists and which requirements remain open. Try an interactive alpha with five fictional products, or use the public schemas, SDK and read-only MCP tools to build your own workflow. |
-| Pricing | Free alpha demo |
+| Tagline | Compare software by capabilities and evidence |
+| Product link | https://kosselx.pages.dev/demo/ |
+| Description | Tell KosselX which capabilities you need. The open marketplace compares software by pricing, rights, deployment and evidence. Try a six-product fictional catalog with a reproducible example, or prepare a listing for your own software with the local CLI. |
+| Pricing | Free alpha and free listing review |
 | Candidate topics | Developer Tools, Open Source, Productivity |
 
 Gallery captions for current product screenshots.
 
-1. Browse fictional software by category and declared capabilities.
-2. See where Bayline meets a requirement and where export is still planned.
-3. Inspect a capability's evidence and download structured match results.
+1. Browse fictional software by category and capability.
+2. Compare MinuteSheet's declared match with the evidence for CSV export and the gap for offline use.
+3. Prepare and inspect a local listing package.
 
 ## Maker comment
 
-I built KosselX to make software comparisons easier to check. When a buyer needs a specific capability, I want them to see the product's actual declaration and where the supporting evidence ends.
-
-The alpha lets you set required and preferred capabilities, budget and deployment details, then compare five fictional products. Try requiring Appointment booking and Data export. The Bayline example shows how a planned feature appears as a gap.
-
-If you build software, the repository has a manifest format and a CLI you can run locally in your own checkout. If you buy or recommend software, what is the first criterion you'd want to make mandatory? [Source and protocol]({{REPO_URL}})
+I built KosselX so a buyer can see where a software claim comes from. The walkthrough takes a small converter from an open manifest and local verification through a real match. The listings and prices are fictional. If you build software, try the local CLI or propose a listing for review. If you evaluate software, tell me what you'd need to see before contacting a seller. [Source and protocol](https://github.com/smxabc/KosselX)

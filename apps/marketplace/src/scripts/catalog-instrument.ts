@@ -1,6 +1,6 @@
 const instrument = document.querySelector<HTMLElement>('[data-instrument]');
 if (instrument) {
-  const images = Array.from(instrument.querySelectorAll<HTMLImageElement>('[data-plate-image]'));
+  const images = Array.from(instrument.querySelectorAll<HTMLElement>('[data-plate-image]'));
   const captions = Array.from(instrument.querySelectorAll<HTMLElement>('[data-plate-caption]'));
   const controls = instrument.querySelector<HTMLElement>('[data-plate-controls]');
   const playback = instrument.querySelector<HTMLButtonElement>('[data-plate-play]');
@@ -77,11 +77,18 @@ if (field) {
     field.removeAttribute('data-lit');
     field.style.removeProperty('--beam-x');
     field.style.removeProperty('--beam-y');
+    field.style.removeProperty('--optic-x');
+    field.style.removeProperty('--optic-y');
   };
   field.addEventListener('pointermove', (event) => {
     if (!motion.matches || event.pointerType !== 'mouse') return;
     field.style.setProperty('--beam-x', event.offsetX + 'px');
     field.style.setProperty('--beam-y', event.offsetY + 'px');
+    const bounds = field.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+    field.style.setProperty('--optic-x', (horizontal * 11).toFixed(2) + 'px');
+    field.style.setProperty('--optic-y', (vertical * 8).toFixed(2) + 'px');
     field.setAttribute('data-lit', '');
   });
   field.addEventListener('pointerleave', clear);
