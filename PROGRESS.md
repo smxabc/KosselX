@@ -6,6 +6,11 @@ The founder approved a public alpha release to the existing GitHub repository an
 
 The production-configured check passed 68 unit/integration cases and 68 desktop/mobile browser cases. The build has 260 static files and 140 localized HTML routes. The registry audit reported no known vulnerabilities. The walkthrough can be used without a local installation. [Launch resources](docs/launch/README.md)
 
+**PUBLISHED · DEPLOYED.** The tag points to `f8cbf4745473463978ead7df06a478acd631670d`. Hosted Linux CI passed the same suite and ran the walkthrough and benchmark. Cloudflare Pages production deployment `6bff5ae7-66c1-4873-a7bf-214921d6e1ee` serves the build. Anonymous checks covered all 140 sitemap pages, the six-product catalog, CORS, CSP, exact bytes for six published assets, and both buyer scenarios in Chromium. The standalone ZIPs were extracted and exercised locally.
+
+GitHub lists the approved public website and accepts free listing proposals and workflow feedback. The reviewer shortlist and announcement copy support an organic launch. External reviews and commercial activity remain pilot milestones. The release used the public standard GitHub runner and the existing static Pages project at EUR 0 added infrastructure cost. [GitHub prerelease](https://github.com/smxabc/KosselX/releases/tag/v0.1.0-alpha.2) · [Hosted CI](https://github.com/smxabc/KosselX/actions/runs/46155235493) · [Production deployment](https://6bff5ae7.kosselx.pages.dev)
+
+
 ## Transparent navigation and page spacing · 28 November 2026
 
 The shared header is transparent at the top and gains a translucent surface as the page scrolls. Appearance and language use labeled icon menus with a check mark for the active choice. On compact screens both controls sit inside the main menu. Language switching preserves the current route, search and fragment. Desktop controls remain in the toolbar. It stays in place on desktop and mobile. The compact menu uses native disclosure controls, closes on Escape or outside interaction and restores focus after Escape. The homepage, marketplace and inner pages have wider vertical spacing and short entry or scroll effects that follow the device's motion preference. The public interaction reference was [macsLoop](https://macsloop.de/).
