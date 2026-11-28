@@ -783,5 +783,18 @@
   "Request a free listing for software you own or are authorized to list. After review, your listing can point to an approved external sales page. Purchases take place on the seller's site.": "Beantrage einen kostenlosen Eintrag für Software, die dir gehört oder die du veröffentlichen darfst. Nach Prüfung kann dein Eintrag auf eine freigegebene externe Verkaufsseite verlinken. Der Kauf erfolgt auf der Seite des Anbieters.",
   "Share feedback on GitHub": "Feedback auf GitHub geben",
   "Example requirements loaded. You can change them and run the match again.": "Beispielanforderungen geladen. Du kannst sie ändern und den Abgleich erneut starten.",
-  "Synthetic studio brief: I need to export project time totals while working offline. I can run Node.js locally and need a free software license.": "Fiktiver Auftrag eines Studios. Ich möchte Projektzeiten offline exportieren. Ich kann Node.js lokal ausführen und benötige eine kostenlose Softwarelizenz."
+  "Synthetic studio brief: I need to export project time totals while working offline. I can run Node.js locally and need a free software license.": "Fiktiver Auftrag eines Studios. Ich möchte Projektzeiten offline exportieren. Ich kann Node.js lokal ausführen und benötige eine kostenlose Softwarelizenz.",
+  "Discover independent software and submit your product for free. Compare capabilities, pricing and evidence as listings are approved.": "Entdecke unabhängige Software und reiche dein Produkt kostenlos ein. Vergleiche Funktionen, Preise und Nachweise, sobald Einträge freigegeben sind.",
+  "No approved listings yet": "Noch keine freigegebenen Angebote",
+  "The catalog is open for submissions. Approved listings will appear here.": "Der Katalog ist für Einreichungen offen. Freigegebene Angebote erscheinen hier.",
+  "Comparison becomes available once at least two listings are approved.": "Der Vergleich ist verfügbar, sobald mindestens zwei Angebote freigegeben sind.",
+  "KosselX is open to independently built software. Anyone can propose a listing for free through GitHub. Maintainers review authorization and published claims before a product appears in the catalog.": "KosselX steht unabhängig entwickelter Software offen. Einträge können kostenlos über GitHub vorgeschlagen werden. Das Team prüft die Berechtigung und die veröffentlichten Angaben, bevor ein Produkt im Katalog erscheint.",
+  "Approved listings may link to an external seller. KosselX provides discovery and comparison.": "Freigegebene Angebote können zu externen Anbietern verlinken. Bei KosselX kannst du Software entdecken und vergleichen.",
+  "Propose software you own or are authorized to list. Listing review is free.": "Reiche eigene Software oder Software mit Genehmigung des Inhabers ein. Die Prüfung ist kostenlos.",
+  "Request a listing review": "Listungsprüfung anfragen",
+  "Start with a public product link and a short description. The team reviews the submission before publishing it in the catalog.": "Beginne mit einem öffentlichen Produktlink und einer kurzen Beschreibung. Das Team prüft die Einreichung vor der Veröffentlichung im Katalog.",
+  "Keep credentials, private source code and personal information out of public GitHub issues.": "Veröffentliche in GitHub-Issues keine Zugangsdaten, keinen privaten Quellcode und keine personenbezogenen Informationen.",
+  "Prepare a product manifest": "Produktmanifest vorbereiten",
+  "The catalog provides listings and comparison. Orders and payments are handled by sellers. For a listing concern, include the product ID and reason when contacting macsConsulting.": "Der Katalog dient der Produktsuche und dem Vergleich. Bestellungen und Zahlungen laufen über die Anbieter. Wenn du ein Angebot meldest, nenne macsConsulting die Produkt-ID und den Grund.",
+  "Prices and rights are publisher declarations.": "Preise und Rechte stammen aus Angaben der Anbieter."
 }

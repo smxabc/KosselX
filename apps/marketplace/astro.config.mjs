@@ -5,18 +5,27 @@ import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readCatalog } from '../../scripts/catalog-lib.ts';
+import { marketplaceCatalogMode, readCatalog, selectMarketplaceCatalog } from '../../scripts/catalog-lib.ts';
 import { localizeStatic } from '../../scripts/localize-static.ts';
 
 // Validate every build entry point, including direct Astro invocations.
 const checkout = realpathSync(fileURLToPath(new URL('../../', import.meta.url)));
-readCatalog(checkout);
+const mode = marketplaceCatalogMode();
+const catalog = selectMarketplaceCatalog(readCatalog(checkout), mode);
 for (const value of [process.env.PUBLIC_SITE_URL, process.env.PUBLIC_REPOSITORY_URL]) {
   if (!value) continue;
   const target = new URL(value);
   if (target.protocol !== 'https:' || target.username || target.password || target.search || target.hash) {
     throw new Error('Public configuration requires an approved HTTPS URL without credentials, query or fragment.');
   }
+}
+
+if (
+  process.env.PUBLIC_SITE_URL &&
+  new URL(process.env.PUBLIC_SITE_URL).origin === 'https://kosselx.pages.dev' &&
+  mode !== 'live'
+) {
+  throw new Error('The KosselX production origin requires PUBLIC_CATALOG_MODE=live.');
 }
 
 const buildMetadata = new URL('./.astro/', import.meta.url);
@@ -39,7 +48,11 @@ export default defineConfig({
     },
   }],
   vite: {
-    define: { __KOSSELX_CHECKOUT_ROOT__: JSON.stringify(checkout) },
+    define: {
+      __KOSSELX_CHECKOUT_ROOT__: JSON.stringify(checkout),
+      __KOSSELX_CATALOG_MODE__: JSON.stringify(mode),
+      __KOSSELX_ACTIVE_PRODUCTS__: JSON.stringify(catalog.products),
+    },
     build: { assetsInlineLimit: 0 },
     plugins: [{
       name: 'kosselx:browser-bundle-inventory',

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import JsonForm from '../components/JsonForm.astro';
-import { categories } from '../lib/catalog';
+import { categories, isLiveCatalog } from '../lib/catalog';
 import { site } from '../lib/site';
 import { starterProduct } from '@kosselx/protocol';
 import productSchema from '../../../../packages/protocol/schemas/kosselx.schema.json';
@@ -10,10 +10,18 @@ import productSchema from '../../../../packages/protocol/schemas/kosselx.schema.
 const { id, semver, label, description } = productSchema.definitions;
 const versionPattern = semver.pattern.replaceAll('-]', '\\-]');
 const template = JSON.stringify({ ...starterProduct(), updatedAt: '' });
+const listingReview = site.repository && new URL('issues/new?template=product-listing.yml', site.repository + '/').href;
 ---
 <Layout title="List your product">
   <div class="wrap page narrow">
-    <PageTitle title="List your product" description="Prepare a product manifest for local review." />
+    <PageTitle title="List your product" description={isLiveCatalog ? 'Propose software you own or are authorized to list. Listing review is free.' : 'Prepare a product manifest for local review.'} />
+    {isLiveCatalog && listingReview && <section class="surface stack" aria-labelledby="listing-review">
+      <h2 id="listing-review">Request a listing review</h2>
+      <p>Start with a public product link and a short description. The team reviews the submission before publishing it in the catalog.</p>
+      <div class="actions"><a class="button primary" href={listingReview}>Prepare a public submission on GitHub</a></div>
+      <small>Keep credentials, private source code and personal information out of public GitHub issues.</small>
+    </section>}
+    {isLiveCatalog && <h2 class="submission-draft-heading">Prepare a product manifest</h2>}
     <p class="notice">Your draft stays in this browser until you download it. Prepare the manifest, complete its evidence and run local verification before requesting review.</p>
     <JsonForm id="submission-form" filename="kosselx.json" type="submission" button="Download product draft" notice="Draft downloaded. Complete the starter fields and run local verification before requesting review.">
       <input type="hidden" name="template" value={template} />
@@ -31,7 +39,7 @@ const template = JSON.stringify({ ...starterProduct(), updatedAt: '' });
         <div class="field"><label for="publisher-id">Publisher ID</label><input id="publisher-id" name="publisher-id" required maxlength={id.maxLength} pattern={id.pattern} placeholder="example-publisher" /></div>
       </div>
       <div class="field"><label for="ownership">Ownership or permission to list</label><textarea id="ownership" name="ownership" rows="3" required maxlength={description.maxLength}></textarea></div>
-      <label class="choice"><input type="checkbox" name="fictional" /> This is a fictional example</label>
+      {!isLiveCatalog && <label class="choice"><input type="checkbox" name="fictional" /> This is a fictional example</label>}
     </JsonForm>
     <section class="prose">
       <h2>Prepare for review</h2>
@@ -42,8 +50,12 @@ const template = JSON.stringify({ ...starterProduct(), updatedAt: '' });
         <li>Share the manifest and report with your reviewer once you have a review channel.</li>
       </ol>
       <p><a href={site.urls.protocol}>Read the product protocol</a> · <a href={site.urls.verify}>Verify a product locally</a></p>
-      {site.repository && <p><a href={site.repository + "/issues/new?template=product-listing.yml"}>Prepare a public submission on GitHub</a>. Public submissions are visible to everyone. Omit passwords, private source code and personal information.</p>}
+      {!isLiveCatalog && listingReview && <p><a href={listingReview}>Prepare a public submission on GitHub</a>. Public submissions are visible to everyone. Omit passwords, private source code and personal information.</p>}
     </section>
   </div>
 </Layout>
 <script src="../scripts/export-form.ts"></script>
+
+<style>
+  .submission-draft-heading { margin-block: clamp(28px, 5vw, 60px) 13px; }
+</style>

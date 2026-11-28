@@ -2,31 +2,47 @@
 import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Icon from '../components/Icon.astro';
-import { products } from '../lib/catalog';
+import { isLiveCatalog, products } from '../lib/catalog';
+import { site } from '../lib/site';
+import '../styles/live-market.css';
+
+const waitingForListings = isLiveCatalog && products.length < 2;
 ---
 <Layout title="Compare products">
   <div class="wrap page catalog-compare">
     <PageTitle title="Compare products" description="Compare pricing, offered rights, capabilities, deployment and evidence across products." />
-    <form id="compare-form" class="surface">
-      <fieldset disabled>
-        <legend>Products to compare</legend>
-        <div class="choice-grid">
-          {products.map(({ id, name, fictional }) => <label class="choice"><input type="checkbox" name="product" value={id} /><span>{name}{fictional && <small>Fictional example</small>}</span></label>)}
+    {waitingForListings ? <section class="market-empty" aria-labelledby="compare-empty-title">
+      <span class="market-empty-mark" aria-hidden="true"><Icon name="compare" size={23} /></span>
+      <div>
+        <h2 id="compare-empty-title">{products.length === 0 ? 'No approved listings yet' : 'Comparison'}</h2>
+        <p>Comparison becomes available once at least two listings are approved.</p>
+        <div class="actions">
+          <a class="button primary" href={site.urls.submit}>List your product <Icon name="arrow" size={17} /></a>
+          <a class="button outline" href={site.urls.explore}>Explore the catalog <Icon name="arrow" size={17} /></a>
         </div>
-      </fieldset>
-    </form>
-    <section aria-labelledby="comparison-heading" class="comparison">
-      <div class="section-heading results-bar">
-        <h2 id="comparison-heading">Comparison</h2>
-        <button class="button outline icon-action" type="button" id="download-comparison" aria-label="Download comparison JSON" title="Download comparison JSON" disabled><Icon name="download" size={19} /></button>
       </div>
-      <p id="comparison-status" class="notice" aria-live="polite">Select two to eight products to compare them.</p>
-      <p id="comparison-disclosure" class="notice" hidden>Prices and rights are publisher declarations. Fictional examples show illustrative terms.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table" hidden>
-        <table id="comparison-table"><caption class="sr-only">Selected product details</caption><thead></thead><tbody></tbody></table>
-      </div>
-      <noscript><p class="notice">JavaScript is required for side-by-side comparison.</p></noscript>
-    </section>
+    </section> : <>
+      <form id="compare-form" class="surface">
+        <fieldset disabled>
+          <legend>Products to compare</legend>
+          <div class="choice-grid">
+            {products.map(({ id, name, fictional }) => <label class="choice"><input type="checkbox" name="product" value={id} /><span>{name}{fictional && <small>Fictional example</small>}</span></label>)}
+          </div>
+        </fieldset>
+      </form>
+      <section aria-labelledby="comparison-heading" class="comparison">
+        <div class="section-heading results-bar">
+          <h2 id="comparison-heading">Comparison</h2>
+          <button class="button outline icon-action" type="button" id="download-comparison" aria-label="Download comparison JSON" title="Download comparison JSON" disabled><Icon name="download" size={19} /></button>
+        </div>
+        <p id="comparison-status" class="notice" aria-live="polite">Select two to eight products to compare them.</p>
+        <p id="comparison-disclosure" class="notice" hidden>{isLiveCatalog ? 'Prices and rights are publisher declarations.' : 'Prices and rights are publisher declarations. Fictional examples show illustrative terms.'}</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table" hidden>
+          <table id="comparison-table"><caption class="sr-only">Selected product details</caption><thead></thead><tbody></tbody></table>
+        </div>
+        <noscript><p class="notice">JavaScript is required for side-by-side comparison.</p></noscript>
+      </section>
+    </>}
   </div>
 </Layout>
 <script src="../scripts/compare.ts"></script>

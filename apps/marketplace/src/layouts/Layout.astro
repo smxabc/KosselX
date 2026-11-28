@@ -3,12 +3,16 @@ import Icon from '../components/Icon.astro';
 import LocaleSwitch from '../components/LocaleSwitch.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { htmlLanguage, localeFromPath, unlocalizedPath } from '../i18n/routing';
+import { isLiveCatalog } from '../lib/catalog';
 import { primaryNavigation, site } from '../lib/site';
 import '../styles/main.css';
 import '../styles/instrument-nav.css';
 import '../styles/page-rhythm.css';
 
-const { title, description = site.description } = Astro.props;
+const defaultDescription = isLiveCatalog
+  ? 'Discover independent software and submit your product for free. Compare capabilities, pricing and evidence as listings are approved.'
+  : site.description;
+const { title, description = defaultDescription } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const shareImage = Astro.site && new URL('/plates/bayline-optic.webp', Astro.site).href;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -22,7 +26,7 @@ const navigationIcons: Record<string, string> = {
   [site.urls.developers]: 'code',
 };
 const footerGroups = [
-  { heading: 'Marketplace', links: [['Explore Software', site.urls.explore], ['Categories', site.urls.categories], ['Compare', site.urls.compare], ['Match', site.urls.match], ['Buyer requests', site.urls.requests], ['Try the demo', '/demo/'], ['List your product', site.urls.submit]] },
+  { heading: 'Marketplace', links: [['Explore Software', site.urls.explore], ['Categories', site.urls.categories], ['Compare', site.urls.compare], ['Match', site.urls.match], ['Buyer requests', site.urls.requests], ...(isLiveCatalog ? [] : [['Try the demo', '/demo/']]), ['List your product', site.urls.submit]] },
   { heading: 'Developers', links: [['Developer overview', site.urls.developers], ['Product protocol', site.urls.protocol], ['Verify a product', site.urls.verify], ['Agent integration', site.urls.agents], ['Catalog JSON', site.urls.catalog]] },
   { heading: 'Project', links: [['About', site.urls.about], ['Roadmap', site.urls.roadmap], ['Legal / Impressum', site.urls.legal], ['Report a listing', site.urls.report]] },
 ];

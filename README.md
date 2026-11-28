@@ -4,22 +4,21 @@ Build. List. Sell.
 
 The open software exchange for the AI-powered development economy.
 
-<!-- alpha.2 deployment status -->
-**Release series.** This checkout contains v0.1.0-alpha.2. See [GitHub releases](https://github.com/smxabc/KosselX/releases) for published revisions and downloads.
+**Release series.** This checkout contains v0.1.0-alpha.3. See [GitHub releases](https://github.com/smxabc/KosselX/releases) for published revisions and downloads.
 
-KosselX is a free alpha for discovering and comparing independent software. This revision includes six clearly marked fictional listings for testing the matching and evidence workflows. Developers can ask for free listing review. Purchases and payments are handled outside the alpha.
+KosselX is a free alpha for discovering and comparing independent software. The public marketplace is open for free listing review and displays entries after maintainers approve the publisher’s authority, information and links. Purchases and payments are handled by sellers. The repository includes fictional test fixtures for reproducing the matching and evidence workflows.
 
 [Browse software](https://kosselx.pages.dev/explore/) · [Propose a software listing](https://github.com/smxabc/KosselX/issues/new?template=product-listing.yml) · [Releases and downloads](https://github.com/smxabc/KosselX/releases)
 
-![KosselX marketplace and visual product index in light mode](docs/demo/screenshots/exchange-light.png)
+![KosselX optical launch artwork](apps/marketplace/public/plates/bayline-optic.webp)
 
 Browse in [English](https://kosselx.pages.dev/), [Deutsch](https://kosselx.pages.dev/de/), [Español](https://kosselx.pages.dev/es/), [Français](https://kosselx.pages.dev/fr/) or [简体中文](https://kosselx.pages.dev/zh/). Switch between light, dark and system appearance from any page.
 
-## Try the developer-to-buyer demonstration
+## Reproduce the developer-to-buyer workflow locally
 
 Follow a small local project from its first CSV export to a buyer decision. MinuteSheet's listing is fictional. The converter, three first-party functional tests, verification report and local MCP calls are reproducible.
 
-1. In the [buyer workspace](https://kosselx.pages.dev/requests/), require **Data export** and **Offline work**. Set deployment to **Local CLI**, rights to **Software license**, required technology to **Node.js** and maximum budget to **0 EUR** with **One-time** billing to reproduce the exact fixture.
+1. Start the local preview and open the buyer workspace at `/requests/`. Require **Data export** and **Offline work**. Set deployment to **Local CLI**, rights to **Software license**, required technology to **Node.js** and maximum budget to **0 EUR** with **One-time** billing to reproduce the exact fixture.
 2. Inspect MinuteSheet and compare it with Fieldnote. The reviewed author-run evidence covers CSV export. Separate evidence for offline use is missing. Require invoice generation as well to see an unmet mandatory requirement.
 3. To reproduce the seller side, run the command below from an installed checkout. It creates a review package, adds its reviewed bytes to an isolated six-product catalog, then asks a separate local MCP server to find the match.
 

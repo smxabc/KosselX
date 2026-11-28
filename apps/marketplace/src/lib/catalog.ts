@@ -8,12 +8,11 @@ export interface TaxonomyEntry {
   description: string;
 }
 
-const manifests = import.meta.glob<Product>('../../../../catalog/products/*.json', {
-  eager: true,
-  import: 'default',
-});
+declare const __KOSSELX_CATALOG_MODE__: "demo" | "live";
+declare const __KOSSELX_ACTIVE_PRODUCTS__: Product[];
 
-export const products = Object.values(manifests).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+export const isLiveCatalog = __KOSSELX_CATALOG_MODE__ === "live";
+export const products = __KOSSELX_ACTIVE_PRODUCTS__.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 export const categories: TaxonomyEntry[] = categoryData;
 export const capabilities: TaxonomyEntry[] = capabilityData;
 

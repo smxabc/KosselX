@@ -813,5 +813,18 @@
   "Request a free listing for software you own or are authorized to list. After review, your listing can point to an approved external sales page. Purchases take place on the seller's site.": "如果你拥有软件或获得发布授权，可以申请免费发布。审核后，软件条目可链接至获准的外部销售页面。购买在卖家网站上完成。",
   "Share feedback on GitHub": "在 GitHub 上提交反馈",
   "Example requirements loaded. You can change them and run the match again.": "已加载示例需求。你可以修改它们并重新运行匹配。",
-  "Synthetic studio brief: I need to export project time totals while working offline. I can run Node.js locally and need a free software license.": "虚构工作室需求：我需要离线导出各项目的工时总计。我可以在本地运行 Node.js，并需要免费的软件许可证。"
+  "Synthetic studio brief: I need to export project time totals while working offline. I can run Node.js locally and need a free software license.": "虚构工作室需求：我需要离线导出各项目的工时总计。我可以在本地运行 Node.js，并需要免费的软件许可证。",
+  "Discover independent software and submit your product for free. Compare capabilities, pricing and evidence as listings are approved.": "发现独立软件并免费提交你的产品。条目获批后即可比较功能、价格和证据。",
+  "No approved listings yet": "暂无获批条目",
+  "The catalog is open for submissions. Approved listings will appear here.": "目录现已开放提交。通过审核的条目将在这里显示。",
+  "Comparison becomes available once at least two listings are approved.": "至少有两个条目获批后即可比较。",
+  "KosselX is open to independently built software. Anyone can propose a listing for free through GitHub. Maintainers review authorization and published claims before a product appears in the catalog.": "KosselX 面向独立软件。任何人都可以在 GitHub 免费提出上架申请。产品上架前，维护者会审核授权和公开信息。",
+  "Approved listings may link to an external seller. KosselX provides discovery and comparison.": "获批条目可以链接到外部卖家。KosselX 提供搜索与比较功能。",
+  "Propose software you own or are authorized to list. Listing review is free.": "提交你拥有或已获授权上架的软件。审核免费。",
+  "Request a listing review": "申请上架审核",
+  "Start with a public product link and a short description. The team reviews the submission before publishing it in the catalog.": "请先提供公开的产品链接和简短说明。团队会审核申请后再将产品列入目录。",
+  "Keep credentials, private source code and personal information out of public GitHub issues.": "请勿在公开的 GitHub Issue 中提交凭据、私有源代码或个人信息。",
+  "Prepare a product manifest": "准备产品清单",
+  "The catalog provides listings and comparison. Orders and payments are handled by sellers. For a listing concern, include the product ID and reason when contacting macsConsulting.": "目录用于查找和比较软件。订单和付款由卖家处理。向 macsConsulting 举报条目时，请提供产品 ID 和原因。",
+  "Prices and rights are publisher declarations.": "价格和权利由发布者声明。"
 }

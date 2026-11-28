@@ -1,0 +1,52 @@
+.market-optic {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  aspect-ratio: 1.63;
+  margin: 0;
+  padding: clamp(4px, 1vw, 11px);
+  border: 1px solid #616f9a;
+  border-radius: clamp(13px, 2vw, 23px);
+  background: #181f3b;
+  box-shadow: inset 0 1px #90a4d245, 0 24px 62px #0712323d, 0 3px 0 #06091a82;
+}
+
+.market-optic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  aspect-ratio: 1.63;
+  border-radius: clamp(8px, 1.5vw, 15px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.market-empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 3vw, 25px);
+  padding: clamp(20px, 4.5vw, 50px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel);
+}
+
+.market-empty-mark {
+  display: grid;
+  width: 42px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--accent);
+  background: var(--tint);
+}
+
+.market-empty p { margin-block: 8px 0; color: var(--muted); }
+.market-empty .actions { margin-top: 20px; }
+
+@media (max-width: 420px) {
+  .market-empty { grid-template-columns: minmax(0, 1fr); }
+}

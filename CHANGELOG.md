@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.3 — Open for live listings
+
+- Display only manually approved real software in the production catalog, product pages, listing assets and API.
+- Open free listing requests through the public GitHub review form. Buyers can prepare private briefs while the catalog awaits its first approved entries.
+- Keep the demonstration workflow available in local development. Old demo links on the public domain lead to the live catalog.
+
 ## 0.1.0-alpha.2 — Evidence and listing workflow
 
 - Prepare a local review packet with a validated manifest, freshly generated report, escaped preview and digest-bound badge.

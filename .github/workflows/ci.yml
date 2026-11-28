@@ -39,3 +39,11 @@ jobs:
         run: corepack pnpm demo
       - name: Run the synthetic benchmark
         run: corepack pnpm benchmark
+      - name: Verify the production catalog profile
+        env:
+          PUBLIC_CATALOG_MODE: live
+          PUBLIC_SITE_URL: https://kosselx.pages.dev
+          PUBLIC_REPOSITORY_URL: https://github.com/smxabc/KosselX
+        run: |
+          corepack pnpm build
+          corepack pnpm e2e tests/browser/live-catalog.spec.ts

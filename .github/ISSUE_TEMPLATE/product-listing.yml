@@ -1,19 +1,24 @@
-name: Discuss a product listing
-description: Ask about a proposed listing using details that can be posted publicly.
+name: Request a software listing
+description: Ask for free review of an independent software product you are authorized to list.
 title: '[Listing] '
 body:
   - type: markdown
     attributes:
       value: |
-        This issue is public. Use it to describe the product and ask about review.
-        Keep draft manifests, reports, source, credentials and personal information
-        in your own checkout. A reviewer can agree on a private review channel
-        if submissions are open.
+        This request is public. Share a public product link and explain what the software does.
+        Keep private code, draft reports, credentials and personal information in your checkout.
+        Maintainers review authorization, product information and seller links before publication.
   - type: input
     id: product
     attributes:
-      label: Public product name
-      description: Provide the product name or a fictional working name.
+      label: Product name
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Public website or repository URL
+      description: Provide an HTTPS link viewers may open.
     validations:
       required: true
   - type: input
@@ -39,7 +44,7 @@ body:
     attributes:
       label: Declarations
       options:
-        - label: I own this product, have permission to represent it, or am describing a fictional example.
+        - label: I own this software or have permission from its owner to request a listing.
           required: true
-        - label: I reviewed the text for private information and have permission to make it public.
+        - label: I reviewed the information for confidentiality and have permission to make it public.
           required: true

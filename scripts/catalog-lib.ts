@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { getProductCommerce, validateProduct, type Product } from "@kosselx/protocol";
 import { z } from "zod";
 export const root = fileURLToPath(new URL("../", import.meta.url));
@@ -50,8 +50,10 @@ const attestation = z.object({
 
 const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
-function readPublic(checkout: string, relative: string) {
-  const path = join(checkout, "catalog", relative);
+export function readPublicCatalogFile(checkout: string, relative: string) {
+  const directory = join(checkout, "catalog");
+  const path = resolve(directory, relative);
+  if (!path.startsWith(directory + sep)) throw new Error("Catalog input escapes its directory.");
   const stat = lstatSync(path);
   if (realpathSync(path) !== path || !stat.isFile() || stat.size > 128 * 1024)
     throw new Error("Unsafe or oversized catalog input.");
@@ -74,15 +76,15 @@ function websiteKey(website: string) {
   return url.href;
 }
 export function readCatalog(checkout = root) {
-  const categories = unique(taxonomy.parse(parsePublic(readPublic(checkout, "categories.json"))));
-  const capabilities = unique(taxonomy.parse(parsePublic(readPublic(checkout, "capabilities.json"))));
-  const approvals = unique(reviews.parse(parsePublic(readPublic(checkout, "reviewed.json"))));
+  const categories = unique(taxonomy.parse(parsePublic(readPublicCatalogFile(checkout, "categories.json"))));
+  const capabilities = unique(taxonomy.parse(parsePublic(readPublicCatalogFile(checkout, "capabilities.json"))));
+  const approvals = unique(reviews.parse(parsePublic(readPublicCatalogFile(checkout, "reviewed.json"))));
   const names = readdirSync(join(checkout, "catalog/products")).filter((name) => name.endsWith(".json"));
   if (names.length !== approvals.length) throw new Error("Unreviewed or missing catalog entry.");
   const websites = new Set<string>();
   const publishers = new Map<string, string>();
   const products = approvals.map((review) => {
-    const raw = readPublic(checkout, "products/" + review.id + ".json");
+    const raw = readPublicCatalogFile(checkout, "products/" + review.id + ".json");
     if (createHash("sha256").update(raw).digest("hex") !== review.sha256)
       throw new Error("Content changed since review: " + review.id);
     const product = parsePublic(raw) as Product;
@@ -112,7 +114,7 @@ export function readCatalog(checkout = root) {
     throw new Error("Catalog exceeds alpha transport budget.");
   const evidencePath = "evidence/reviewed.json";
   const evidenceReviews = existsSync(join(checkout, "catalog", evidencePath))
-    ? evidenceLedger.parse(parsePublic(readPublic(checkout, evidencePath)))
+    ? evidenceLedger.parse(parsePublic(readPublicCatalogFile(checkout, evidencePath)))
     : [];
   const artifacts = new Set<string>();
   const functionalEvidenceReviews: typeof evidenceReviews = [];
@@ -127,7 +129,7 @@ export function readCatalog(checkout = root) {
       !capability?.evidenceRefs.includes(receipt.evidenceId)
     )
       throw new Error("Evidence review does not match the reviewed manifest.");
-    const raw = readPublic(checkout, receipt.artifact);
+    const raw = readPublicCatalogFile(checkout, receipt.artifact);
     if (createHash("sha256").update(raw).digest("hex") !== receipt.sha256)
       throw new Error("Evidence artifact changed since review.");
     if (artifacts.has(receipt.artifact)) throw new Error("Duplicate evidence artifact path.");
@@ -156,4 +158,26 @@ export function readCatalog(checkout = root) {
         throw new Error("Local evidence artifact requires maintainer review.");
     }
   return { products, categories, capabilities, approvals, evidenceReviews, functionalEvidenceReviews };
+}
+
+export function marketplaceCatalogMode(value: string | undefined = process.env.PUBLIC_CATALOG_MODE) {
+  if (value === undefined || value === "demo") return "demo";
+  if (value === "live") return "live";
+  throw new Error("PUBLIC_CATALOG_MODE must be live or demo.");
+}
+
+export function selectMarketplaceCatalog(
+  catalog: ReturnType<typeof readCatalog>,
+  mode: ReturnType<typeof marketplaceCatalogMode>,
+) {
+  if (mode === "demo") return catalog;
+  const approvals = catalog.approvals.filter((approval) => approval.scope === "authorized-listing");
+  const selected = new Set(approvals.map(({ id }) => id));
+  return {
+    ...catalog,
+    approvals,
+    products: catalog.products.filter(({ id }) => selected.has(id)),
+    evidenceReviews: catalog.evidenceReviews.filter(({ productId }) => selected.has(productId)),
+    functionalEvidenceReviews: catalog.functionalEvidenceReviews.filter(({ productId }) => selected.has(productId)),
+  };
 }

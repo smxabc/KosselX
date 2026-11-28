@@ -2,7 +2,7 @@ import { matchRequirements, requirementsSchema } from '@kosselx/matching-engine'
 import minutesheetBrief from '../../../../examples/buyer-requests/minutesheet.json';
 import { displayMatcherMessage, displayPrice } from '../i18n/display';
 import { activeLocale, loadTranslations, localizedPath, numberText, translate } from '../i18n/runtime';
-import { capabilities, capabilityName, products } from '../lib/catalog';
+import { capabilities, capabilityName, isLiveCatalog, products } from '../lib/catalog';
 import { getProductCommerce } from '@kosselx/protocol/commerce';
 import { rightsTypes } from '../lib/commerce';
 import { site } from '../lib/site';
@@ -169,7 +169,7 @@ if (form && results && status && download && fields && gapPanel && gapSummary &&
     report = { requirements, matches };
     const eligible = matches.filter((match) => match.eligible).length;
     const closest = matches[0];
-    gapPanel.hidden = eligible > 0;
+    gapPanel.hidden = matches.length === 0 || eligible > 0;
     gapSummary.textContent = closest
       ? translate('Closest listed product with gaps: {product}', { product: closest.product.name })
       : translate('Review your requirements and download them as a brief.');
@@ -180,9 +180,11 @@ if (form && results && status && download && fields && gapPanel && gapSummary &&
     }));
     gapList.hidden = !closest;
     results.replaceChildren(...matches.map(renderMatch));
-    status.textContent = eligible === 0
-      ? translate('No product meets all mandatory requirements.')
-      : translate('{eligible} of {count} products meet the requirements.', { eligible: numberText(eligible), count: numberText(matches.length) });
+    status.textContent = matches.length === 0
+      ? translate('No approved listings yet')
+      : eligible === 0
+        ? translate('No product meets all mandatory requirements.')
+        : translate('{eligible} of {count} products meet the requirements.', { eligible: numberText(eligible), count: numberText(matches.length) });
     download.disabled = false;
     if (window.matchMedia('(max-width: 610px)').matches) {
       status.focus({ preventScroll: true });
@@ -216,7 +218,7 @@ if (form && results && status && download && fields && gapPanel && gapSummary &&
   fields.disabled = false;
   form.querySelector<HTMLElement>('[data-local-notice]')?.setAttribute('hidden', '');
   const scenario = new URLSearchParams(location.search).get('demo');
-  if (form.id === 'match-form' && (scenario === 'minutesheet' || scenario === 'minutesheet-invoicing')) {
+  if (!isLiveCatalog && form.id === 'match-form' && (scenario === 'minutesheet' || scenario === 'minutesheet-invoicing')) {
     loadDemo(form, scenario);
   }
 }

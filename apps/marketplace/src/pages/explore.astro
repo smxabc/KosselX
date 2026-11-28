@@ -3,36 +3,51 @@ import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Icon from '../components/Icon.astro';
-import { products, categories, capabilities } from '../lib/catalog';
+import { isLiveCatalog, products, categories, capabilities } from '../lib/catalog';
 import { site } from '../lib/site';
+import '../styles/live-market.css';
+
+const emptyCatalog = isLiveCatalog && products.length === 0;
 ---
 <Layout title="Explore software">
   <div class="wrap page catalog-explore">
-    <PageTitle title="Explore software" description="Search the catalog by product, category or capability." />
-    <form id="explore-filters" class="filter-panel" role="search" action={site.urls.explore}>
-      <div class="field">
-        <label for="query">Search software</label>
-        <div class="search-input"><Icon name="search" size={18} /><input id="query" name="q" type="search" maxlength="200" placeholder="Product, capability or keyword" /></div>
+    <PageTitle title="Explore software" description={emptyCatalog ? undefined : 'Search the catalog by product, category or capability.'} />
+    {emptyCatalog ? <section class="market-empty" aria-labelledby="explore-empty-title">
+      <span class="market-empty-mark" aria-hidden="true"><Icon name="grid" size={23} /></span>
+      <div>
+        <h2 id="explore-empty-title">No approved listings yet</h2>
+        <p>The catalog is open for submissions. Approved listings will appear here.</p>
+        <div class="actions">
+          <a class="button primary" href={site.urls.submit}>List your product <Icon name="arrow" size={17} /></a>
+          <a class="button outline" href={site.urls.requests}>Start a private buyer request <Icon name="arrow" size={17} /></a>
+        </div>
       </div>
-      <div class="field">
-        <label for="category">Category</label>
-        <select id="category" name="category"><option value="">All categories</option>{categories.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
+    </section> : <>
+      <form id="explore-filters" class="filter-panel" role="search" action={site.urls.explore}>
+        <div class="field">
+          <label for="query">Search software</label>
+          <div class="search-input"><Icon name="search" size={18} /><input id="query" name="q" type="search" maxlength="200" placeholder="Product, capability or keyword" /></div>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category"><option value="">All categories</option>{categories.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="capability">Capability</label>
+          <select id="capability" name="capability"><option value="">All capabilities</option>{capabilities.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
+        </div>
+        <button type="reset" class="button outline icon-action" aria-label="Reset filters" title="Reset filters"><Icon name="reset" size={19} /></button>
+      </form>
+      <div class="section-heading results-bar">
+        <h2 id="result-count" aria-live="polite">{products.length} {products.length === 1 ? 'product' : 'products'}</h2>
+        <a class="button outline" id="compare-selection" href={site.urls.compare}><span>Compare products</span><Icon name="compare" size={17} /></a>
       </div>
-      <div class="field">
-        <label for="capability">Capability</label>
-        <select id="capability" name="capability"><option value="">All capabilities</option>{capabilities.map(({ id, name }) => <option value={id}>{name}</option>)}</select>
+      <div class="product-grid catalog-results" aria-label="Product results">
+        {products.map((product) => <ProductCard {product} compare />)}
       </div>
-      <button type="reset" class="button outline icon-action" aria-label="Reset filters" title="Reset filters"><Icon name="reset" size={19} /></button>
-    </form>
-    <div class="section-heading results-bar">
-      <h2 id="result-count" aria-live="polite">{products.length} {products.length === 1 ? 'product' : 'products'}</h2>
-      <a class="button outline" id="compare-selection" href={site.urls.compare}><span>Compare products</span><Icon name="compare" size={17} /></a>
-    </div>
-    <div class="product-grid catalog-results" aria-label="Product results">
-      {products.map((product) => <ProductCard {product} compare />)}
-    </div>
-    <p class="notice" id="explore-empty" hidden>No products match these filters. Try a broader search or reset the filters.</p>
-    <noscript><p class="notice">JavaScript enables filters and selection. You can open any product above or explore the <a href={site.urls.catalog}>catalog JSON</a>.</p></noscript>
+      <p class="notice" id="explore-empty" hidden>No products match these filters. Try a broader search or reset the filters.</p>
+      <noscript><p class="notice">JavaScript enables filters and selection. You can open any product above or explore the <a href={site.urls.catalog}>catalog JSON</a>.</p></noscript>
+    </>}
   </div>
 </Layout>
 <script src="../scripts/explore.ts"></script>

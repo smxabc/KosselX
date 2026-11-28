@@ -1,6 +1,7 @@
 ---
 import Article from '../layouts/Article.astro';
 import { site } from '../lib/site';
+import { isLiveCatalog } from '../lib/catalog';
 ---
 <Article title="Legal notice and privacy" description="Operator, contact details and privacy information for the KosselX software exchange.">
   <h2>Impressum</h2>
@@ -24,6 +25,6 @@ import { site } from '../lib/site';
   <p>You can contact the operator about access, correction, deletion, restriction, portability or objection under the GDPR. You may also complain to a data protection authority.</p>
   <p><a href="https://datenschutz.hessen.de/">Hessian data protection authority</a></p>
   <h2>Catalog and listing concerns</h2>
-  <p>The alpha catalog contains fictional examples. It processes no orders or payments. For a listing concern, include the product ID and reason when contacting macsConsulting.</p>
+  <p>{isLiveCatalog ? 'The catalog provides listings and comparison. Orders and payments are handled by sellers. For a listing concern, include the product ID and reason when contacting macsConsulting.' : 'The alpha catalog contains fictional examples. It processes no orders or payments. For a listing concern, include the product ID and reason when contacting macsConsulting.'}</p>
   <p><a href={site.urls.report}>Prepare a listing report</a> · <a href="https://github.com/smxabc/KosselX/security/advisories/new">Report a security issue privately</a></p>
 </Article>

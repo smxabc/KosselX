@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COMMERCE_EXTENSION, starterProduct, type Product } from "@kosselx/protocol";
 import { afterEach, beforeEach, expect, it } from "vitest";
-import { readCatalog } from "../scripts/catalog-lib.ts";
+import { marketplaceCatalogMode, readCatalog, selectMarketplaceCatalog } from "../scripts/catalog-lib.ts";
 import { reviewedReports } from "../scripts/public-reports.ts";
 
 let checkout: string;
@@ -129,4 +129,53 @@ it("requires an exact, passing and version-scoped attestation for functional ran
   malformedUtf8[pass.indexOf("Synthetic")] = 0xff;
   putArtifact(malformedUtf8, digest(malformedUtf8.toString("utf8")));
   expect(() => readCatalog(checkout)).toThrow("Evidence artifact changed since review");
+});
+
+
+it("publishes only authorized rows and their receipts in the live catalog", () => {
+  const sample = { ...starterProduct(), id: "demo-product", fictional: true };
+  const authorized = { ...starterProduct(), id: "real-product", fictional: false };
+  const receipts = [sample, authorized].map((product) => {
+    const capability = product.capabilities[0];
+    capability.status = "supported";
+    capability.evidenceRefs = ["test-result"];
+    const artifact = `evidence/${product.id}.json`;
+    product.evidence = [{ id: "test-result", kind: "developer-functional", summary: "Export check.", artifact }];
+    const content = JSON.stringify({
+      productId: product.id,
+      productVersion: product.version,
+      capability: capability.id,
+      kind: "developer-functional",
+      status: "PASS",
+      origin: "Fixture author",
+      checks: ["Export check passed."],
+    });
+    writeFileSync(join(catalog, artifact), content);
+    return {
+      productId: product.id,
+      productVersion: product.version,
+      capabilityId: capability.id,
+      evidenceId: "test-result",
+      artifact,
+      sha256: digest(content),
+    };
+  });
+  review([sample, authorized]);
+  writeFileSync(join(catalog, "evidence", "reviewed.json"), JSON.stringify(receipts));
+  const full = readCatalog(checkout);
+  expect(selectMarketplaceCatalog(full, "demo").products).toHaveLength(2);
+  const live = selectMarketplaceCatalog(full, "live");
+  expect(live.products).toEqual([authorized]);
+  expect(live.approvals.map(({ id }) => id)).toEqual([authorized.id]);
+  expect(live.evidenceReviews).toEqual(receipts.slice(1));
+  expect(live.functionalEvidenceReviews).toEqual(receipts.slice(1));
+
+  writeFileSync(join(catalog, "products", sample.id + ".json"), "{}");
+  expect(() => selectMarketplaceCatalog(readCatalog(checkout), "live")).toThrow("Content changed since review");
+});
+
+it("accepts only known marketplace catalog modes", () => {
+  expect(marketplaceCatalogMode("live")).toBe("live");
+  expect(marketplaceCatalogMode("demo")).toBe("demo");
+  expect(() => marketplaceCatalogMode("lve")).toThrow("must be live or demo");
 });

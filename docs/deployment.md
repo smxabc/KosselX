@@ -42,14 +42,16 @@ This path is available for founder review. Before any hosted preview or producti
 Set both values only after the founder approves the exact HTTPS origin and public repository URL. The public alpha uses the following configuration.
 
 ```sh
+PUBLIC_CATALOG_MODE=live \
 PUBLIC_SITE_URL='https://kosselx.pages.dev' \
 PUBLIC_REPOSITORY_URL='https://github.com/smxabc/KosselX' \
-corepack pnpm check
+corepack pnpm build
+PUBLIC_CATALOG_MODE=live corepack pnpm e2e tests/browser/live-catalog.spec.ts
 ```
 
 Confirm the generated sitemap uses the approved origin, the repository link points to the approved repository and `robots.txt` declares the intended sitemap. Create the archive and upload from the same isolated `dist` directory. Compare the reviewed file count with the upload and retain its digest with the release record. Verify checksums again from fresh downloads after publishing. In the approved Direct Upload project, choose **Production** for a new deployment and upload that artifact. Capture the deployment ID, live URL, commit and previous production deployment ID.
 
-On the live URL, check TLS, the home and product pages, mobile and desktop interactions, match results, manifest download and JSON API. Confirm the deployed revision and expected cache behavior with a fresh session. Inspect the Content-Type, Content-Security-Policy, X-Content-Type-Options and CORS headers on their intended routes. Recheck sitemap, robots and repository links.
+On the live URL, check TLS, the home and submission pages, mobile and desktop interactions, private brief download and the JSON API. When reviewed listings are present, check their detail pages, match results and manifest downloads. Confirm the deployed revision and expected cache behavior with a fresh session. Inspect the Content-Type, Content-Security-Policy, X-Content-Type-Options and CORS headers on their intended routes. Recheck sitemap, robots and repository links.
 
 The public project uses Pages Direct Upload with production branch `main`. From `apps/marketplace/` in the checked revision, run the following with authenticated Wrangler 4.169.0 and the reviewed production artifact.
 

@@ -1,5 +1,9 @@
 # Alpha progress
 
+## Alpha.3 live catalog · 28 November 2026
+
+The production catalog accepts free listing requests for real software. Its website and APIs contain only reviewed authorized entries. The launch catalog is empty while it awaits its first approved listing. Buyers can prepare and download private requirements. The source repository retains fictional fixtures for reproducibility, and the previous public demo route leads to the live catalog.
+
 ## Alpha.2 release build · 28 November 2026
 
 The founder approved a public alpha release to the existing GitHub repository and Cloudflare Pages project with zero added infrastructure cost. The launch revision adds a photographic optical render, the guided MinuteSheet browser demo, two executable example searches and GitHub templates for listing review and feedback. Each of the six listings is fictional. Developer tests and the static inspection report remain separate.

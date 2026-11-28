@@ -2,13 +2,37 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
+import { getProductCommerce } from "@kosselx/protocol/commerce";
+import { locales, localizedPath } from "../apps/marketplace/src/i18n/routing.ts";
+import { marketplaceCatalogMode, readCatalog, selectMarketplaceCatalog } from "./catalog-lib.ts";
+import { reviewedReports } from "./public-reports.ts";
 
 const checkout = fileURLToPath(new URL("../", import.meta.url));
 const dist = resolve(checkout, "apps/marketplace/dist");
 const local = "https://preview.invalid";
-const receipts = JSON.parse(readFileSync(join(checkout, "catalog/evidence/reviewed.json"), "utf8"));
+const mode = marketplaceCatalogMode();
+const source = readCatalog(checkout);
+const { products, approvals, evidenceReviews, functionalEvidenceReviews } = selectMarketplaceCatalog(source, mode);
+const productIds = new Set(products.map(({ id }) => id));
+const reports = reviewedReports(checkout, source).filter(({ receipt }) => productIds.has(receipt.productId));
 const artifacts = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((file) => file.isFile());
 const bad = new Set();
+const catalogPaths = new Set([
+  ...approvals.map(({ id }) => `/manifests/${id}/kosselx.json`),
+  ...evidenceReviews.map(({ artifact }) => "/" + artifact),
+  ...reports.map(({ path }) => "/" + path),
+]);
+for (const product of products) {
+  for (const resource of ["products", "offers", "evidence"]) catalogPaths.add(`/api/v1/${resource}/${product.id}.json`);
+  for (const locale of locales) {
+    catalogPaths.add(`/cards/${locale}/${product.id}.svg`);
+    catalogPaths.add(localizedPath(`/products/${product.id}/`, locale) + "index.html");
+    catalogPaths.add(localizedPath(`/publishers/${product.publisher.id}/`, locale) + "index.html");
+  }
+}
+const artifactScope = /^\/(?:[a-z]{2}\/)?(?:products|publishers)\/|^\/(?:cards|evidence|manifests|reports|api\/v1\/(?:products|offers|evidence))\//u;
+const seenCatalogPaths = new Set();
 let links = 0;
 for (const entry of artifacts) {
   const file = join(entry.parentPath, entry.name);
@@ -17,6 +41,10 @@ for (const entry of artifacts) {
     bad.add("unexpected output " + path);
   if (path.split("/").some((segment) => / [0-9]+(?:\.|$)/u.test(segment)))
     bad.add("unexpected duplicate file " + path);
+  if (artifactScope.test(path)) {
+    seenCatalogPaths.add(path);
+    if (!catalogPaths.has(path)) bad.add("unexpected catalog output " + path);
+  }
   if (!entry.name.endsWith(".html")) continue;
   if (!["index.html", "404.html"].includes(entry.name)) bad.add("unexpected HTML file " + path);
   const text = readFileSync(file, "utf8");
@@ -43,21 +71,44 @@ for (const entry of artifacts) {
     links++;
   }
 }
-for (const record of JSON.parse(readFileSync(join(checkout, "catalog/reviewed.json"), "utf8"))) {
-  const bytes = readFileSync(join(dist, "manifests", record.id, "kosselx.json"));
-  if (createHash("sha256").update(bytes).digest("hex") !== record.sha256)
-    bad.add("published manifest differs from reviewed bytes");
+for (const path of catalogPaths) {
+  if (!seenCatalogPaths.has(path)) bad.add("missing catalog output " + path);
 }
-for (const receipt of receipts) {
-  const bytes = readFileSync(join(dist, receipt.artifact));
-  if (createHash("sha256").update(bytes).digest("hex") !== receipt.sha256)
-    bad.add("published evidence differs from reviewed bytes");
+
+const readJson = (path) => JSON.parse(readFileSync(join(dist, path), "utf8"));
+const checkJson = (path, body) => {
+  if (!isDeepStrictEqual(readJson(path), { apiVersion: "1", ...body }))
+    bad.add("catalog JSON differs from selected reviews: " + path);
+};
+const checkDigest = (path, sha256) => {
+  const bytes = readFileSync(join(dist, path));
+  if (createHash("sha256").update(bytes).digest("hex") !== sha256)
+    bad.add("published digest differs from reviewed bytes: " + path);
+};
+
+checkJson("api/v1/products.json", { products });
+const offers = products.map((product) => ({
+  productId: product.id,
+  productVersion: product.version,
+  ...getProductCommerce(product),
+}));
+checkJson("api/v1/offers.json", { offers });
+for (const offer of offers) checkJson(`api/v1/offers/${offer.productId}.json`, { offer });
+for (const product of products) {
+  checkJson(`api/v1/products/${product.id}.json`, { product });
+  checkJson(`api/v1/evidence/${product.id}.json`, {
+    productId: product.id,
+    evidence: product.evidence,
+    reviewedArtifacts: evidenceReviews.filter((receipt) => receipt.productId === product.id),
+    reviewedFunctionalArtifacts: functionalEvidenceReviews.filter((receipt) => receipt.productId === product.id),
+    verificationReports: reports
+      .filter(({ receipt }) => receipt.productId === product.id)
+      .map(({ receipt, path }) => ({ ...receipt, path })),
+  });
 }
-for (const receipt of JSON.parse(readFileSync(join(checkout, "catalog/reports/reviewed.json"), "utf8"))) {
-  const bytes = readFileSync(join(dist, "reports", receipt.productId + ".json"));
-  if (createHash("sha256").update(bytes).digest("hex") !== receipt.reportSha256)
-    bad.add("published static report differs from reviewed bytes");
-}
+for (const { id, sha256 } of approvals) checkDigest(`manifests/${id}/kosselx.json`, sha256);
+for (const { artifact, sha256 } of evidenceReviews) checkDigest(artifact, sha256);
+for (const { path, receipt } of reports) checkDigest(path, receipt.reportSha256);
 if (bad.size) throw new Error([...bad].join("\n"));
 console.log(
   "Release review:",
@@ -65,6 +116,6 @@ console.log(
   "static files,",
   links,
   "local HTML references,",
-  receipts.length,
+  evidenceReviews.length,
   "evidence digest(s) checked.",
 );

@@ -1,11 +1,16 @@
 ---
 import Article from '../layouts/Article.astro';
+import { isLiveCatalog } from '../lib/catalog';
 import { site } from '../lib/site';
 ---
-<Article title={`About ${site.name}`} description="A marketplace prototype for software from independent builders.">
+<Article title={`About ${site.name}`} description={isLiveCatalog ? undefined : 'A marketplace prototype for software from independent builders.'}>
   <h2>Find software by what it does</h2>
   <p>Independent products can be difficult to discover and compare. KosselX brings capabilities, pricing, licensing and evidence into a catalog that people and software agents can read.</p>
   <h2>Alpha scope</h2>
-  <p>The catalog contains fictional examples. Use it to test discovery, compare products, see how requirements are evaluated and prepare a listing or buyer request for review.</p>
+  {isLiveCatalog ? <>
+    <p>KosselX is open to independently built software. Anyone can propose a listing for free through GitHub. Maintainers review authorization and published claims before a product appears in the catalog.</p>
+    <p>Approved listings may link to an external seller. KosselX provides discovery and comparison.</p>
+    <p><a href={site.urls.submit}>List your product</a></p>
+  </> : <p>The catalog contains fictional examples. Use it to test discovery, compare products, see how requirements are evaluated and prepare a listing or buyer request for review.</p>}
   <p><a href={site.urls.explore}>Explore the catalog</a> · <a href={site.urls.roadmap}>See the roadmap</a></p>
 </Article>

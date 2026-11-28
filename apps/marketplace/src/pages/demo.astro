@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import { isLiveCatalog } from '../lib/catalog';
 import { plateAsset } from '../lib/plate-art';
 import { site } from '../lib/site';
 import '../styles/demo-tour.css';
@@ -11,8 +12,11 @@ const source = site.repository ? new URL('tree/main/examples/demo-products/minut
 const feedback = site.repository ? new URL('issues/new', site.repository + '/').href : undefined;
 const output = 'project,minutes\n"Archive",15\n"Studio",75';
 ---
-<Layout title="Try the marketplace" description="Follow a working example from software listing to verification and buyer matching.">
-  <div class="wrap page demo-tour">
+<Layout title={isLiveCatalog ? 'Explore software' : 'Try the marketplace'} description={isLiveCatalog ? undefined : 'Follow a working example from software listing to verification and buyer matching.'}>
+  {isLiveCatalog ? <div class="wrap page">
+    <div class="page-title"><h1>Explore software</h1></div>
+    <a class="button primary" href={site.urls.explore}>View all software <Icon name="arrow" size={18} /></a>
+  </div> : <div class="wrap page demo-tour">
     <section class="demo-intro" aria-labelledby="demo-title">
       <div class="demo-intro-copy">
         <h1 id="demo-title">From software to a buyer decision.</h1>
@@ -82,5 +86,5 @@ const output = 'project,minutes\n"Archive",15\n"Studio",75';
         </div>
       </div>
     </section>
-  </div>
+  </div>}
 </Layout>
